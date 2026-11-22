@@ -15,7 +15,7 @@
 
     <p class="lede mt-5 max-w-[58ch]">
       This is a demo booking, so no payment was taken and the host has not been notified.
-      Everything below is stored in this browser so Phase 2 can show it in My trips.
+      It is already waiting in <a href="trips.html" class="link">My trips</a>, with the receipt and the host thread.
     </p>
 
     <div class="mt-8 grid gap-5 sm:grid-cols-[1.15fr_0.85fr]">
@@ -58,7 +58,7 @@
           <ul class="mt-3 space-y-2 text-muted">
             <li>Check-in details would arrive by email the day before arrival.</li>
             <li>Your host would confirm within an hour.</li>
-            <li>My trips, messages and cancellations arrive in Phase 2.</li>
+            <li>Your trip, receipt and host thread are in the account area.</li>
           </ul>
         </div>
 
@@ -71,7 +71,8 @@
     </div>
 
     <div class="mt-8 flex flex-wrap gap-3">
-      <a href="#/trips" class="btn-primary" data-phase2>Go to My trips <span class="badge bg-white/20 text-white">Phase 2</span></a>
+      <a href="trips.html" class="btn-primary" data-confirm-trips>Go to My trips</a>
+      <a href="messages.html" class="btn-ghost" data-confirm-messages>Message the host</a>
       <a href="search.html" class="btn-ghost">Book another stay</a>
       <a href="index.html" class="btn-quiet">Back to home</a>
     </div>

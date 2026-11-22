@@ -323,6 +323,77 @@
     @apply pb-5 pr-8 text-sm leading-relaxed text-muted;
   }
 
+
+  /* Dashboard shell ------------------------------------------------------- */
+  .dash-link {
+    @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-ink/70 transition
+           duration-200 hover:bg-sand hover:text-ink;
+  }
+  .dash-link[aria-current='page'] {
+    @apply bg-ink text-paper shadow-soft hover:bg-ink hover:text-paper;
+  }
+  .dash-link[aria-current='page'] .dash-link-icon {
+    @apply text-paper/80;
+  }
+  .dash-link-icon {
+    @apply text-muted;
+  }
+  .count-badge {
+    @apply ml-auto inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-coral px-1.5
+           text-[10px] font-bold text-white;
+  }
+  .dash-tab {
+    @apply rounded-pill px-3.5 py-2 text-sm font-medium text-muted transition hover:bg-sand hover:text-ink;
+  }
+  .dash-tab[data-active='true'] {
+    @apply bg-ink text-paper hover:bg-ink hover:text-paper;
+  }
+  .tabbar-link {
+    @apply flex flex-1 flex-col items-center gap-1 px-1 pb-1 pt-2 text-[11px] font-medium text-muted transition;
+  }
+  .tabbar-link[aria-current='page'] {
+    @apply text-coral-dark;
+  }
+
+  /* Trips ----------------------------------------------------------------- */
+  .status-pill {
+    @apply inline-flex items-center gap-1.5 rounded-pill px-2.5 py-1 text-[11px] font-semibold
+           uppercase tracking-[0.08em];
+  }
+  .status-upcoming {
+    @apply bg-moss/10 text-moss;
+  }
+  .status-past {
+    @apply bg-sand text-ink/60;
+  }
+  .status-cancelled {
+    @apply bg-coral-soft text-coral-dark;
+  }
+  .trip-card {
+    @apply relative flex flex-col gap-4 rounded-card border border-line bg-white p-4 transition
+           duration-300 ease-gentle hover:border-ink/20 hover:shadow-soft sm:flex-row sm:items-center;
+  }
+
+  /* Messages -------------------------------------------------------------- */
+  .conv-row {
+    @apply flex w-full items-start gap-3 rounded-xl px-3 py-3 text-left transition hover:bg-sand/70;
+  }
+  .conv-row[data-active='true'] {
+    @apply bg-sand hover:bg-sand;
+  }
+  .bubble {
+    @apply max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed;
+  }
+  .bubble-guest {
+    @apply ml-auto rounded-br-md bg-ink text-paper;
+  }
+  .bubble-host {
+    @apply rounded-bl-md bg-sand text-ink;
+  }
+  .bubble-time {
+    @apply mt-1 block text-[11px] opacity-60;
+  }
+
   /* Utility-ish ----------------------------------------------------------- */
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -338,5 +409,12 @@
 @layer utilities {
   .safe-bottom {
     padding-bottom: max(env(safe-area-inset-bottom), 0.75rem);
+  }
+}
+
+/* Comfortable touch targets for the small buttons on phones. */
+@media (max-width: 640px) {
+  .btn-sm {
+    min-height: 44px;
   }
 }

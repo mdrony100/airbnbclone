@@ -14,6 +14,10 @@ const mode = form?.getAttribute('data-auth')
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/
 
+// Arriving here from a dashboard guard or a sign-out.
+const signedOutNote = document.querySelector('[data-signedout]')
+if (signedOutNote && readQuery().signedout) signedOutNote.hidden = false
+
 /** Only allow redirects to a page in this template. */
 function safeNext() {
   const next = readQuery().next || ''

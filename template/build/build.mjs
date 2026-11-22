@@ -6,8 +6,8 @@
  *   <!--meta {"title":"...","description":"...","page":"home","scripts":["home.js"]}-->
  *   <section>...</section>
  *
- * The body is wrapped in src/partials/layout.html with the shared header and
- * footer, and written to template/<name>.html. Those output files are plain
+ * The body is wrapped in src/partials/layout.html (or layout-<meta.layout>.html)
+ * with the shared header and footer, and written to template/<name>.html. Those output files are plain
  * static HTML with no server dependency, which is what a backend integrates.
  *
  * Run with: npm run build:pages   (or npm run build to also compile CSS)
@@ -68,7 +68,9 @@ async function build() {
       bodyClass: meta.bodyClass || '',
       scripts,
     }
-    const html = fill(partials.layout, { ...tokens, body: fill(body, tokens) })
+    // Pages can pick a different chrome, e.g. "dashboard" for the account area.
+    const layoutName = meta.layout && partials[`layout-${meta.layout}`] ? `layout-${meta.layout}` : 'layout'
+    const html = fill(partials[layoutName], { ...tokens, body: fill(body, tokens) })
 
     await writeFile(join(root, `${name}.html`), html, 'utf8')
     console.log(`  built ${name}.html`)

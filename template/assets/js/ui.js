@@ -115,18 +115,38 @@ function renderSessionSlot() {
       ${icon('chevronDown', { cls: 'h-4 w-4 text-muted' })}
     </button>
     <div id="session-menu" data-session-menu hidden
-      class="absolute right-0 top-[calc(100%+8px)] w-56 overflow-hidden rounded-2xl border border-line bg-white p-1.5 shadow-lift">
+      class="absolute right-0 top-[calc(100%+8px)] w-60 overflow-hidden rounded-2xl border border-line bg-white p-1.5 shadow-lift">
       <p class="truncate px-3 py-2 text-xs text-muted">${escapeHtml(session.email)}</p>
       <div class="my-1 h-px bg-line"></div>
-      <a href="index.html#/trips" class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-sm hover:bg-sand"
-         data-phase2>My trips <span class="badge">Phase 2</span></a>
-      <a href="index.html#/account" class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-sm hover:bg-sand"
-         data-phase2>Account <span class="badge">Phase 2</span></a>
+      <a href="dashboard.html" class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm hover:bg-sand">${icon('home', { cls: 'h-4 w-4 text-muted' })}Overview</a>
+      <a href="trips.html" class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm hover:bg-sand">${icon('luggage', { cls: 'h-4 w-4 text-muted' })}My trips</a>
+      <a href="saved.html" class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm hover:bg-sand">${icon('heart', { cls: 'h-4 w-4 text-muted' })}Saved stays</a>
+      <a href="messages.html" class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm hover:bg-sand">${icon('message', { cls: 'h-4 w-4 text-muted' })}Messages</a>
+      <a href="settings.html" class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm hover:bg-sand">${icon('user', { cls: 'h-4 w-4 text-muted' })}Profile and settings</a>
+      <div class="my-1 h-px bg-line"></div>
       <button type="button" data-signout class="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm hover:bg-sand">
         ${icon('logout', { cls: 'h-4 w-4 text-muted' })}Sign out
       </button>
     </div>
   </div>`
+}
+
+/** The mobile menu's account block follows the session. */
+function renderMenuAccount() {
+  const host = el('[data-menu-account]')
+  if (!host) return
+  const session = getSession()
+  host.innerHTML = session
+    ? `<a href="dashboard.html" class="rounded-xl px-3 py-3 text-base hover:bg-sand">Your account</a>
+       <a href="trips.html" class="rounded-xl px-3 py-3 text-base hover:bg-sand">My trips</a>
+       <a href="saved.html" class="rounded-xl px-3 py-3 text-base hover:bg-sand">Saved stays</a>
+       <a href="messages.html" class="rounded-xl px-3 py-3 text-base hover:bg-sand">Messages</a>
+       <a href="settings.html" class="rounded-xl px-3 py-3 text-base hover:bg-sand">Profile and settings</a>
+       <button type="button" data-signout class="flex w-full items-center gap-2 rounded-xl px-3 py-3 text-left text-base text-muted hover:bg-sand hover:text-ink">
+         ${icon('logout', { cls: 'h-4 w-4' })}Sign out
+       </button>`
+    : `<a href="signin.html" class="rounded-xl px-3 py-3 text-base hover:bg-sand">Sign in</a>
+       <a href="signup.html" class="mx-3 my-2 btn-primary btn-block">Create account</a>`
 }
 
 function initSessionMenu() {
@@ -146,11 +166,18 @@ function initSessionMenu() {
       }
     })
   }
-  on(el('[data-signout]'), 'click', () => {
+}
+
+/** One delegated sign-out handler covers the header menu and the mobile menu. */
+function initSignOut() {
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('[data-signout]')) return
     signOut()
     toast('Signed out. Your saved stays are still here.')
     renderSessionSlot()
     initSessionMenu()
+    renderMenuAccount()
+    renderSavedCount()
   })
 }
 
@@ -216,17 +243,22 @@ function initHeader() {
   initSaved()
   initMobileMenu()
 
-  const page = document.body.getAttribute('data-page')
-  els('[data-nav]').forEach((link) => {
-    if (link.getAttribute('data-nav') === page) link.setAttribute('aria-current', 'page')
-  })
+  renderMenuAccount()
+  initSignOut()
 
-  // Phase 2 placeholders: explain instead of dead-ending.
-  document.addEventListener('click', (event) => {
-    const link = event.target.closest('[data-phase2]')
-    if (!link) return
-    event.preventDefault()
-    toast('My trips and account screens arrive in Phase 2. This booking is saved locally for them.')
+  // Account pages manage their own nav state, so skip their keys here.
+  const page = document.body.getAttribute('data-page') || ''
+  if (!page.startsWith('dash-')) {
+    els('[data-nav]').forEach((link) => {
+      if (link.getAttribute('data-nav') === page) link.setAttribute('aria-current', 'page')
+    })
+  }
+
+  // Keep the header in step when settings change the profile or a session ends.
+  window.addEventListener('staynest:session', () => {
+    renderSessionSlot()
+    initSessionMenu()
+    renderMenuAccount()
   })
 }
 

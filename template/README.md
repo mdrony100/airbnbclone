@@ -1,8 +1,12 @@
-# StayNest — Phase 1 static template
+# StayNest — static template (public site + guest dashboard)
 
 A fully clickable frontend template for a US vacation-rental marketplace, built with
 **HTML, Tailwind CSS and vanilla JavaScript**. No framework, no bundler and no backend:
 every page runs from static files and keeps its state in `localStorage`.
+
+It covers the public journey (search → property → checkout → confirmation) and the guest
+account area (overview, trips, saved stays, messages, profile and support), all sharing one
+design system, one mock dataset and one storage layer.
 
 This folder sits beside the Vue 3 application in `frontend/` and shares its brand, palette
 and listing names. Use it as the design and interaction reference, or as the front end for
@@ -55,7 +59,40 @@ utility classes must exist in the HTML before the CSS is compiled.
 `search.html` keeps its entire state in the query string, so a filtered view can be
 shared, reloaded and navigated with the back button.
 
+### Account pages (guest dashboard)
+
+Every page below is guarded: signed-out visitors are redirected to
+`signin.html?next=<page>` and returned afterwards.
+
+| File | Purpose |
+| --- | --- |
+| `dashboard.html` | Overview: counters, next trip, recent messages, saved stays, shortcuts, sample-data controls |
+| `trips.html?view=upcoming\|past\|cancelled` | My trips, split by status, with per-view empty states |
+| `trip.html?ref=SN-XXXXXX` | One trip: dates, guests, itemised price, reference, host card, policy, receipt, cancellation |
+| `saved.html` | Saved stays with links back to the listings and one-tap removal |
+| `messages.html[?c=<listing-id>]` | Conversation list and thread, unread states, demo composer |
+| `settings.html` | Display name, email, phone, contact and notification preferences, sign out, demo data |
+| `support.html` | Guest FAQs and a demo support request form with confirmation |
+
 ---
+
+## Guest dashboard behaviour
+
+- **One shell.** `src/partials/layout-dashboard.html` adds a sticky sidebar (desktop), a
+  bottom tab bar (mobile) and a slim footer; `assets/js/dashboard.js` owns the session guard,
+  nav state, counters, the trip card, the receipt download and the sample-data controls.
+- **Live status.** Bookings made on the public checkout appear in My trips immediately.
+  Cancelling from `trip.html` sets `status: "cancelled"`, records the demo refund, and moves
+  the trip to the Cancelled view on the next render. The reference never changes.
+- **Messages.** One thread per listing (`staynest:messages:v1`). Opening "Message host" from a
+  trip creates the thread with the mock host's welcome notes; a reply is simulated ~1s after
+  you send, so the composer feels alive. Everything persists across reloads.
+- **Saved stays.** The same `staynest:saved:v1` list as the public site, so a heart tapped on a
+  search result is reflected in the dashboard and in the header drawer, and vice versa.
+- **Sample data.** `Load sample data` (Overview, Settings, or any empty state) adds four trips
+  across upcoming / past / cancelled plus two conversations with unread replies.
+  `Clear demo data` removes bookings, conversations, saved stays and support requests while
+  keeping you signed in, so the empty states stay reachable.
 
 ## Structure
 
@@ -170,8 +207,52 @@ The listing page, checkout and confirmation all call it, so they cannot disagree
 ```
 
 `reference` is the guest-facing key (`SN-` plus six characters, no `0/O/1/I`) and is the
-lookup used by `confirmation.html?ref=`. `status` is always `confirmed` in Phase 1;
-`payment` is always `demo`.
+lookup used by `confirmation.html?ref=` and `trip.html?ref=`. `payment` is always `demo`.
+
+**Status fields added by the dashboard milestone** (absent on Phase 1 records, which are
+treated as `confirmed`):
+
+| Field | Values | Meaning |
+| --- | --- | --- |
+| `status` | `confirmed` · `cancelled` | Trip state. Upcoming vs past is derived from `checkOut`, never stored. |
+| `cancelledAt` | ISO timestamp | Set by `store.cancelBooking`. |
+| `refundAmount` | number | What the demo policy would have returned. |
+| `refundTier` | `free` · `half` · `none` | Which cancellation window applied. |
+| `source` | `sample` | Present only on seeded review data, so it can be identified and cleared. |
+
+Cancellation windows live in `store.cancellationTerms()`: free for 5 days after booking,
+50% up to 7 days before check-in, then non-refundable. `PRICING.freeCancellationDays` is the
+single knob.
+
+### Conversation object (`staynest:messages:v1`)
+
+```json
+{
+  "id": "blue-ridge-frame",
+  "listingId": "blue-ridge-frame",
+  "listingTitle": "Blue Ridge Frame",
+  "hostId": "mara",
+  "hostName": "Mara Whitfield",
+  "hostInitials": "MW",
+  "createdAt": "2026-11-22T08:32:00.000Z",
+  "updatedAt": "2026-11-22T08:34:00.000Z",
+  "messages": [
+    { "id": "m-8f2k1", "from": "host", "text": "Hi Alex, I'm Mara…", "at": "…", "read": false }
+  ]
+}
+```
+
+The thread id **is** the listing id, so `messages.html?c=<listing-id>` is the deep link used
+by trip pages and the confirmation screen. `from` is `guest` or `host`; unread means
+`from === "host" && !read`.
+
+### Profile and support
+
+- `staynest:profile:v1` — `{ displayName, email, phone, contact: { email, sms, whatsapp },
+  notifications: { trips, messages, priceDrops, newsletter }, currency, updatedAt }`. Saving
+  the display name or email also updates `staynest:session:v1` so the header follows.
+- `staynest:support:v1` — `[{ reference: "SUP-XXXXXX", topic, subject, message, email,
+  status: "received", createdAt }]`, newest first.
 
 ### localStorage keys
 
@@ -181,6 +262,10 @@ lookup used by `confirmation.html?ref=`. `status` is always `confirmed` in Phase
 | `staynest:bookings:v1` | `Booking[]`, newest first | `store.saveBooking` |
 | `staynest:session:v1` | `{ name, email, initials, signedInAt, demo }` | `store.signIn` |
 | `staynest:search:v1` | `{ destination, checkin, checkout, guests }` | `searchbar.js` |
+| `staynest:profile:v1` | `{ displayName, email, phone, contact, notifications, currency }` | `store.saveProfile` |
+| `staynest:messages:v1` | `Thread[]`, newest activity first | `store.sendMessage`, `ensureConversation` |
+| `staynest:support:v1` | `Request[]`, newest first | `store.addSupportRequest` |
+| `staynest:seeded:v1` | `true` once sample data has been loaded | `store.loadSampleData` |
 
 No other keys are written. Nothing is sent to a server, no card data is collected, and no
 password is stored (the auth screens validate length and then discard the value).
@@ -210,8 +295,10 @@ two files. The expected endpoints are listed in `../docs/api-contract.md`.
 - **Auth** creates a local session only. There is no server, no email and no password store.
 - **Checkout** takes no payment and has no card fields. It writes a booking to
   `localStorage` and redirects to the confirmation page.
-- **My trips / account** are marked “Phase 2” in the header, footer and confirmation page;
-  clicking one explains that the screens arrive with the dashboard milestone.
+- **My trips and account** are real, working screens over the same local records. Hosts are
+  fictional: replies are generated locally, and the support form saves your message without
+  sending anything. Changing a confirmed booking's dates is not supported yet (cancel and
+  rebook instead) because it needs a live availability re-quote.
 - **`404.html`** is the designed page. On a static host, map unknown paths to it (Netlify
   `/* /404.html 404`, nginx `error_page 404 /404.html`, Apache `ErrorDocument 404 /404.html`).
 
@@ -238,4 +325,26 @@ overflow:
 5. Reserve → checkout → edit dates/guests (totals follow) → validation → confirm → booking
    reference, and the booking still present after a reload and via reference lookup.
 6. Demo sign-in, sign-up and password reset; mobile filter sheet and mobile reserve sheet.
+
+### End-to-end demo sequence (public site → dashboard)
+
+Run this in one browser profile to see every integration point:
+
+1. `index.html` → search a destination and dates → `search.html` → open a stay.
+2. Tap the heart on a result or on the property page (this is the saved stay).
+3. `property.html` → pick dates and guests → **Reserve** → `checkout.html` → confirm the demo
+   booking → note the `SN-` reference.
+4. **Go to My trips** on the confirmation page → the booking is listed as Upcoming.
+5. Open the trip → **Message host** → send a message (a reply arrives after a moment).
+6. Back on the trip → **Download receipt** → open the saved HTML file.
+7. **Cancel booking** → confirm → the trip now shows Cancelled and sits in the Cancelled tab.
+8. Reload: saved stays, the message thread and the cancelled status are all still there.
+9. `dashboard.html` → **Load sample data** to populate upcoming, past and cancelled views.
+10. `settings.html` → change the display name → the header greeting follows → **Sign out** →
+    any account URL now redirects to `signin.html` with a signed-out note.
+
+Verified in Chromium at 390 / 768 / 1024 / 1440 px: no console errors, no horizontal
+overflow on any page, tab bar and sidebar swap correctly, dialogs trap focus and return it,
+Esc closes, tap targets are 54 px tall on mobile, and `prefers-reduced-motion` removes the
+reveal and card transitions.
 7. Link and anchor audit: 480 internal links resolve, no broken in-page anchors.

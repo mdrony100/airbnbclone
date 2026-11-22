@@ -15,24 +15,26 @@ A USA vacation rental marketplace, built as an Airbnb-inspired MVP with original
 | Path | Stack | What it is |
 | --- | --- | --- |
 | `frontend/` | Vue 3 + TypeScript + Vite + Pinia + Tailwind | The application, milestones 1-2 |
-| `template/` | HTML + Tailwind CSS + vanilla JavaScript | A dependency-free Phase 1 template of the same public site, for handoff and backend integration |
+| `template/` | HTML + Tailwind CSS + vanilla JavaScript | A dependency-free template of the public site plus the guest dashboard, for handoff and backend integration |
 
 The static template in `template/` shares the StayNest brand, palette, listing names and
 booking data shape, but runs with no build step and no framework. It is the quickest way to
-review the public journey, and the easiest starting point for a server-rendered integration.
+review the public journey and the guest account area (trips, messages, saved stays,
+settings, support), and the easiest starting point for a server-rendered integration.
 
 ```bash
 cd template && python3 -m http.server 4173   # http://localhost:4173
 ```
 
-See [template/README.md](template/README.md) for the page list, the data contract (listing
-ids, booking fields, localStorage keys) and the rebuild commands.
+See [template/README.md](template/README.md) for the page list, the dashboard behaviour, the
+data contract (listing ids, booking fields, conversation and profile shapes, localStorage
+keys), the end-to-end demo sequence and the rebuild commands.
 
 ## Repository layout
 
 ```
 frontend/          Vue 3 SPA (milestones 1-2)
-template/          HTML + Tailwind + vanilla JS Phase 1 template
+template/          HTML + Tailwind + vanilla JS template (public site + guest dashboard)
 docs/              API contract for the Laravel backend
 ```
 

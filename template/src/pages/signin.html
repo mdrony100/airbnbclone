@@ -7,6 +7,13 @@
       <h1 class="display-2 mt-2">Sign in to StayNest</h1>
       <p class="mt-3 text-sm text-muted">Saved stays and demo bookings live in this browser, so signing in is only a local session.</p>
 
+      <div data-signedout hidden class="mt-5 flex items-start gap-3 rounded-2xl border border-line bg-white/70 p-3.5 text-sm">
+        <span class="mt-0.5 shrink-0 text-moss">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"></path></svg>
+        </span>
+        <p class="text-muted">You are signed out. Sign in again to reach your trips, messages and saved stays.</p>
+      </div>
+
       <form data-auth="signin" class="mt-7 space-y-4" novalidate>
         <label class="block">
           <span class="field-label">Email</span>

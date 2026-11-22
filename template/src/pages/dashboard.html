@@ -1,0 +1,59 @@
+<!--meta {"title":"Your account — StayNest","description":"Your upcoming trip, messages and saved stays.","page":"dash-overview","layout":"dashboard","scripts":["dash-overview.js"]}-->
+
+<section class="flex flex-wrap items-end justify-between gap-3">
+  <div>
+    <p class="eyebrow">Overview</p>
+    <h1 class="display-2 mt-2" data-greeting>Welcome back</h1>
+    <p class="mt-2 text-sm text-muted" data-subgreeting>Loading your account…</p>
+  </div>
+  <div class="flex flex-wrap items-center gap-2">
+    <span class="badge-coral">Demo account</span>
+    <a href="search.html" class="btn-ghost btn-sm">Browse stays</a>
+  </div>
+</section>
+
+<div data-stats class="mt-7 grid grid-cols-2 gap-3 lg:grid-cols-4"></div>
+
+<div class="mt-9 grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+  <section aria-labelledby="next-title">
+    <div class="flex items-center justify-between gap-3">
+      <h2 id="next-title" class="display-3">Up next</h2>
+      <a href="trips.html" class="link text-sm">All trips</a>
+    </div>
+    <div data-next class="mt-4"></div>
+  </section>
+
+  <section aria-labelledby="shortcuts-title">
+    <h2 id="shortcuts-title" class="display-3">Shortcuts</h2>
+    <div data-shortcuts class="mt-4 grid gap-3 sm:grid-cols-2"></div>
+  </section>
+</div>
+
+<section class="mt-10" aria-labelledby="messages-title">
+  <div class="flex items-center justify-between gap-3">
+    <h2 id="messages-title" class="display-3">Recent messages</h2>
+    <a href="messages.html" class="link text-sm">Open inbox</a>
+  </div>
+  <div data-messages class="mt-4"></div>
+</section>
+
+<section class="mt-10" aria-labelledby="saved-title">
+  <div class="flex items-center justify-between gap-3">
+    <h2 id="saved-title" class="display-3">Saved stays</h2>
+    <a href="saved.html" class="link text-sm">Manage saved</a>
+  </div>
+  <div data-saved class="mt-4"></div>
+</section>
+
+<section class="mt-10 rounded-card border border-line bg-sand/40 p-5 sm:p-6">
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h2 class="display-3">Reviewing the demo?</h2>
+      <p class="mt-1 max-w-[54ch] text-sm text-muted">Load sample trips and conversations to see populated views, or clear everything and start from an empty account.</p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <button type="button" class="btn-ghost btn-sm" data-load-samples>Load sample data</button>
+      <button type="button" class="btn-quiet btn-sm" data-clear-demo>Clear demo data</button>
+    </div>
+  </div>
+</section>

@@ -14,7 +14,7 @@
  * - Listing photo arrays always have the same length and order, so the search
  *   card, saved drawer and listing gallery show one consistent image set.
  *
- * Phase 2 reuse: see template/README.md ("Data contract") for the listing IDs,
+ * Phase 3 reuse: see template/README.md ("Data contract") for the listing IDs,
  * booking object shape and localStorage keys.
  */
 

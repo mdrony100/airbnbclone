@@ -1,0 +1,71 @@
+<!--meta {"title":"Profile and settings — StayNest","description":"Edit your demo display name, contact preferences and notifications.","page":"dash-settings","layout":"dashboard","scripts":["dash-settings.js"]}-->
+
+<section>
+  <p class="eyebrow">Account</p>
+  <h1 class="display-2 mt-2">Profile and settings</h1>
+  <p class="mt-2 max-w-[58ch] text-sm text-muted">These preferences live in this browser. Nothing is emailed, and no account exists outside the demo.</p>
+</section>
+
+<form data-settings-form class="mt-7 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start" novalidate>
+  <div class="space-y-4">
+    <section class="card p-5 sm:p-6" aria-labelledby="profile-title">
+      <h2 id="profile-title" class="display-3">Profile</h2>
+      <div class="mt-4 space-y-4">
+        <label class="block">
+          <span class="field-label">Display name</span>
+          <input type="text" id="set-name" name="displayName" autocomplete="name" class="field mt-1.5" required>
+        </label>
+        <label class="block">
+          <span class="field-label">Email</span>
+          <input type="email" id="set-email" name="email" autocomplete="email" class="field mt-1.5" required>
+          <span class="field-hint">Used for demo receipts and booking references only.</span>
+        </label>
+        <label class="block">
+          <span class="field-label">Phone <span class="font-normal normal-case tracking-normal text-muted">(optional)</span></span>
+          <input type="tel" id="set-phone" name="phone" autocomplete="tel" class="field mt-1.5" placeholder="+1 555 0134">
+        </label>
+      </div>
+      <p data-settings-error class="field-error" hidden></p>
+    </section>
+
+    <section class="card p-5 sm:p-6" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="display-3">Contact preferences</h2>
+      <p class="mt-1 text-sm text-muted">How a host or support would reach you in a live build.</p>
+      <div class="mt-3 divide-y divide-line" data-contact-prefs></div>
+    </section>
+  </div>
+
+  <div class="space-y-4">
+    <section class="card p-5 sm:p-6" aria-labelledby="notifications-title">
+      <h2 id="notifications-title" class="display-3">Notifications</h2>
+      <p class="mt-1 text-sm text-muted">Saved to this device. Nothing is sent anywhere.</p>
+      <div class="mt-3 divide-y divide-line" data-notifications-prefs></div>
+    </section>
+
+    <section class="card p-5 sm:p-6" aria-labelledby="demo-title">
+      <h2 id="demo-title" class="display-3">Demo data</h2>
+      <p class="mt-1 text-sm text-muted">Load sample trips and conversations, or clear everything except your session.</p>
+      <div class="mt-4 flex flex-wrap gap-2">
+        <button type="button" class="btn-ghost btn-sm" data-load-samples>Load sample data</button>
+        <button type="button" class="btn-quiet btn-sm" data-clear-demo>Clear demo data</button>
+      </div>
+      <p class="mt-3 text-xs text-muted" data-demo-status></p>
+    </section>
+
+    <section class="card p-5 sm:p-6" aria-labelledby="session-title">
+      <h2 id="session-title" class="display-3">Session</h2>
+      <p class="mt-1 text-sm text-muted">Signing out clears the demo session and returns account pages to the sign-in screen.</p>
+      <div class="mt-4 flex flex-wrap items-center gap-2">
+        <button type="button" class="btn-ghost btn-sm" data-dash-signout-settings>Sign out</button>
+        <a href="privacy.html" class="btn-quiet btn-sm">What is stored</a>
+      </div>
+      <p class="mt-3 text-xs text-muted" data-session-meta></p>
+    </section>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-3 lg:col-span-2">
+    <button type="submit" class="btn-primary">Save changes</button>
+    <button type="reset" class="btn-quiet" data-reset>Reset to saved</button>
+    <p class="text-xs text-muted" data-save-note></p>
+  </div>
+</form>

@@ -2,7 +2,7 @@
   "name": "staynest-template",
   "private": true,
   "version": "1.0.0",
-  "description": "StayNest Phase 1 static frontend template (HTML + Tailwind CSS + vanilla JavaScript)",
+  "description": "StayNest static frontend template: public site and guest dashboard (HTML + Tailwind CSS + vanilla JavaScript)",
   "type": "module",
   "scripts": {
     "build": "node build/build.mjs && npm run css",

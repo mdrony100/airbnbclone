@@ -64,7 +64,10 @@
         <a href="search.html" class="btn-ghost btn-sm mt-5">Browse stays</a>
       </div>
     </div>
-    <p class="border-t border-line px-5 py-3 text-xs text-muted">Saved on this device only. Phase 2 moves this into your account.</p>
+    <div class="flex items-center justify-between gap-3 border-t border-line px-5 py-3 text-xs text-muted">
+      <span>Saved on this device</span>
+      <a href="saved.html" class="link font-medium">Manage saved</a>
+    </div>
   </div>
 </dialog>
 
@@ -83,8 +86,7 @@
       <a href="host.html" class="rounded-xl px-3 py-3 text-base hover:bg-sand">Hosts</a>
       <a href="help.html" class="rounded-xl px-3 py-3 text-base hover:bg-sand">Help</a>
       <div class="my-1 h-px bg-line"></div>
-      <a href="signin.html" class="rounded-xl px-3 py-3 text-base hover:bg-sand">Sign in</a>
-      <a href="signup.html" class="mx-3 my-2 btn-primary btn-block">Create account</a>
+      <div data-menu-account class="contents"></div>
     </nav>
   </div>
 </dialog>
@@ -172,9 +174,10 @@
       <nav aria-label="Account and legal">
         <h2 class="eyebrow">Account</h2>
         <ul class="mt-4 space-y-2.5 text-sm">
-          <li><a href="signin.html" class="link-plain">Sign in</a></li>
-          <li><a href="signup.html" class="link-plain">Create account</a></li>
-          <li><a href="#/trips" class="link-plain" data-phase2>My trips <span class="badge ml-1">Phase 2</span></a></li>
+          <li><a href="dashboard.html" class="link-plain">Your account</a></li>
+          <li><a href="trips.html" class="link-plain">My trips</a></li>
+          <li><a href="saved.html" class="link-plain">Saved stays</a></li>
+          <li><a href="messages.html" class="link-plain">Messages</a></li>
           <li><a href="terms.html" class="link-plain">Terms</a></li>
           <li><a href="privacy.html" class="link-plain">Privacy</a></li>
         </ul>

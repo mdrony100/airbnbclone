@@ -97,6 +97,12 @@ function render(booking) {
   const link = document.querySelector('[data-confirm-link]')
   if (link && listing) link.href = `property.html?id=${encodeURIComponent(listing.id)}`
 
+  // Straight into the host thread for this stay (created on first open).
+  const message = document.querySelector('[data-confirm-messages]')
+  if (message && booking.listingId) {
+    message.href = `messages.html?c=${encodeURIComponent(booking.listingId)}`
+  }
+
   // A visible, copyable summary for the demo: dates as long form in the document title area.
   const dates = document.querySelector('[data-confirm-dates]')
   if (dates) dates.setAttribute('title', `${formatLong(booking.checkIn)} to ${formatLong(booking.checkOut)}`)
