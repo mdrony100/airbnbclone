@@ -1,0 +1,49 @@
+<!--meta {"title":"Create an account — StayNest","description":"Create a demo StayNest account. Nothing is stored on a server.","page":"","scripts":["auth.js"]}-->
+
+<section class="grid min-h-[calc(100dvh-4.25rem)] lg:grid-cols-2">
+  <div class="flex items-center justify-center px-5 py-12 sm:px-10">
+    <div class="w-full max-w-[26rem]">
+      <p class="eyebrow">Join StayNest</p>
+      <h1 class="display-2 mt-2">Create your account</h1>
+      <p class="mt-3 text-sm text-muted">Save stays, keep your bookings together, and pick up where you left off.</p>
+
+      <form data-auth="signup" class="mt-7 space-y-4" novalidate>
+        <label class="block">
+          <span class="field-label">Full name</span>
+          <input type="text" name="name" id="signup-name" autocomplete="name" required class="field mt-1.5" placeholder="Alex Rivera">
+        </label>
+        <label class="block">
+          <span class="field-label">Email</span>
+          <input type="email" name="email" id="signup-email" autocomplete="email" required class="field mt-1.5" placeholder="you@example.com">
+        </label>
+        <label class="block">
+          <span class="field-label">Password</span>
+          <input type="password" name="password" id="signup-password" autocomplete="new-password" required class="field mt-1.5" placeholder="At least 6 characters">
+          <span class="field-hint">Use a made-up password. This demo stores nothing but a local session.</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" name="terms" id="signup-terms">
+          <span>I agree to the <a href="terms.html" class="link">terms</a> and <a href="privacy.html" class="link">privacy policy</a>.</span>
+        </label>
+        <p data-auth-error class="field-error" hidden></p>
+        <button type="submit" class="btn-primary btn-block">Create account</button>
+      </form>
+
+      <p class="mt-4 text-sm text-muted">Already have an account? <a href="signin.html" class="link">Sign in</a></p>
+
+      <div class="mt-7 rounded-2xl border border-line bg-white/60 p-4 text-xs leading-relaxed text-muted">
+        <p class="font-semibold text-ink">Demo only</p>
+        <p class="mt-1">No email is sent, no password is stored, and no account is created outside this browser.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="relative hidden lg:block">
+    <img src="assets/img/conch-cottage-1.webp" alt="A white conch cottage with a wraparound porch in Key West"
+      width="1400" height="1050" class="h-full w-full object-cover" loading="lazy">
+    <div class="absolute inset-x-8 bottom-8 rounded-card bg-paper/95 p-5 shadow-lift backdrop-blur">
+      <p class="font-display text-xl leading-snug">Fourteen stays, ten states, one very good porch.</p>
+      <p class="mt-2 text-xs text-muted">Start with a saved shortlist, book when the dates line up.</p>
+    </div>
+  </div>
+</section>

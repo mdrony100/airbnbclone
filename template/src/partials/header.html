@@ -1,0 +1,73 @@
+<header class="header-shell">
+  <div class="shell flex h-[68px] items-center justify-between gap-3">
+    <a href="index.html" class="group flex items-center gap-2.5" aria-label="StayNest home">
+      <svg viewBox="0 0 32 32" class="h-8 w-8 transition duration-300 ease-gentle group-hover:-rotate-3" aria-hidden="true">
+        <rect width="32" height="32" rx="10" fill="#C4472F"></rect>
+        <path d="M16 8.8 23.4 15.6h-3.1v5.3h-8.6v-5.3H8.6Z" fill="#FBF8F4"></path>
+        <path d="M9.4 24.4c2.2 0 2.2-1.6 4.4-1.6s2.2 1.6 4.4 1.6 2.2-1.6 4.4-1.6" stroke="#221E1A" stroke-width="1.7" stroke-linecap="round" fill="none" opacity=".55"></path>
+      </svg>
+      <span class="font-display text-[1.35rem] tracking-tight">StayNest</span>
+    </a>
+
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Primary">
+      <a href="search.html" class="nav-link" data-nav="stays">Stays</a>
+      <a href="index.html#destinations" class="nav-link" data-nav="destinations">Destinations</a>
+      <a href="host.html" class="nav-link" data-nav="hosts">Hosts</a>
+      <a href="help.html" class="nav-link" data-nav="help">Help</a>
+    </nav>
+
+    <div class="flex items-center gap-1.5">
+      <button type="button" class="icon-btn relative" data-open-saved aria-haspopup="dialog" aria-label="Saved stays">
+        <svg viewBox="0 0 24 24" class="h-[19px] w-[19px]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3S4 15.4 4 9.9A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.9c0 5.5-8 10.4-8 10.4Z"></path></svg>
+        <span data-saved-count hidden
+          class="absolute -right-0.5 -top-0.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-coral px-1 text-[10px] font-bold text-white">0</span>
+      </button>
+      <div data-session-slot></div>
+      <button type="button" class="icon-btn md:hidden" data-open-menu aria-haspopup="dialog" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Saved stays drawer ------------------------------------------------------>
+<dialog id="saved-dialog" aria-labelledby="saved-title" class="w-[min(440px,calc(100vw-1.5rem))]">
+  <div class="dialog-panel card max-h-[85dvh] overflow-hidden">
+    <div class="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
+      <h2 id="saved-title" class="display-3">Saved stays <span class="text-muted" data-saved-drawer-count>0</span></h2>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="Close saved stays">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m5.5 5.5 13 13M18.5 5.5l-13 13"></path></svg>
+      </button>
+    </div>
+    <div class="max-h-[62dvh] overflow-y-auto px-5">
+      <ul data-saved-list class="divide-y divide-line"></ul>
+      <div data-saved-empty hidden class="py-12 text-center">
+        <p class="font-display text-xl">Nothing saved yet</p>
+        <p class="mx-auto mt-2 max-w-[26ch] text-sm text-muted">Tap the heart on any stay and it will wait for you here, even after a reload.</p>
+        <a href="search.html" class="btn-ghost btn-sm mt-5">Browse stays</a>
+      </div>
+    </div>
+    <p class="border-t border-line px-5 py-3 text-xs text-muted">Saved on this device only. Phase 2 moves this into your account.</p>
+  </div>
+</dialog>
+
+<!-- Mobile menu ------------------------------------------------------------>>
+<dialog id="menu-dialog" aria-labelledby="menu-title" class="w-[min(420px,calc(100vw-1.5rem))]">
+  <div class="dialog-panel card overflow-hidden">
+    <div class="flex items-center justify-between border-b border-line px-5 py-4">
+      <h2 id="menu-title" class="display-3">Menu</h2>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="Close menu">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m5.5 5.5 13 13M18.5 5.5l-13 13"></path></svg>
+      </button>
+    </div>
+    <nav class="flex flex-col p-2" aria-label="Mobile">
+      <a href="search.html" class="rounded-xl px-3 py-3 text-base hover:bg-sand">Stays</a>
+      <a href="index.html#destinations" class="rounded-xl px-3 py-3 text-base hover:bg-sand">Destinations</a>
+      <a href="host.html" class="rounded-xl px-3 py-3 text-base hover:bg-sand">Hosts</a>
+      <a href="help.html" class="rounded-xl px-3 py-3 text-base hover:bg-sand">Help</a>
+      <div class="my-1 h-px bg-line"></div>
+      <a href="signin.html" class="rounded-xl px-3 py-3 text-base hover:bg-sand">Sign in</a>
+      <a href="signup.html" class="mx-3 my-2 btn-primary btn-block">Create account</a>
+    </nav>
+  </div>
+</dialog>

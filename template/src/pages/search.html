@@ -1,0 +1,96 @@
+<!--meta {"title":"Search stays — StayNest","description":"Filter StayNest stays by destination, dates, guests, price, property type and amenities.","page":"stays","scripts":["search.js"]}-->
+
+<section class="shell pt-6">
+  {{searchbar}}
+</section>
+
+<section class="shell pt-7">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h1 class="display-3" data-heading>All stays</h1>
+      <p class="mt-1.5 text-sm text-muted" data-summary aria-live="polite">Loading stays…</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <button type="button" class="btn-ghost btn-sm lg:hidden" data-open-filters aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h5M15 7h5M4 17h9M19 17h1M4 12h1M11 12h9"></path><circle cx="12" cy="7" r="2"></circle><circle cx="16" cy="17" r="2"></circle><circle cx="8" cy="12" r="2"></circle></svg>
+        Filters
+        <span data-filter-count class="hidden rounded-full bg-ink px-1.5 text-[10px] font-bold text-white">0</span>
+      </button>
+      <div class="flex items-center gap-2 rounded-pill border border-line bg-white px-3 py-1.5">
+        <label for="sort" class="text-xs font-medium text-muted">Sort</label>
+        <select id="sort" data-sort class="cursor-pointer bg-transparent pr-1 text-sm font-medium text-ink focus:outline-none">
+          <option value="recommended">Recommended</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="rating">Guest rating</option>
+          <option value="reviews">Most reviewed</option>
+        </select>
+      </div>
+      <button type="button" class="btn-ghost btn-sm" data-toggle-map aria-pressed="false">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 4 3 6.6v13.2L9.5 17l5 2.8 6.5-2.6V4L15.5 6.8 9.5 4Z"></path><path d="M9.5 4v13M15 6.8v13"></path></svg>
+        <span data-map-label>Show map</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<div class="shell mt-6 grid gap-8 pb-20 lg:grid-cols-[250px_minmax(0,1fr)] lg:items-start">
+  <!-- Desktop filters ------------------------------------------------------>
+  <aside class="sticky top-24 hidden lg:block" aria-label="Filters">
+    <div data-filters-desktop class="rounded-card border border-line bg-white p-5"></div>
+  </aside>
+
+  <div data-content class="grid gap-8">
+    <!-- Map ---------------------------------------------------------------->
+    <div data-map-panel hidden>
+      <div class="map-canvas aspect-[1000/543]">
+        <div data-map-host class="absolute inset-0"></div>
+      </div>
+      <p class="mt-2 text-xs text-muted">Illustrative map. Markers are placed from listing coordinates; no map provider is connected.</p>
+    </div>
+
+    <div>
+      <div data-active-filters class="mb-4 flex flex-wrap items-center gap-2"></div>
+      <div data-results class="grid gap-x-5 gap-y-9 sm:grid-cols-2 xl:grid-cols-3"></div>
+
+      <!-- No results ------------------------------------------------------->
+      <div data-empty hidden class="rounded-card border border-line bg-white px-6 py-14 text-center">
+        <span class="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-sand text-ink">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.2"></circle><path d="m20 20-4.6-4.6"></path></svg>
+        </span>
+        <h2 class="display-3 mt-4">No stays match those filters</h2>
+        <p class="mx-auto mt-2 max-w-[44ch] text-sm text-muted" data-empty-copy>
+          Try widening the price range, removing a filter, or searching a different destination.
+        </p>
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-2">
+          <button type="button" class="btn-primary btn-sm" data-clear-filters>Clear all filters</button>
+          <a href="index.html#destinations" class="btn-ghost btn-sm">Browse destinations</a>
+        </div>
+        <div class="mt-8 border-t border-line pt-6">
+          <p class="eyebrow">Popular right now</p>
+          <div class="mt-3 flex flex-wrap justify-center gap-2" data-suggestions></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Mobile filter sheet --------------------------------------------------->
+<dialog id="filters-dialog" aria-labelledby="filters-title" class="w-[min(520px,100vw)] self-end sm:self-center">
+  <div class="dialog-panel rounded-t-card bg-paper sm:rounded-card">
+    <div class="flex items-center justify-between border-b border-line px-5 py-4">
+      <h2 id="filters-title" class="display-3">Filters</h2>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="Close filters">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m5.5 5.5 13 13M18.5 5.5l-13 13"></path></svg>
+      </button>
+    </div>
+    <div class="max-h-[62dvh] overflow-y-auto px-5 py-4">
+      <div data-filters-mobile></div>
+    </div>
+    <div class="safe-bottom flex items-center gap-3 border-t border-line px-5 py-4">
+      <button type="button" class="btn-ghost btn-sm flex-1" data-clear-filters>Clear all</button>
+      <button type="button" class="btn-primary btn-sm flex-1" data-apply-filters>Show stays</button>
+    </div>
+  </div>
+</dialog>

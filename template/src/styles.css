@@ -1,0 +1,342 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   StayNest design system
+   Brand tokens live in tailwind.config.js. Component classes live here so the
+   markup stays readable and a backend developer can re-use them as-is.
+   ========================================================================== */
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Keep anchored headings clear of the sticky header. */
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-coral ring-offset-2 ring-offset-paper;
+  }
+
+  ::selection {
+    @apply bg-coral/20;
+  }
+
+  input[type='date'] {
+    min-height: 2.75rem;
+  }
+
+  /* Dialogs: hide the native backdrop and animate the panel instead. */
+  dialog {
+    @apply m-auto border-0 bg-transparent p-0 text-ink;
+    max-height: 100dvh;
+  }
+
+  dialog::backdrop {
+    background: rgb(34 30 26 / 0.45);
+    backdrop-filter: blur(2px);
+  }
+
+  dialog[open] > .dialog-panel {
+    animation: panel-in 0.28s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+
+  dialog[open]::backdrop {
+    animation: fade-in 0.24s ease both;
+  }
+
+  @keyframes panel-in {
+    from { opacity: 0; transform: translateY(14px) scale(0.985); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+    dialog[open] > .dialog-panel,
+    dialog[open]::backdrop { animation: none; }
+  }
+}
+
+@layer components {
+  /* Layout ---------------------------------------------------------------- */
+  .shell {
+    @apply mx-auto w-full max-w-shell px-5 sm:px-8 lg:px-10;
+  }
+  .shell-tight {
+    @apply mx-auto w-full max-w-[1120px] px-5 sm:px-8 lg:px-10;
+  }
+  .section {
+    @apply py-14 sm:py-20;
+  }
+  .rule {
+    @apply border-t border-line;
+  }
+
+  /* Type ------------------------------------------------------------------ */
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-muted;
+  }
+  .display-1 {
+    @apply font-display text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-[4.4rem];
+  }
+  .display-2 {
+    @apply font-display text-3xl leading-[1.06] sm:text-[2.75rem];
+  }
+  .display-3 {
+    @apply font-display text-2xl leading-tight sm:text-3xl;
+  }
+  .lede {
+    @apply text-base leading-relaxed text-muted sm:text-lg;
+  }
+  .copy p + p {
+    @apply mt-4;
+  }
+  .copy p {
+    @apply leading-relaxed text-muted;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Buttons --------------------------------------------------------------- */
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-pill px-5 py-3
+           text-sm font-semibold transition duration-300 ease-gentle
+           disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-coral text-white shadow-soft hover:bg-coral-dark hover:shadow-lift active:scale-[.98];
+  }
+  .btn-ink {
+    @apply btn bg-ink text-paper hover:bg-ink/90 active:scale-[.98];
+  }
+  .btn-ghost {
+    @apply btn border border-line bg-white/70 text-ink hover:border-ink/25 hover:bg-white;
+  }
+  .btn-quiet {
+    @apply btn text-ink hover:bg-sand;
+  }
+  .btn-sm {
+    @apply px-4 py-2 text-[13px];
+  }
+  .btn-block {
+    @apply w-full;
+  }
+  .link {
+    @apply underline decoration-line decoration-1 underline-offset-4 transition hover:decoration-coral;
+  }
+  .link-plain {
+    @apply transition hover:text-coral;
+  }
+
+  /* Form controls --------------------------------------------------------- */
+  .field {
+    @apply w-full rounded-2xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink
+           placeholder:text-muted/70 focus:border-coral focus:outline-none focus:ring-2 focus:ring-coral/25;
+  }
+  .search-cell {
+    @apply rounded-2xl px-4 py-2.5 transition duration-200 hover:bg-sand/60;
+  }
+  .field-label {
+    @apply block text-xs font-semibold uppercase tracking-[0.14em] text-muted;
+  }
+  .field-hint {
+    @apply mt-1.5 text-xs text-muted;
+  }
+  .field-error {
+    @apply mt-1.5 text-xs font-medium text-coral-dark;
+  }
+  .check {
+    @apply flex cursor-pointer items-center gap-3 rounded-xl px-1 py-2 text-sm transition hover:text-ink;
+  }
+  .check input {
+    @apply h-[18px] w-[18px] shrink-0 cursor-pointer rounded-[5px] border-line text-coral
+           focus:ring-2 focus:ring-coral/30;
+  }
+
+  /* Surfaces -------------------------------------------------------------- */
+  .card {
+    @apply rounded-card border border-line/80 bg-white shadow-soft;
+  }
+  .card-flat {
+    @apply rounded-card border border-line/80 bg-white;
+  }
+  .panel {
+    @apply rounded-card border border-line/80 bg-white p-5 sm:p-6;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-pill border border-line bg-white px-3 py-1.5
+           text-xs font-medium text-muted transition hover:border-ink/20 hover:text-ink;
+  }
+  .chip-active {
+    @apply border-ink bg-ink text-white hover:text-white;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-pill bg-sand px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-ink/70;
+  }
+  .badge-coral {
+    @apply inline-flex items-center gap-1 rounded-pill bg-coral-soft px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-coral-dark;
+  }
+
+  /* Header / nav ---------------------------------------------------------- */
+  .nav-link {
+    @apply relative rounded-pill px-3 py-2 text-sm font-medium text-ink/75 transition hover:bg-sand hover:text-ink;
+  }
+  .nav-link[aria-current='page'] {
+    @apply bg-sand text-ink;
+  }
+  .icon-btn {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-full border border-line
+           bg-white/80 text-ink transition hover:border-ink/25 hover:bg-white;
+  }
+  .header-shell {
+    @apply sticky top-0 z-40 border-b border-line/70 bg-paper/85 backdrop-blur-md;
+  }
+
+  /* Property cards -------------------------------------------------------- */
+  .stay-card {
+    @apply relative flex flex-col overflow-hidden rounded-card bg-transparent transition duration-300 ease-gentle;
+  }
+  .stay-media {
+    @apply relative aspect-[4/3] overflow-hidden rounded-card bg-sand;
+  }
+  .stay-media img {
+    @apply h-full w-full object-cover transition duration-700 ease-gentle group-hover:scale-[1.04];
+  }
+  .stay-title {
+    @apply font-display text-lg leading-snug tracking-tight text-ink;
+  }
+  .heart {
+    @apply absolute right-3 top-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full
+           bg-white/85 text-ink shadow-soft backdrop-blur transition
+           hover:scale-105 hover:bg-white active:scale-95;
+  }
+  .heart[aria-pressed='true'],
+  .icon-btn[aria-pressed='true'] {
+    @apply text-coral;
+  }
+
+  /* Map ------------------------------------------------------------------- */
+  .map-canvas {
+    @apply relative overflow-hidden rounded-card border border-line bg-[#EFE9E0];
+  }
+  .map-marker {
+    @apply absolute z-10 -translate-x-1/2 -translate-y-full rounded-pill border border-ink/10 bg-white
+           px-2.5 py-1 text-xs font-semibold text-ink shadow-soft transition
+           hover:z-20 hover:scale-105 hover:border-ink/30;
+  }
+  .map-marker[data-active='true'] {
+    @apply z-20 scale-110 border-transparent bg-ink text-white;
+  }
+
+  /* Gallery --------------------------------------------------------------- */
+  .gallery-tile {
+    @apply relative overflow-hidden rounded-card bg-sand;
+  }
+  .gallery-tile img {
+    @apply h-full w-full object-cover transition duration-700 ease-gentle hover:scale-[1.03];
+  }
+
+  /* Calendar -------------------------------------------------------------- */
+  .cal-grid {
+    @apply grid grid-cols-7 gap-1 text-center text-[13px];
+  }
+  .cal-dow {
+    @apply pb-1 text-[11px] font-semibold uppercase tracking-wide text-muted;
+  }
+  .cal-day {
+    @apply relative flex h-9 items-center justify-center rounded-lg text-ink/80;
+  }
+  .cal-day[data-blocked='true'] {
+    @apply cursor-not-allowed text-muted/50 line-through decoration-line;
+  }
+  .cal-day[data-in-range='true'] {
+    @apply bg-sand text-ink;
+  }
+  .cal-day[data-edge='true'] {
+    @apply bg-ink font-semibold text-white;
+  }
+
+  /* Reveal on scroll ------------------------------------------------------ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; }
+  }
+
+  /* Toast ----------------------------------------------------------------- */
+  .toast {
+    @apply pointer-events-auto flex items-start gap-3 rounded-2xl border border-line bg-white px-4 py-3
+           text-sm shadow-lift;
+    animation: toast-in 0.32s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+  @keyframes toast-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* FAQ accordion --------------------------------------------------------- */
+  .faq summary {
+    @apply flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-base font-medium;
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq[open] summary .faq-chevron {
+    @apply rotate-180;
+  }
+  .faq p {
+    @apply pb-5 pr-8 text-sm leading-relaxed text-muted;
+  }
+
+  /* Utility-ish ----------------------------------------------------------- */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .skeleton {
+    @apply animate-pulse rounded-card bg-line/60;
+  }
+  .prose-legal h2 { @apply mt-10 font-display text-2xl; }
+  .prose-legal h3 { @apply mt-6 font-display text-lg; }
+  .prose-legal p { @apply mt-3 leading-relaxed text-muted; }
+  .prose-legal ul { @apply mt-3 list-disc space-y-2 pl-5 text-muted; }
+}
+
+@layer utilities {
+  .safe-bottom {
+    padding-bottom: max(env(safe-area-inset-bottom), 0.75rem);
+  }
+}

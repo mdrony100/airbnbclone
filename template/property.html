@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stay — StayNest</title>
+  <meta name="description" content="Photos, amenities, house rules, reviews and availability for a StayNest listing.">
+  <meta name="theme-color" content="#FBF8F4">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="stays" class="">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[70] focus:rounded-pill focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper">Skip to content</a>
+  <header class="header-shell">
+  <div class="shell flex h-[68px] items-center justify-between gap-3">
+    <a href="index.html" class="group flex items-center gap-2.5" aria-label="StayNest home">
+      <svg viewBox="0 0 32 32" class="h-8 w-8 transition duration-300 ease-gentle group-hover:-rotate-3" aria-hidden="true">
+        <rect width="32" height="32" rx="10" fill="#C4472F"></rect>
+        <path d="M16 8.8 23.4 15.6h-3.1v5.3h-8.6v-5.3H8.6Z" fill="#FBF8F4"></path>
+        <path d="M9.4 24.4c2.2 0 2.2-1.6 4.4-1.6s2.2 1.6 4.4 1.6 2.2-1.6 4.4-1.6" stroke="#221E1A" stroke-width="1.7" stroke-linecap="round" fill="none" opacity=".55"></path>
+      </svg>
+      <span class="font-display text-[1.35rem] tracking-tight">StayNest</span>
+    </a>
+
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Primary">
+      <a href="search.html" class="nav-link" data-nav="stays">Stays</a>
+      <a href="index.html#destinations" class="nav-link" data-nav="destinations">Destinations</a>
+      <a href="host.html" class="nav-link" data-nav="hosts">Hosts</a>
+      <a href="help.html" class="nav-link" data-nav="help">Help</a>
+    </nav>
+
+    <div class="flex items-center gap-1.5">
+      <button type="button" class="icon-btn relative" data-open-saved aria-haspopup="dialog" aria-label="Saved stays">
+        <svg viewBox="0 0 24 24" class="h-[19px] w-[19px]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3S4 15.4 4 9.9A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.9c0 5.5-8 10.4-8 10.4Z"></path></svg>
+        <span data-saved-count hidden
+          class="absolute -right-0.5 -top-0.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-coral px-1 text-[10px] font-bold text-white">0</span>
+      </button>
+      <div data-session-slot></div>
+      <button type="button" class="icon-btn md:hidden" data-open-menu aria-haspopup="dialog" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Saved stays drawer ------------------------------------------------------>
+<dialog id="saved-dialog" aria-labelledby="saved-title" class="w-[min(440px,calc(100vw-1.5rem))]">
+  <div class="dialog-panel card max-h-[85dvh] overflow-hidden">
+    <div class="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
+      <h2 id="saved-title" class="display-3">Saved stays <span class="text-muted" data-saved-drawer-count>0</span></h2>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="Close saved stays">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m5.5 5.5 13 13M18.5 5.5l-13 13"></path></svg>
+      </button>
+    </div>
+    <div class="max-h-[62dvh] overflow-y-auto px-5">
+      <ul data-saved-list class="divide-y divide-line"></ul>
+      <div data-saved-empty hidden class="py-12 text-center">
+        <p class="font-display text-xl">Nothing saved yet</p>
+        <p class="mx-auto mt-2 max-w-[26ch] text-sm text-muted">Tap the heart on any stay and it will wait for you here, even after a reload.</p>
+        <a href="search.html" class="btn-ghost btn-sm mt-5">Browse stays</a>
+      </div>
+    </div>
+    <p class="border-t border-line px-5 py-3 text-xs text-muted">Saved on this device only. Phase 2 moves this into your account.</p>
+  </div>
+</dialog>
+
+<!-- Mobile menu ------------------------------------------------------------>>
+<dialog id="menu-dialog" aria-labelledby="menu-title" class="w-[min(420px,calc(100vw-1.5rem))]">
+  <div class="dialog-panel card overflow-hidden">
+    <div class="flex items-center justify-between border-b border-line px-5 py-4">
+      <h2 id="menu-title" class="display-3">Menu</h2>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="Close menu">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m5.5 5.5 13 13M18.5 5.5l-13 13"></path></svg>
+      </button>
+    </div>
+    <nav class="flex flex-col p-2" aria-label="Mobile">
+      <a href="search.html" class="rounded-xl px-3 py-3 text-base hover:bg-sand">Stays</a>
+      <a href="index.html#destinations" class="rounded-xl px-3 py-3 text-base hover:bg-sand">Destinations</a>
+      <a href="host.html" class="rounded-xl px-3 py-3 text-base hover:bg-sand">Hosts</a>
+      <a href="help.html" class="rounded-xl px-3 py-3 text-base hover:bg-sand">Help</a>
+      <div class="my-1 h-px bg-line"></div>
+      <a href="signin.html" class="rounded-xl px-3 py-3 text-base hover:bg-sand">Sign in</a>
+      <a href="signup.html" class="mx-3 my-2 btn-primary btn-block">Create account</a>
+    </nav>
+  </div>
+</dialog>
+
+  <main id="main">
+<section class="shell pt-5">
+  <nav aria-label="Breadcrumb" class="text-xs text-muted">
+    <a href="index.html" class="hover:text-ink">Home</a>
+    <span aria-hidden="true" class="px-1.5">/</span>
+    <a href="search.html" class="hover:text-ink">Stays</a>
+    <span aria-hidden="true" class="px-1.5">/</span>
+    <span data-breadcrumb class="text-ink/70">Listing</span>
+  </nav>
+
+  <div class="mt-4 flex flex-wrap items-end justify-between gap-4">
+    <div class="min-w-0">
+      <h1 class="display-2" data-title>Loading stay…</h1>
+      <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted" data-subline></div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button type="button" class="btn-ghost btn-sm" data-share>
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.5V4"></path><path d="m8 8 4-4 4 4"></path><path d="M5 13v6.5h14V13"></path></svg>
+        Share
+      </button>
+      <span data-save-slot></span>
+    </div>
+  </div>
+
+  <!-- Gallery: swipeable on mobile, collage on desktop --------------------->
+  <div class="relative mt-5">
+    <div data-gallery class="flex snap-x snap-mandatory gap-2 overflow-x-auto pb-1 no-scrollbar sm:grid sm:h-[520px] sm:grid-cols-[1.9fr_1fr] sm:grid-rows-3 sm:gap-2 sm:overflow-visible sm:pb-0"></div>
+    <span data-gallery-counter
+      class="pointer-events-none absolute bottom-4 right-4 rounded-pill bg-ink/70 px-3 py-1.5 text-xs font-medium text-paper backdrop-blur sm:hidden">1 / 4</span>
+  </div>
+</section>
+
+<section class="shell mt-10 pb-24 lg:pb-16">
+  <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_384px] lg:items-start">
+    <div class="min-w-0 space-y-10">
+      <!-- Host strip -->
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-6">
+        <div data-host-strip class="flex items-center gap-3"></div>
+        <div class="flex items-center gap-4 text-sm text-muted" data-host-stats></div>
+      </div>
+
+      <!-- Highlights -->
+      <div data-highlights class="grid gap-4 sm:grid-cols-3"></div>
+
+      <!-- Description -->
+      <div class="border-b border-line pb-8">
+        <h2 class="display-3">About this stay</h2>
+        <div data-description class="copy mt-4 max-w-prose"></div>
+        <div data-collections class="mt-5 flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Sleeping -->
+      <div class="border-b border-line pb-8">
+        <h2 class="display-3">Where you'll sleep</h2>
+        <div data-sleeping class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+
+      <!-- Amenities -->
+      <div class="border-b border-line pb-8">
+        <div class="flex items-center justify-between gap-4">
+          <h2 class="display-3">What this place offers</h2>
+          <button type="button" class="btn-ghost btn-sm" data-open-amenities>All amenities</button>
+        </div>
+        <div data-amenities class="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-2"></div>
+      </div>
+
+      <!-- Availability -->
+      <div class="border-b border-line pb-8" id="availability">
+        <h2 class="display-3">Availability</h2>
+        <p class="mt-2 text-sm text-muted" data-availability-note>Select your dates. Reserved nights are crossed out.</p>
+        <div data-calendar class="mt-5 grid gap-8 sm:grid-cols-2"></div>
+        <div class="mt-5 flex flex-wrap items-center gap-5 text-xs text-muted">
+          <span class="flex items-center gap-2"><span class="inline-block h-3 w-3 rounded-sm bg-ink"></span>Your stay</span>
+          <span class="flex items-center gap-2"><span class="inline-block h-3 w-3 rounded-sm bg-sand"></span>Selected range</span>
+          <span class="flex items-center gap-2"><span class="inline-block h-3 w-3 rounded-sm border border-line bg-white"></span>Reserved</span>
+        </div>
+      </div>
+
+      <!-- House rules -->
+      <div class="border-b border-line pb-8">
+        <h2 class="display-3">House rules</h2>
+        <div class="mt-5 grid gap-8 sm:grid-cols-2">
+          <div>
+            <p class="field-label">Checking in and out</p>
+            <ul class="mt-3 space-y-2 text-sm text-muted" data-checkin-rules></ul>
+          </div>
+          <div>
+            <p class="field-label">During your stay</p>
+            <ul class="mt-3 space-y-2 text-sm text-muted" data-rules></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Location -->
+      <div class="border-b border-line pb-8">
+        <h2 class="display-3">Location</h2>
+        <p class="mt-2 text-sm text-muted" data-location-blurb></p>
+        <div class="mt-5 grid gap-4 lg:grid-cols-[minmax(0,1fr)_220px] lg:items-start">
+          <div class="map-canvas aspect-[1000/543]">
+            <div data-location-map class="absolute inset-0"></div>
+          </div>
+          <div class="text-sm text-muted">
+            <p class="font-medium text-ink">The neighbourhood</p>
+            <ul class="mt-3 space-y-2" data-nearby></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reviews -->
+      <div class="pb-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="display-3" data-reviews-title>Guest reviews</h2>
+          <span data-reviews-rating class="text-sm text-muted"></span>
+        </div>
+        <div data-rating-breakdown class="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-2"></div>
+        <div data-reviews class="mt-8 grid gap-8 sm:grid-cols-2"></div>
+        <p class="mt-6 text-xs text-muted">Reviews are demo content written for this template.</p>
+      </div>
+    </div>
+
+    <!-- Booking panel (desktop) ------------------------------------------->
+    <aside class="hidden lg:sticky lg:top-24 lg:block" aria-label="Reserve this stay">
+      <div data-booking-desktop class="card p-5"></div>
+      <div class="mt-4 rounded-2xl border border-line bg-white/60 p-4 text-xs leading-relaxed text-muted">
+        <p class="font-semibold text-ink">Demo checkout</p>
+        <p class="mt-1">No payment is taken and no card details are ever requested. Your booking is stored in this browser only.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- Mobile reserve bar ---------------------------------------------------->
+<div class="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 backdrop-blur lg:hidden">
+  <div class="shell flex items-center justify-between gap-4 py-3">
+    <div>
+      <p class="text-base font-semibold"><span data-mobile-price>—</span> <span class="text-sm font-normal text-muted">night</span></p>
+      <p class="text-xs text-muted" data-mobile-rating></p>
+    </div>
+    <button type="button" class="btn-primary" data-open-booking>Check availability</button>
+  </div>
+</div>
+
+<!-- Gallery lightbox ------------------------------------------------------>
+<dialog id="gallery-dialog" aria-label="Photo gallery" class="w-[min(1100px,100vw)]">
+  <div class="dialog-panel flex h-[100dvh] flex-col bg-ink/95 p-3 text-paper sm:h-auto sm:rounded-card sm:p-4">
+    <div class="flex items-center justify-between gap-3 pb-3">
+      <p class="text-sm text-paper/80"><span data-gallery-index>1</span> / <span data-gallery-total>4</span> · <span data-gallery-caption></span></p>
+      <button type="button" class="icon-btn border-paper/20 bg-paper/10 text-paper hover:bg-paper/20" data-close-dialog aria-label="Close gallery">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m5.5 5.5 13 13M18.5 5.5l-13 13"></path></svg>
+      </button>
+    </div>
+    <div class="relative flex min-h-0 flex-1 items-center justify-center">
+      <img data-gallery-image src="" alt="" class="max-h-[75dvh] w-auto rounded-xl object-contain">
+      <button type="button" data-gallery-prev class="absolute left-0 top-1/2 -translate-y-1/2 rounded-full bg-paper/15 p-3 text-paper backdrop-blur transition hover:bg-paper/25" aria-label="Previous photo">
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg>
+      </button>
+      <button type="button" data-gallery-next class="absolute right-0 top-1/2 -translate-y-1/2 rounded-full bg-paper/15 p-3 text-paper backdrop-blur transition hover:bg-paper/25" aria-label="Next photo">
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg>
+      </button>
+    </div>
+    <div data-gallery-thumbs class="mt-3 flex gap-2 overflow-x-auto no-scrollbar"></div>
+  </div>
+</dialog>
+
+<!-- Amenities dialog ------------------------------------------------------>
+<dialog id="amenities-dialog" aria-labelledby="amenities-title" class="w-[min(560px,calc(100vw-1.5rem))]">
+  <div class="dialog-panel card max-h-[85dvh] overflow-hidden">
+    <div class="flex items-center justify-between border-b border-line px-5 py-4">
+      <h2 id="amenities-title" class="display-3">All amenities</h2>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="Close amenities">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m5.5 5.5 13 13M18.5 5.5l-13 13"></path></svg>
+      </button>
+    </div>
+    <div class="max-h-[68dvh] overflow-y-auto px-5 py-4" data-amenities-all></div>
+  </div>
+</dialog>
+
+<!-- Mobile booking sheet -------------------------------------------------->
+<dialog id="booking-dialog" aria-labelledby="booking-title" class="w-[min(520px,100vw)] self-end sm:self-center">
+  <div class="dialog-panel rounded-t-card bg-paper sm:rounded-card">
+    <div class="flex items-center justify-between border-b border-line px-5 py-4">
+      <h2 id="booking-title" class="display-3">Your stay</h2>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="Close booking panel">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m5.5 5.5 13 13M18.5 5.5l-13 13"></path></svg>
+      </button>
+    </div>
+    <div class="max-h-[72dvh] overflow-y-auto px-5 py-4">
+      <div data-booking-mobile></div>
+    </div>
+  </div>
+</dialog>
+  </main>
+  <footer class="mt-8 border-t border-line bg-paper">
+  <div class="shell py-14">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div>
+        <a href="index.html" class="flex items-center gap-2.5" aria-label="StayNest home">
+          <svg viewBox="0 0 32 32" class="h-8 w-8" aria-hidden="true">
+            <rect width="32" height="32" rx="10" fill="#C4472F"></rect>
+            <path d="M16 8.8 23.4 15.6h-3.1v5.3h-8.6v-5.3H8.6Z" fill="#FBF8F4"></path>
+          </svg>
+          <span class="font-display text-[1.35rem] tracking-tight">StayNest</span>
+        </a>
+        <p class="mt-4 max-w-[34ch] text-sm leading-relaxed text-muted">
+          A demo marketplace for US vacation rentals. Every listing, host and review is fictional, and no real payment is ever taken.
+        </p>
+        <p class="mt-4 text-sm text-muted">Questions? <a href="help.html" class="link">Read the help centre</a></p>
+      </div>
+
+      <nav aria-label="Explore">
+        <h2 class="eyebrow">Explore</h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li><a href="search.html" class="link-plain">All stays</a></li>
+          <li><a href="index.html#destinations" class="link-plain">Destinations</a></li>
+          <li><a href="search.html?sort=rating" class="link-plain">Top rated</a></li>
+          <li><a href="host.html" class="link-plain">Meet a host</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Support">
+        <h2 class="eyebrow">Support</h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li><a href="help.html" class="link-plain">Help centre</a></li>
+          <li><a href="help.html#booking" class="link-plain">Booking and payment</a></li>
+          <li><a href="help.html#cancellation" class="link-plain">Cancellations</a></li>
+          <li><a href="confirmation.html" class="link-plain">Find a booking</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Account and legal">
+        <h2 class="eyebrow">Account</h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li><a href="signin.html" class="link-plain">Sign in</a></li>
+          <li><a href="signup.html" class="link-plain">Create account</a></li>
+          <li><a href="#/trips" class="link-plain" data-phase2>My trips <span class="badge ml-1">Phase 2</span></a></li>
+          <li><a href="terms.html" class="link-plain">Terms</a></li>
+          <li><a href="privacy.html" class="link-plain">Privacy</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+      <p>© <span data-year>2026</span> StayNest. A demonstration project, not a real booking service.</p>
+      <p class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span>Prices in USD</span>
+        <span aria-hidden="true">·</span>
+        <span>Photography is AI-generated for this demo</span>
+      </p>
+    </div>
+  </div>
+</footer>
+
+  <script type="module" src="assets/js/ui.js"></script>
+  <script type="module" src="assets/js/property.js"></script>
+</body>
+</html>

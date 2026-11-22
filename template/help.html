@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help centre — StayNest</title>
+  <meta name="description" content="Answers to common questions about booking, paying, cancelling and hosting on StayNest.">
+  <meta name="theme-color" content="#FBF8F4">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="help" class="">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[70] focus:rounded-pill focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper">Skip to content</a>
+  <header class="header-shell">
+  <div class="shell flex h-[68px] items-center justify-between gap-3">
+    <a href="index.html" class="group flex items-center gap-2.5" aria-label="StayNest home">
+      <svg viewBox="0 0 32 32" class="h-8 w-8 transition duration-300 ease-gentle group-hover:-rotate-3" aria-hidden="true">
+        <rect width="32" height="32" rx="10" fill="#C4472F"></rect>
+        <path d="M16 8.8 23.4 15.6h-3.1v5.3h-8.6v-5.3H8.6Z" fill="#FBF8F4"></path>
+        <path d="M9.4 24.4c2.2 0 2.2-1.6 4.4-1.6s2.2 1.6 4.4 1.6 2.2-1.6 4.4-1.6" stroke="#221E1A" stroke-width="1.7" stroke-linecap="round" fill="none" opacity=".55"></path>
+      </svg>
+      <span class="font-display text-[1.35rem] tracking-tight">StayNest</span>
+    </a>
+
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Primary">
+      <a href="search.html" class="nav-link" data-nav="stays">Stays</a>
+      <a href="index.html#destinations" class="nav-link" data-nav="destinations">Destinations</a>
+      <a href="host.html" class="nav-link" data-nav="hosts">Hosts</a>
+      <a href="help.html" class="nav-link" data-nav="help">Help</a>
+    </nav>
+
+    <div class="flex items-center gap-1.5">
+      <button type="button" class="icon-btn relative" data-open-saved aria-haspopup="dialog" aria-label="Saved stays">
+        <svg viewBox="0 0 24 24" class="h-[19px] w-[19px]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3S4 15.4 4 9.9A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.9c0 5.5-8 10.4-8 10.4Z"></path></svg>
+        <span data-saved-count hidden
+          class="absolute -right-0.5 -top-0.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-coral px-1 text-[10px] font-bold text-white">0</span>
+      </button>
+      <div data-session-slot></div>
+      <button type="button" class="icon-btn md:hidden" data-open-menu aria-haspopup="dialog" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Saved stays drawer ------------------------------------------------------>
+<dialog id="saved-dialog" aria-labelledby="saved-title" class="w-[min(440px,calc(100vw-1.5rem))]">
+  <div class="dialog-panel card max-h-[85dvh] overflow-hidden">
+    <div class="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
+      <h2 id="saved-title" class="display-3">Saved stays <span class="text-muted" data-saved-drawer-count>0</span></h2>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="Close saved stays">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m5.5 5.5 13 13M18.5 5.5l-13 13"></path></svg>
+      </button>
+    </div>
+    <div class="max-h-[62dvh] overflow-y-auto px-5">
+      <ul data-saved-list class="divide-y divide-line"></ul>
+      <div data-saved-empty hidden class="py-12 text-center">
+        <p class="font-display text-xl">Nothing saved yet</p>
+        <p class="mx-auto mt-2 max-w-[26ch] text-sm text-muted">Tap the heart on any stay and it will wait for you here, even after a reload.</p>
+        <a href="search.html" class="btn-ghost btn-sm mt-5">Browse stays</a>
+      </div>
+    </div>
+    <p class="border-t border-line px-5 py-3 text-xs text-muted">Saved on this device only. Phase 2 moves this into your account.</p>
+  </div>
+</dialog>
+
+<!-- Mobile menu ------------------------------------------------------------>>
+<dialog id="menu-dialog" aria-labelledby="menu-title" class="w-[min(420px,calc(100vw-1.5rem))]">
+  <div class="dialog-panel card overflow-hidden">
+    <div class="flex items-center justify-between border-b border-line px-5 py-4">
+      <h2 id="menu-title" class="display-3">Menu</h2>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="Close menu">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m5.5 5.5 13 13M18.5 5.5l-13 13"></path></svg>
+      </button>
+    </div>
+    <nav class="flex flex-col p-2" aria-label="Mobile">
+      <a href="search.html" class="rounded-xl px-3 py-3 text-base hover:bg-sand">Stays</a>
+      <a href="index.html#destinations" class="rounded-xl px-3 py-3 text-base hover:bg-sand">Destinations</a>
+      <a href="host.html" class="rounded-xl px-3 py-3 text-base hover:bg-sand">Hosts</a>
+      <a href="help.html" class="rounded-xl px-3 py-3 text-base hover:bg-sand">Help</a>
+      <div class="my-1 h-px bg-line"></div>
+      <a href="signin.html" class="rounded-xl px-3 py-3 text-base hover:bg-sand">Sign in</a>
+      <a href="signup.html" class="mx-3 my-2 btn-primary btn-block">Create account</a>
+    </nav>
+  </div>
+</dialog>
+
+  <main id="main">
+<section class="border-b border-line bg-sand/40">
+  <div class="shell py-14">
+    <p class="eyebrow">Help centre</p>
+    <h1 class="display-1 mt-3 max-w-[18ch] text-balance">Questions, answered plainly.</h1>
+    <p class="lede mt-4 max-w-[52ch]">
+      Everything below is written for this demo. Where a real service would take money or move a booking,
+      the answer says what would happen instead.
+    </p>
+    <nav class="mt-7 flex flex-wrap gap-2" aria-label="Help topics">
+      <a href="#booking" class="chip">Booking</a>
+      <a href="#payment" class="chip">Payments and fees</a>
+      <a href="#cancellation" class="chip">Cancellations</a>
+      <a href="#stay" class="chip">During your stay</a>
+      <a href="#hosting" class="chip">Hosting</a>
+    </nav>
+  </div>
+</section>
+
+<section class="shell section">
+  <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+    <div class="space-y-12">
+      <div id="booking">
+        <h2 class="display-2">Booking</h2>
+        <div class="mt-4 divide-y divide-line border-y border-line">
+          <details class="faq">
+            <summary>How do I search by dates and guests?<span class="faq-chevron text-muted transition">
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg>
+            </span></summary>
+            <p>Use the search bar on the homepage or the results page. Pick a destination, add check-in and check-out dates, then set the guest count. Results update immediately and the URL keeps your search, so you can share it or reload it.</p>
+          </details>
+          <details class="faq">
+            <summary>What does the date summary on results mean?<span class="faq-chevron text-muted transition">
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg>
+            </span></summary>
+            <p>It shows the dates you searched, the number of nights and how many stays match. If you have not chosen dates, it says "Flexible dates" and availability is not filtered.</p>
+          </details>
+          <details class="faq">
+            <summary>Can I book without an account?<span class="faq-chevron text-muted transition">
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg>
+            </span></summary>
+            <p>Yes. Checkout only asks for a name and email so the demo booking has an owner. Signing in is optional and only keeps the header consistent.</p>
+          </details>
+          <details class="faq">
+            <summary>Why do some dates show as unavailable?<span class="faq-chevron text-muted transition">
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg>
+            </span></summary>
+            <p>Each listing carries a small set of reserved date ranges. Those nights are crossed out on the availability calendar and cannot be selected.</p>
+          </details>
+        </div>
+      </div>
+
+      <div id="payment">
+        <h2 class="display-2">Payments and fees</h2>
+        <div class="mt-4 divide-y divide-line border-y border-line">
+          <details class="faq">
+            <summary>What is included in the total?<span class="faq-chevron text-muted transition">
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg>
+            </span></summary>
+            <p>Nightly rate multiplied by the number of nights, the listing's one-off cleaning fee, an 11% service fee and an 8.5% lodging tax on the room and cleaning total. Every screen that shows money uses the same calculation.</p>
+          </details>
+          <details class="faq">
+            <summary>Is my card charged?<span class="faq-chevron text-muted transition">
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg>
+            </span></summary>
+            <p>No. This template never asks for card details and stores none. Confirming a booking writes a demo record to this browser and nothing else.</p>
+          </details>
+          <details class="faq">
+            <summary>Which currency are prices in?<span class="faq-chevron text-muted transition">
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg>
+            </span></summary>
+            <p>US dollars, always. Listings are priced in whole dollars for readability, with fees and tax shown separately.</p>
+          </details>
+        </div>
+      </div>
+
+      <div id="cancellation">
+        <h2 class="display-2">Cancellations</h2>
+        <div class="mt-4 divide-y divide-line border-y border-line">
+          <details class="faq">
+            <summary>What is the cancellation policy?<span class="faq-chevron text-muted transition">
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg>
+            </span></summary>
+            <p>Free cancellation for five days after booking. After that, cancel up to seven days before check-in for a 50% refund. Inside seven days the stay is non-refundable. This policy is illustrative in the demo.</p>
+          </details>
+          <details class="faq">
+            <summary>How do I cancel a demo booking?<span class="faq-chevron text-muted transition">
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg>
+            </span></summary>
+            <p>You cannot yet. Cancelling and changing a booking arrives with My trips in Phase 2. For now the booking record in this browser is the source of truth.</p>
+          </details>
+          <details class="faq">
+            <summary>Where do I find my booking reference?<span class="faq-chevron text-muted transition">
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg>
+            </span></summary>
+            <p>It is on the confirmation screen, in the format SN-XXXXXX. You can look it up again from <a href="confirmation.html" class="link">Find a booking</a>.</p>
+          </details>
+        </div>
+      </div>
+
+      <div id="stay">
+        <h2 class="display-2">During your stay</h2>
+        <div class="mt-4 divide-y divide-line border-y border-line">
+          <details class="faq">
+            <summary>When is check-in and check-out?<span class="faq-chevron text-muted transition">
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg>
+            </span></summary>
+            <p>Each listing shows its own times under House rules, usually check-in from 3pm or 4pm and check-out by 10am or 11am. Most homes use self check-in with a keypad.</p>
+          </details>
+          <details class="faq">
+            <summary>Where is the exact address?<span class="faq-chevron text-muted transition">
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg>
+            </span></summary>
+            <p>The listing page shows a general location only. In a live product the address and arrival notes are released once a booking is confirmed.</p>
+          </details>
+          <details class="faq">
+            <summary>Are the maps real?<span class="faq-chevron text-muted transition">
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg>
+            </span></summary>
+            <p>No. The map is a simplified US outline with markers placed from each listing's coordinates. No map provider is connected, so there are no tiles or satellite imagery.</p>
+          </details>
+        </div>
+      </div>
+
+      <div id="hosting">
+        <h2 class="display-2">Hosting</h2>
+        <div class="mt-4 divide-y divide-line border-y border-line">
+          <details class="faq">
+            <summary>What does it cost to host?<span class="faq-chevron text-muted transition">
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg>
+            </span></summary>
+            <p>A flat 3% host fee on the nightly subtotal. Cleaning fees are set by the host and pass through in full.</p>
+          </details>
+          <details class="faq">
+            <summary>When do hosts get paid?<span class="faq-chevron text-muted transition">
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg>
+            </span></summary>
+            <p>Payouts are released 24 hours after check-in in a live build. Nothing is paid in this demo, and no payout account is connected.</p>
+          </details>
+          <details class="faq">
+            <summary>Can I list my own home here?<span class="faq-chevron text-muted transition">
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg>
+            </span></summary>
+            <p>Listing tools are part of Phase 2. Until then, <a href="host.html" class="link">meet the hosts</a> to see how a profile and its stays are presented.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <aside class="space-y-4 lg:sticky lg:top-24">
+      <div class="card p-5">
+        <p class="field-label">Still stuck?</p>
+        <p class="mt-2 text-sm text-muted">The fastest route is the booking reference lookup, which reads your saved demo bookings.</p>
+        <a href="confirmation.html" class="btn-primary btn-sm btn-block mt-4">Find a booking</a>
+        <a href="mailto:hello@staynest.example" class="btn-ghost btn-sm btn-block mt-2">Email support</a>
+        <p class="mt-3 text-xs text-muted">Replies within one business day. This address is a placeholder.</p>
+      </div>
+      <div class="rounded-card border border-line bg-sand/50 p-5">
+        <p class="font-display text-lg">Reading the demo</p>
+        <p class="mt-2 text-sm leading-relaxed text-muted">Anything that would normally cost money, send an email or notify a host is simulated and labelled as such.</p>
+        <a href="terms.html" class="link mt-3 inline-block text-sm">Read the demo terms</a>
+      </div>
+    </aside>
+  </div>
+</section>
+  </main>
+  <footer class="mt-8 border-t border-line bg-paper">
+  <div class="shell py-14">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div>
+        <a href="index.html" class="flex items-center gap-2.5" aria-label="StayNest home">
+          <svg viewBox="0 0 32 32" class="h-8 w-8" aria-hidden="true">
+            <rect width="32" height="32" rx="10" fill="#C4472F"></rect>
+            <path d="M16 8.8 23.4 15.6h-3.1v5.3h-8.6v-5.3H8.6Z" fill="#FBF8F4"></path>
+          </svg>
+          <span class="font-display text-[1.35rem] tracking-tight">StayNest</span>
+        </a>
+        <p class="mt-4 max-w-[34ch] text-sm leading-relaxed text-muted">
+          A demo marketplace for US vacation rentals. Every listing, host and review is fictional, and no real payment is ever taken.
+        </p>
+        <p class="mt-4 text-sm text-muted">Questions? <a href="help.html" class="link">Read the help centre</a></p>
+      </div>
+
+      <nav aria-label="Explore">
+        <h2 class="eyebrow">Explore</h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li><a href="search.html" class="link-plain">All stays</a></li>
+          <li><a href="index.html#destinations" class="link-plain">Destinations</a></li>
+          <li><a href="search.html?sort=rating" class="link-plain">Top rated</a></li>
+          <li><a href="host.html" class="link-plain">Meet a host</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Support">
+        <h2 class="eyebrow">Support</h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li><a href="help.html" class="link-plain">Help centre</a></li>
+          <li><a href="help.html#booking" class="link-plain">Booking and payment</a></li>
+          <li><a href="help.html#cancellation" class="link-plain">Cancellations</a></li>
+          <li><a href="confirmation.html" class="link-plain">Find a booking</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Account and legal">
+        <h2 class="eyebrow">Account</h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li><a href="signin.html" class="link-plain">Sign in</a></li>
+          <li><a href="signup.html" class="link-plain">Create account</a></li>
+          <li><a href="#/trips" class="link-plain" data-phase2>My trips <span class="badge ml-1">Phase 2</span></a></li>
+          <li><a href="terms.html" class="link-plain">Terms</a></li>
+          <li><a href="privacy.html" class="link-plain">Privacy</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+      <p>© <span data-year>2026</span> StayNest. A demonstration project, not a real booking service.</p>
+      <p class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span>Prices in USD</span>
+        <span aria-hidden="true">·</span>
+        <span>Photography is AI-generated for this demo</span>
+      </p>
+    </div>
+  </div>
+</footer>
+
+  <script type="module" src="assets/js/ui.js"></script>
+  
+</body>
+</html>
