@@ -36,13 +36,13 @@ function signOut(): void {
 </script>
 
 <template>
-  <div class="min-h-screen bg-paper lg:grid lg:grid-cols-[248px_1fr]">
-    <aside class="hidden border-r border-line bg-white lg:flex lg:flex-col">
+  <div class="min-h-screen bg-paper lg:grid lg:grid-cols-[248px_1fr] lg:items-start">
+    <aside class="hidden border-r border-line bg-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:self-start">
       <div class="flex items-center gap-2 px-5 py-5">
         <AppLogo />
         <span class="rounded-pill bg-ink px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-paper">Admin</span>
       </div>
-      <nav class="flex-1 space-y-1 px-3" aria-label="Admin sections">
+      <nav class="no-scrollbar flex-1 space-y-1 overflow-y-auto px-3 pb-2" aria-label="Admin sections">
         <RouterLink
           v-for="item in nav"
           :key="item.to"
