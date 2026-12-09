@@ -36,8 +36,11 @@ const FALLBACK = {
   heroImage: '',
   homeFeaturedTitle: 'Places guests keep coming back to',
   homeFeaturedSubtitle: 'Featured stays',
+  homeFeaturedLinkLabel: 'Browse all stays',
   homeDestinationsTitle: 'Where people are going this season',
   homeDestinationsSubtitle: 'Popular in the US',
+  homeDestinationsBody: 'Coast to desert to mountains. Pick a place and we will show you what is open.',
+  homeDestinationsLinkLabel: 'All destinations',
   homeWeekendTitle: 'Two nights, no long haul',
   homeWeekendSubtitle: 'Weekend getaways',
   homeHowTitle: 'Three steps, no phone calls',
@@ -161,7 +164,7 @@ onMounted(async () => {
           <h2 class="section-title mt-2">{{ copy.homeFeaturedTitle }}</h2>
         </div>
         <RouterLink to="/search" class="btn-ghost !py-2.5 text-sm">
-          Browse all stays <AppIcon name="arrow-right" :size="15" />
+          {{ copy.homeFeaturedLinkLabel }} <AppIcon name="arrow-right" :size="15" />
         </RouterLink>
       </div>
 
@@ -179,8 +182,9 @@ onMounted(async () => {
         <div>
           <p class="label">{{ copy.homeDestinationsSubtitle }}</p>
           <h2 class="section-title mt-2">{{ copy.homeDestinationsTitle }}</h2>
+          <p class="mt-2 max-w-lg text-sm text-muted">{{ copy.homeDestinationsBody }}</p>
         </div>
-        <RouterLink to="/search" class="text-sm font-semibold link-underline">All destinations</RouterLink>
+        <RouterLink to="/search" class="text-sm font-semibold link-underline">{{ copy.homeDestinationsLinkLabel }}</RouterLink>
       </div>
       <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <RouterLink v-for="(d, i) in dests" :key="d.slug" :to="`/search?destination=${encodeURIComponent(d.name)}`"

@@ -304,6 +304,7 @@ class Presenter
             'blurb' => $d->blurb,
             'photo' => $d->photo,
             'sort' => (int) $d->sort,
+            'status' => $d->status ?: 'published',
             'stayCount' => $stayCount,
         ];
     }

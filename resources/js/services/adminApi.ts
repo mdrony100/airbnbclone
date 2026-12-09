@@ -38,7 +38,19 @@ export const adminApi = {
     return apiFetch<Paged<AdminPropertyRow>>(`/admin/properties${query(params)}`, auth)
   },
 
-  updateProperty(id: string, patch: { status?: PropertyStatus; featured?: boolean; rejectionReason?: string }): Promise<AdminPropertyRow> {
+  updateProperty(id: string, patch: {
+    status?: PropertyStatus
+    featured?: boolean
+    rejectionReason?: string
+    title?: string
+    summary?: string
+    pricePerNight?: number
+    cleaningFee?: number
+    guests?: number
+    bedrooms?: number
+    beds?: number
+    baths?: number
+  }): Promise<AdminPropertyRow> {
     return apiFetch<AdminPropertyRow>(`/admin/properties/${encodeURIComponent(id)}`, { ...auth, method: 'PATCH', body: JSON.stringify(patch) })
   },
 
@@ -86,7 +98,7 @@ export const adminApi = {
     return apiFetch<AdminDestinationRow>('/admin/destinations', { ...auth, method: 'POST', body: JSON.stringify(payload) })
   },
 
-  updateDestination(slug: string, payload: Partial<{ name: string; state: string; blurb: string; photo: string; sort: number }>): Promise<AdminDestinationRow> {
+  updateDestination(slug: string, payload: Partial<{ name: string; state: string; blurb: string; photo: string; sort: number; status: ReviewStatus }>): Promise<AdminDestinationRow> {
     return apiFetch<AdminDestinationRow>(`/admin/destinations/${encodeURIComponent(slug)}`, { ...auth, method: 'PATCH', body: JSON.stringify(payload) })
   },
 

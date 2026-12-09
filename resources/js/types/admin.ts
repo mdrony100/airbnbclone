@@ -164,6 +164,7 @@ export interface AdminDestinationRow {
   blurb: string
   photo: string
   sort: number
+  status: ReviewStatus
   stayCount: number
 }
 

@@ -40,8 +40,11 @@ const copyKeys = [
   ['heroImage', 'Hero image URL (optional)', 'input'],
   ['homeFeaturedTitle', 'Featured section heading', 'input'],
   ['homeFeaturedSubtitle', 'Featured section eyebrow', 'input'],
+  ['homeFeaturedLinkLabel', 'Featured link label', 'input'],
   ['homeDestinationsTitle', 'Destinations heading', 'input'],
   ['homeDestinationsSubtitle', 'Destinations eyebrow', 'input'],
+  ['homeDestinationsBody', 'Destinations paragraph', 'textarea'],
+  ['homeDestinationsLinkLabel', 'Destinations link label', 'input'],
   ['homeWeekendTitle', 'Weekend heading', 'input'],
   ['homeWeekendSubtitle', 'Weekend eyebrow', 'input'],
   ['homeHowTitle', 'How it works heading', 'input'],
@@ -63,10 +66,10 @@ const copyKeys = [
 
 const copyGroups = computed(() => [
   { title: 'Hero', keys: copyKeys.slice(0, 6) },
-  { title: 'Section headings', keys: copyKeys.slice(6, 14) },
-  { title: 'How it works', keys: copyKeys.slice(14, 20) },
-  { title: 'Guest stories and host block', keys: copyKeys.slice(20, 26) },
-  { title: 'FAQ', keys: copyKeys.slice(26) },
+  { title: 'Section headings', keys: copyKeys.slice(6, 17) },
+  { title: 'How it works', keys: copyKeys.slice(17, 23) },
+  { title: 'Guest stories and host block', keys: copyKeys.slice(23, 29) },
+  { title: 'FAQ', keys: copyKeys.slice(29) },
 ])
 
 async function load(): Promise<void> {
@@ -146,7 +149,7 @@ async function saveDestination(row: AdminDestinationRow): Promise<void> {
   busy.value = row.slug
   try {
     const updated = await adminApi.updateDestination(row.slug, {
-      name: row.name, state: row.state, blurb: row.blurb, photo: row.photo, sort: row.sort,
+      name: row.name, state: row.state, blurb: row.blurb, photo: row.photo, sort: row.sort, status: row.status,
     })
     const index = destinations.value.findIndex((d) => d.slug === row.slug)
     if (index >= 0) destinations.value[index] = updated
@@ -156,6 +159,11 @@ async function saveDestination(row: AdminDestinationRow): Promise<void> {
   } finally {
     busy.value = null
   }
+}
+
+async function toggleDestination(row: AdminDestinationRow): Promise<void> {
+  row.status = row.status === 'published' ? 'hidden' : 'published'
+  await saveDestination(row)
 }
 
 async function removeDestination(row: AdminDestinationRow): Promise<void> {
@@ -357,7 +365,9 @@ onMounted(load)
                 <p class="text-xs text-muted">{{ row.stayCount }} stays · sort {{ row.sort }}</p>
               </div>
             </div>
-            <div class="flex gap-2">
+            <div class="flex items-center gap-2">
+              <AdminPill :status="row.status" />
+              <button class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-ink" @click="toggleDestination(row)">{{ row.status === 'published' ? 'Hide' : 'Publish' }}</button>
               <button class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-ink disabled:opacity-50" :disabled="busy === row.slug" @click="saveDestination(row)">Save</button>
               <button class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-coral-dark" @click="removeDestination(row)">Delete</button>
             </div>

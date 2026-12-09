@@ -60,7 +60,26 @@ class PropertyController extends Controller
             'status' => ['nullable', 'string', 'in:published,draft,paused,suspended'],
             'featured' => ['nullable', 'boolean'],
             'rejectionReason' => ['nullable', 'string', 'max:400'],
+            'title' => ['sometimes', 'string', 'max:120'],
+            'summary' => ['sometimes', 'string', 'max:400'],
+            'pricePerNight' => ['sometimes', 'integer', 'min:1', 'max:100000'],
+            'cleaningFee' => ['sometimes', 'integer', 'min:0', 'max:10000'],
+            'guests' => ['sometimes', 'integer', 'min:1', 'max:40'],
+            'bedrooms' => ['sometimes', 'integer', 'min:0', 'max:30'],
+            'beds' => ['sometimes', 'integer', 'min:1', 'max:40'],
+            'baths' => ['sometimes', 'numeric', 'min:0', 'max:20'],
         ]);
+
+        $columns = [
+            'title' => 'title', 'summary' => 'summary', 'pricePerNight' => 'price_per_night',
+            'cleaningFee' => 'cleaning_fee', 'guests' => 'guests', 'bedrooms' => 'bedrooms',
+            'beds' => 'beds', 'baths' => 'baths',
+        ];
+        foreach ($columns as $input => $column) {
+            if (array_key_exists($input, $data)) {
+                $property->{$column} = $data[$input];
+            }
+        }
 
         if (isset($data['status'])) {
             $property->status = $data['status'];

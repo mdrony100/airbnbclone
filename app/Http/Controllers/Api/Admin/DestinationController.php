@@ -15,7 +15,12 @@ class DestinationController extends Controller
 {
     public function index(): JsonResponse
     {
-        return response()->json(['data' => Destination::presented()]);
+        $rows = Destination::orderBy('sort')->get()->map(fn (Destination $d) => Presenter::destination(
+            $d,
+            Property::query()->published()->where('city', 'like', "%{$d->name}%")->count(),
+        ))->values();
+
+        return response()->json(['data' => $rows]);
     }
 
     public function store(Request $request): JsonResponse
@@ -71,6 +76,7 @@ class DestinationController extends Controller
             'blurb' => ['sometimes', 'nullable', 'string', 'max:300'],
             'photo' => ['sometimes', 'nullable', 'string', 'max:400'],
             'sort' => ['sometimes', 'integer', 'min:0', 'max:999'],
+            'status' => ['sometimes', 'string', 'in:published,hidden'],
         ]);
     }
 }

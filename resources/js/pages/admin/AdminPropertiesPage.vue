@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref, watch } from 'vue'
+import { onMounted, reactive, ref, watch } from 'vue'
 import AdminPageHeader from '@/components/admin/AdminPageHeader.vue'
 import AdminPill from '@/components/admin/AdminPill.vue'
 import AdminEmpty from '@/components/admin/AdminEmpty.vue'
@@ -14,6 +14,10 @@ const page = ref(1)
 const loading = ref(true)
 const error = ref('')
 const notice = ref('')
+const editing = ref<string | null>(null)
+const draft = reactive({
+  title: '', summary: '', pricePerNight: 0, cleaningFee: 0, guests: 1, bedrooms: 0, beds: 1, baths: 1,
+})
 
 async function load(): Promise<void> {
   loading.value = true
@@ -50,6 +54,33 @@ async function setStatus(row: AdminPropertyRow, next: PropertyStatus): Promise<v
     const index = rows.value.findIndex((r) => r.id === row.id)
     if (index >= 0) rows.value[index] = updated
     notice.value = `${updated.title} is now ${next}.`
+  } catch (e) {
+    error.value = (e as Error).message
+  }
+}
+
+function startEdit(row: AdminPropertyRow): void {
+  editing.value = editing.value === row.id ? null : row.id
+  const source = row as unknown as Record<string, number | string>
+  draft.title = row.title
+  draft.summary = row.summary ?? ''
+  draft.pricePerNight = Number(source.pricePerNight ?? 0)
+  draft.cleaningFee = Number(source.cleaningFee ?? 0)
+  draft.guests = Number(source.guests ?? 1)
+  draft.bedrooms = Number(source.bedrooms ?? 0)
+  draft.beds = Number(source.beds ?? 1)
+  draft.baths = Number(source.baths ?? 1)
+}
+
+async function saveContent(row: AdminPropertyRow): Promise<void> {
+  error.value = ''
+  notice.value = ''
+  try {
+    const updated = await adminApi.updateProperty(row.id, { ...draft })
+    const index = rows.value.findIndex((r) => r.id === row.id)
+    if (index >= 0) rows.value[index] = { ...rows.value[index], ...updated }
+    notice.value = `${updated.title} updated. The homepage cards use this data.`
+    editing.value = null
   } catch (e) {
     error.value = (e as Error).message
   }
@@ -133,12 +164,47 @@ onMounted(load)
             <option value="paused">paused</option>
             <option value="suspended">suspended</option>
           </select>
-          <div class="flex gap-2">
+          <div class="flex flex-wrap gap-2">
+            <button class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-ink hover:bg-sand/60" @click="startEdit(row)">
+              {{ editing === row.id ? 'Close editor' : 'Edit content' }}
+            </button>
             <button class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-ink hover:bg-sand/60" @click="toggleFeatured(row)">
               {{ row.featured ? 'Unfeature' : 'Feature' }}
             </button>
             <button class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-coral-dark hover:bg-coral-soft" @click="remove(row)">Delete</button>
           </div>
+        </div>
+
+        <div v-if="editing === row.id" class="mt-4 rounded-xl border border-line bg-sand/30 p-3">
+          <div class="grid gap-2 sm:grid-cols-2">
+            <label class="block text-[11px] font-semibold uppercase tracking-wide text-muted">Title
+              <input v-model="draft.title" class="mt-1 w-full rounded-lg border border-line px-2 py-1.5 text-sm font-normal normal-case text-ink outline-none focus:border-coral" />
+            </label>
+            <label class="block text-[11px] font-semibold uppercase tracking-wide text-muted">Summary
+              <input v-model="draft.summary" class="mt-1 w-full rounded-lg border border-line px-2 py-1.5 text-sm font-normal normal-case text-ink outline-none focus:border-coral" />
+            </label>
+          </div>
+          <div class="mt-2 grid gap-2 sm:grid-cols-3 lg:grid-cols-6">
+            <label class="block text-[11px] font-semibold uppercase tracking-wide text-muted">Nightly $
+              <input v-model.number="draft.pricePerNight" type="number" min="1" class="mt-1 w-full rounded-lg border border-line px-2 py-1.5 text-sm font-normal text-ink outline-none focus:border-coral" />
+            </label>
+            <label class="block text-[11px] font-semibold uppercase tracking-wide text-muted">Cleaning $
+              <input v-model.number="draft.cleaningFee" type="number" min="0" class="mt-1 w-full rounded-lg border border-line px-2 py-1.5 text-sm font-normal text-ink outline-none focus:border-coral" />
+            </label>
+            <label class="block text-[11px] font-semibold uppercase tracking-wide text-muted">Sleeps
+              <input v-model.number="draft.guests" type="number" min="1" class="mt-1 w-full rounded-lg border border-line px-2 py-1.5 text-sm font-normal text-ink outline-none focus:border-coral" />
+            </label>
+            <label class="block text-[11px] font-semibold uppercase tracking-wide text-muted">Bedrooms
+              <input v-model.number="draft.bedrooms" type="number" min="0" class="mt-1 w-full rounded-lg border border-line px-2 py-1.5 text-sm font-normal text-ink outline-none focus:border-coral" />
+            </label>
+            <label class="block text-[11px] font-semibold uppercase tracking-wide text-muted">Beds
+              <input v-model.number="draft.beds" type="number" min="1" class="mt-1 w-full rounded-lg border border-line px-2 py-1.5 text-sm font-normal text-ink outline-none focus:border-coral" />
+            </label>
+            <label class="block text-[11px] font-semibold uppercase tracking-wide text-muted">Baths
+              <input v-model.number="draft.baths" type="number" min="0" step="0.5" class="mt-1 w-full rounded-lg border border-line px-2 py-1.5 text-sm font-normal text-ink outline-none focus:border-coral" />
+            </label>
+          </div>
+          <button class="mt-3 rounded-pill bg-ink px-4 py-2 text-xs font-semibold text-paper" @click="saveContent(row)">Save listing</button>
         </div>
       </article>
     </div>
