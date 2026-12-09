@@ -104,6 +104,8 @@ class Presenter
             'verified' => (bool) $u->email_verified_at,
             'joined' => $u->joined?->toDateString() ?? $u->created_at?->toDateString(),
             'mode' => $u->mode ?: 'traveling',
+            'role' => $u->role ?: 'customer',
+            'status' => $u->status ?: 'active',
             'host' => $u->host ?? ['status' => 'none', 'submittedAt' => null, 'decidedAt' => null, 'rejectionReason' => null, 'reviewedBy' => null],
             'hostProfile' => $u->host_profile,
             'notifications' => $u->notifications ?? [

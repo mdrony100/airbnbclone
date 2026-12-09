@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
-import { api } from '@/services/api'
+import { api, apiFetch } from '@/services/api'
 import type { SessionUser } from '@/types'
 
 const ACCOUNT_KEY = 'staynest.session.account.v1'
@@ -15,6 +15,20 @@ export const useAuthStore = defineStore('auth', () => {
   const user = ref<SessionUser | null>(api.currentUser())
   const accountId = ref<string | null>(localStorage.getItem(ACCOUNT_KEY))
   const loading = ref(false)
+  const role = ref<SessionUser['role']>(api.currentUser()?.role ?? 'customer')
+
+  const isAdmin = computed(() => role.value === 'admin')
+
+  /** Re-reads the role from the API so admin routes cannot be entered on a stale client value. */
+  async function syncRole(): Promise<void> {
+    try {
+      const res = await apiFetch<{ user: SessionUser }>('/auth/me', { auth: true })
+      role.value = res.user.role ?? 'customer'
+      if (user.value) user.value = { ...user.value, role: role.value }
+    } catch {
+      /* signed out or token rejected */
+    }
+  }
 
   const isSignedIn = computed(() => Boolean(user.value || accountId.value))
 
@@ -35,6 +49,7 @@ export const useAuthStore = defineStore('auth', () => {
     loading.value = true
     try {
       user.value = await api.login(email, password)
+      role.value = user.value?.role ?? 'customer'
       rememberAccount(accountIdForEmail(email) ?? DEMO_ACCOUNTS.guest.id)
     } finally {
       loading.value = false
@@ -45,6 +60,7 @@ export const useAuthStore = defineStore('auth', () => {
     loading.value = true
     try {
       user.value = await api.register(name, email, password)
+      role.value = user.value?.role ?? 'customer'
       rememberAccount(accountIdForEmail(email) ?? DEMO_ACCOUNTS.guest.id)
     } finally {
       loading.value = false
@@ -73,5 +89,5 @@ export const useAuthStore = defineStore('auth', () => {
     rememberAccount(null)
   }
 
-  return { user, accountId, loading, isSignedIn, login, register, verify, logout, demoSignIn }
+  return { user, accountId, role, isAdmin, syncRole, loading, isSignedIn, login, register, verify, logout, demoSignIn }
 })

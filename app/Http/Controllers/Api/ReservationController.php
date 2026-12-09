@@ -8,6 +8,7 @@ use App\Models\Booking;
 use App\Models\Payout;
 use App\Models\Review;
 use App\Support\Pricing;
+use App\Support\Cancellations;
 use App\Support\Presenter;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -36,38 +37,8 @@ class ReservationController extends Controller
     public function cancel(Request $request, string $code): JsonResponse
     {
         $booking = $this->find($request, $code);
-        if ($booking->canceled_at) {
-            return response()->json(Presenter::reservation($booking));
-        }
 
-        $estimate = Pricing::refund($booking);
-        $booking->update([
-            'status' => 'canceled',
-            'canceled_at' => now(),
-            'refund_amount' => $estimate['refund'],
-            'payment_status' => 'refunded',
-        ]);
-
-        if ($booking->host_user_id) {
-            $payout = Payout::where('reservation_code', $booking->code)->first();
-            if ($payout) {
-                $payout->update([
-                    'refunds' => $estimate['refund'],
-                    'net' => $payout->gross - $payout->platform_fee - $estimate['refund'],
-                    'status' => 'held',
-                ]);
-            }
-            AppNotification::create([
-                'id' => 'nt_'.Str::lower(Str::ulid()),
-                'user_id' => $booking->host_user_id,
-                'kind' => 'booking',
-                'title' => 'Reservation '.$booking->code.' was cancelled',
-                'body' => 'Refund issued: $'.$estimate['refund'].'.',
-                'at' => Presenter::nowIso(),
-                'read' => false,
-                'href' => '/dashboard/host/reservations',
-            ]);
-        }
+        $estimate = Cancellations::cancel($booking, null, 'the guest');
 
         return response()->json(array_merge(Presenter::reservation($booking->fresh()), [
             'refund' => $estimate['refund'],

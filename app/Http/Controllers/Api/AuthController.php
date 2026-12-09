@@ -21,6 +21,7 @@ class AuthController extends Controller
                 'name' => $user->name,
                 'email' => $user->email,
                 'verified' => (bool) $user->email_verified_at,
+                'role' => $user->role ?: 'customer',
             ],
             'account' => Presenter::account($user),
         ];
@@ -68,6 +69,13 @@ class AuthController extends Controller
             ], 422);
         }
 
+        if ($user->status === 'suspended') {
+            return response()->json([
+                'message' => 'This account is suspended. Contact support to restore access.',
+                'errors' => ['email' => ['This account is suspended. Contact support to restore access.']],
+            ], 403);
+        }
+
         return response()->json($this->session($user, $user->createToken('staynest')->plainTextToken));
     }
 
@@ -90,7 +98,7 @@ class AuthController extends Controller
         $user = $request->user();
 
         return response()->json([
-            'user' => ['name' => $user->name, 'email' => $user->email, 'verified' => (bool) $user->email_verified_at],
+            'user' => ['name' => $user->name, 'email' => $user->email, 'verified' => (bool) $user->email_verified_at, 'role' => $user->role ?: 'customer'],
             'account' => Presenter::account($user),
         ]);
     }
@@ -162,7 +170,7 @@ class AuthController extends Controller
         }
 
         return response()->json([
-            'user' => ['name' => $user->name, 'email' => $user->email, 'verified' => true],
+            'user' => ['name' => $user->name, 'email' => $user->email, 'verified' => true, 'role' => $user->role ?: 'customer'],
             'account' => Presenter::account($user),
         ]);
     }

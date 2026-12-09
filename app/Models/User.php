@@ -16,7 +16,7 @@ class User extends Authenticatable
     protected $keyType = 'string';
 
     protected $fillable = [
-        'id', 'name', 'email', 'phone', 'initials', 'avatar_tone', 'mode', 'joined',
+        'id', 'name', 'email', 'phone', 'initials', 'avatar_tone', 'mode', 'role', 'status', 'joined',
         'host', 'host_profile', 'notifications', 'email_verified_at', 'password',
     ];
 
@@ -37,6 +37,11 @@ class User extends Authenticatable
     public function hostStatus(): string
     {
         return $this->host['status'] ?? 'none';
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin' && $this->status === 'active';
     }
 
     public function isApprovedHost(): bool

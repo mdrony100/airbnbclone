@@ -14,6 +14,14 @@ use App\Http\Controllers\Api\ReservationController;
 use App\Http\Controllers\Api\ReviewController;
 use App\Http\Controllers\Api\TicketController;
 use App\Http\Controllers\Api\WishlistController;
+use App\Http\Controllers\Api\Admin\BookingController as AdminBookingController;
+use App\Http\Controllers\Api\Admin\OverviewController as AdminOverviewController;
+use App\Http\Controllers\Api\Admin\PayoutController as AdminPayoutController;
+use App\Http\Controllers\Api\Admin\PropertyController as AdminPropertyController;
+use App\Http\Controllers\Api\Admin\ReviewController as AdminReviewController;
+use App\Http\Controllers\Api\Admin\SettingController as AdminSettingController;
+use App\Http\Controllers\Api\Admin\TicketController as AdminTicketController;
+use App\Http\Controllers\Api\Admin\UserController as AdminUserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/health', fn () => response()->json(['status' => 'ok', 'time' => now()->toISOString()]));
@@ -74,4 +82,34 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/payouts', [PayoutController::class, 'index']);
     Route::post('/tickets', [TicketController::class, 'store']);
+});
+
+// ---------------------------------------------------------------------------
+// Admin panel. Every route requires a Sanctum token from an account whose role
+// is `admin` and whose status is `active` (see App\Http\Middleware\EnsureAdmin).
+// ---------------------------------------------------------------------------
+Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function () {
+    Route::get('/overview', [AdminOverviewController::class, 'index']);
+
+    Route::get('/users', [AdminUserController::class, 'index']);
+    Route::patch('/users/{id}', [AdminUserController::class, 'update']);
+
+    Route::get('/properties', [AdminPropertyController::class, 'index']);
+    Route::patch('/properties/{id}', [AdminPropertyController::class, 'update']);
+    Route::delete('/properties/{id}', [AdminPropertyController::class, 'destroy']);
+
+    Route::get('/bookings', [AdminBookingController::class, 'index']);
+    Route::post('/bookings/{code}/cancel', [AdminBookingController::class, 'cancel']);
+
+    Route::get('/payouts', [AdminPayoutController::class, 'index']);
+    Route::patch('/payouts/{id}', [AdminPayoutController::class, 'update']);
+
+    Route::get('/tickets', [AdminTicketController::class, 'index']);
+    Route::post('/tickets/{id}/reply', [AdminTicketController::class, 'reply']);
+
+    Route::get('/reviews', [AdminReviewController::class, 'index']);
+    Route::patch('/reviews/{id}', [AdminReviewController::class, 'update']);
+
+    Route::get('/settings', [AdminSettingController::class, 'show']);
+    Route::patch('/settings', [AdminSettingController::class, 'update']);
 });

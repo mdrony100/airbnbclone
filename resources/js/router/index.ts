@@ -55,6 +55,25 @@ const routes: RouteRecordRaw[] = [
       { path: 'host/settings', name: 'host-settings', component: () => import('@/pages/dash/host/HostSettingsPage.vue'), meta: { title: 'Host settings — StayNest' } },
     ],
   },
+  // ---------------------------------------------------------------------------
+  // Admin panel. The server enforces role === 'admin' on every /api/admin route;
+  // this guard only keeps the UI tidy.
+  // ---------------------------------------------------------------------------
+  {
+    path: '/admin',
+    component: () => import('@/components/admin/AdminLayout.vue'),
+    meta: { requiresAdmin: true, title: 'Admin — StayNest' },
+    children: [
+      { path: '', name: 'admin-overview', component: () => import('@/pages/admin/AdminOverviewPage.vue'), meta: { title: 'Admin overview — StayNest' } },
+      { path: 'users', name: 'admin-users', component: () => import('@/pages/admin/AdminUsersPage.vue'), meta: { title: 'People — StayNest admin' } },
+      { path: 'properties', name: 'admin-properties', component: () => import('@/pages/admin/AdminPropertiesPage.vue'), meta: { title: 'Properties — StayNest admin' } },
+      { path: 'bookings', name: 'admin-bookings', component: () => import('@/pages/admin/AdminBookingsPage.vue'), meta: { title: 'Bookings — StayNest admin' } },
+      { path: 'payouts', name: 'admin-payouts', component: () => import('@/pages/admin/AdminPayoutsPage.vue'), meta: { title: 'Payouts — StayNest admin' } },
+      { path: 'reviews', name: 'admin-reviews', component: () => import('@/pages/admin/AdminReviewsPage.vue'), meta: { title: 'Reviews — StayNest admin' } },
+      { path: 'support', name: 'admin-support', component: () => import('@/pages/admin/AdminSupportPage.vue'), meta: { title: 'Support — StayNest admin' } },
+      { path: 'settings', name: 'admin-settings', component: () => import('@/pages/admin/AdminSettingsPage.vue'), meta: { title: 'Settings — StayNest admin' } },
+    ],
+  },
   { path: '/:pathMatch(.*)*', name: 'not-found', component: () => import('@/pages/NotFoundPage.vue'), meta: { title: 'Page not found — StayNest' } },
 ]
 
@@ -73,6 +92,14 @@ router.beforeEach(async (to) => {
   // /search keeps its whole state in the URL, so hydrate the store from it
   if (to.name === 'search') {
     useSearchStore().hydrate(to.query as Record<string, unknown>)
+  }
+
+  if (to.matched.some((r) => r.meta.requiresAdmin)) {
+    const auth = useAuthStore()
+    await auth.syncRole()
+    if (!auth.isAdmin) {
+      return { path: '/login', query: { next: to.fullPath, admin: '1' } }
+    }
   }
 
   if (to.matched.some((r) => r.meta.requiresAccount)) {

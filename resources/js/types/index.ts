@@ -124,4 +124,5 @@ export interface SessionUser {
   name: string
   email: string
   verified: boolean
+  role?: 'customer' | 'host' | 'admin'
 }

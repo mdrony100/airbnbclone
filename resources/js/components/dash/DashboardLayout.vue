@@ -49,7 +49,10 @@ const hostNav = computed<NavItem[]>(() => [
   { to: '/dashboard/host/settings', label: 'Settings', icon: 'sliders' },
 ])
 
-const nav = computed(() => (dash.mode === 'hosting' ? hostNav.value : guestNav.value))
+const nav = computed(() => {
+  const base = dash.mode === 'hosting' ? hostNav.value : guestNav.value
+  return auth.isAdmin ? [...base, { to: '/admin', label: 'Admin panel', icon: 'sliders' }] : base
+})
 const notifications = computed(() => (dash.mode === 'hosting' ? dash.hostNotifications : dash.guestNotifications))
 
 function isActive(item: { to: string; exact?: boolean }): boolean {
