@@ -7,8 +7,8 @@ trips and a host managing properties are the same account row with `mode` set to
 
 ## Data
 
-All dashboard data is simulated in `frontend/src/data/dashboardSeed.ts` and served by
-`frontend/src/services/dashboardApi.ts`, which persists to `localStorage` under
+All dashboard data is simulated in `resources/js/data/dashboardSeed.ts` and served by
+`resources/js/services/dashboardApi.ts`, which persists to `localStorage` under
 `staynest.dashboard.v2`. Bumping that key is how the seed is refreshed during development.
 Dates in the seed are relative offsets from today, so the demo stays current: the upcoming
 trip is always a few days out and the completed stays stay in the past.

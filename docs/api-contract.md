@@ -1,7 +1,7 @@
 # StayNest API contract
 
 The Laravel API (milestone 3) should implement this contract. The frontend already calls
-these shapes through `frontend/src/services/api.ts`, so the mock layer can be swapped for
+these shapes through `resources/js/services/api.ts`, so the mock layer can be swapped for
 real `fetch` calls without touching components.
 
 Base URL: `/api`. All responses JSON. Amounts are numbers in USD unless stated otherwise.

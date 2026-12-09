@@ -8,7 +8,7 @@ It covers the public journey (search → property → checkout → confirmation)
 account area (overview, trips, saved stays, messages, profile and support), all sharing one
 design system, one mock dataset and one storage layer.
 
-This folder sits beside the Vue 3 application in `frontend/` and shares its brand, palette
+This folder sits beside the Vue 3 application in `resources/js/` and shares its brand, palette
 and listing names. Use it as the design and interaction reference, or as the front end for
 the Laravel API in Phase 3.
 

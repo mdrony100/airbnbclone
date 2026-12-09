@@ -1,6 +1,9 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./index.html', './src/**/*.{vue,ts}'],
+  content: [
+    './resources/views/**/*.blade.php',
+    './resources/js/**/*.{vue,ts,js}',
+  ],
   theme: {
     extend: {
       colors: {

@@ -1,14 +1,36 @@
 # dependencies
-node_modules/
+/node_modules
+/vendor
 
 # build output
-dist/
+/tsconfig.tsbuildinfo
+/public/build
+/public/hot
+/public/storage
+/dist
 .vite/
 
 # local env
 .env
+.env.backup
+.env.production
 .env.local
 .env.*.local
+
+# storage and caches
+/storage/*.key
+/storage/pail
+/bootstrap/ssr
+
+# logs
+*.log
+npm-debug.log*
+
+# PHP tooling
+.phpactor.json
+.phpunit.result.cache
+/.phpunit.cache
+/auth.json
 
 # editor and OS noise
 .DS_Store
@@ -16,7 +38,8 @@ Thumbs.db
 .idea/
 .vscode/*
 !.vscode/extensions.json
-
-# logs
-*.log
-npm-debug.log*
+/.fleet
+/.nova
+/.zed
+Homestead.json
+Homestead.yaml

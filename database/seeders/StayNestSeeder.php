@@ -20,7 +20,7 @@ use Illuminate\Support\Str;
 
 /**
  * Seeds the Laravel database from the demo content that shipped with the Vue app
- * (database/seed-data/staynest.json, exported from frontend/src/data).
+ * (database/seed-data/staynest.json, exported from resources/js/data).
  */
 class StayNestSeeder extends Seeder
 {

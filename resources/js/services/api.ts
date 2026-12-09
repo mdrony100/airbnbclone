@@ -6,7 +6,7 @@ import { destinations, setDestinations } from '@/data/destinations'
 import { nightsBetween } from '@/utils/dates'
 
 /**
- * HTTP API layer for the Laravel backend (backend/ in this repository).
+ * HTTP API layer for the Laravel backend in this repository (routes/api.php).
  *
  * Every function here calls the REST contract in docs/api-contract.md. Point
  * VITE_API_BASE_URL at the Laravel host (default `/api`, proxied by Vite in dev).
