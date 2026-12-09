@@ -1,9 +1,15 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
+import { computed, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
 import SiteHeader from '@/components/SiteHeader.vue'
 import SiteFooter from '@/components/SiteFooter.vue'
 import ToastHost from '@/components/ToastHost.vue'
 import { useReveal } from '@/composables/useReveal'
+
+const route = useRoute()
+
+/** The admin panel brings its own header and sidebar, so the public chrome is hidden there. */
+const bare = computed(() => route.matched.some((record) => record.meta.bare === true))
 
 onMounted(() => {
   // keep the sticky header honest on refresh
@@ -17,15 +23,15 @@ useReveal()
   <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-pill focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
     Skip to content
   </a>
-  <SiteHeader />
-  <main id="main" class="min-h-[60vh]">
+  <SiteHeader v-if="!bare" />
+  <main id="main" :class="bare ? '' : 'min-h-[60vh]'">
     <RouterView v-slot="{ Component }">
       <Transition name="page" mode="out-in">
         <component :is="Component" />
       </Transition>
     </RouterView>
   </main>
-  <SiteFooter />
+  <SiteFooter v-if="!bare" />
   <ToastHost />
 </template>
 

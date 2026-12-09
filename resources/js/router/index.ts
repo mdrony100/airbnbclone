@@ -62,7 +62,7 @@ const routes: RouteRecordRaw[] = [
   {
     path: '/admin',
     component: () => import('@/components/admin/AdminLayout.vue'),
-    meta: { requiresAdmin: true, title: 'Admin — StayNest' },
+    meta: { requiresAdmin: true, bare: true, title: 'Admin — StayNest' },
     children: [
       { path: '', name: 'admin-overview', component: () => import('@/pages/admin/AdminOverviewPage.vue'), meta: { title: 'Admin overview — StayNest' } },
       { path: 'users', name: 'admin-users', component: () => import('@/pages/admin/AdminUsersPage.vue'), meta: { title: 'People — StayNest admin' } },
