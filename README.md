@@ -136,3 +136,15 @@ taken; the checkout is explicitly a simulation.
   Google) needs an API key before it can render tiles.
 - Payments are simulated. Wiring a real gateway means replacing `BookingController::pay`
   and the checkout screen.
+
+## Demo accounts
+
+`php artisan migrate --seed` creates these logins (see `app/Support/DemoAccounts.php`):
+
+| Role | Email | Password | Lands on |
+| --- | --- | --- | --- |
+| Admin | admin@staynest.demo | admin1234 | /admin (admin-only layout) |
+| Host | host@staynest.demo | host1234 | /dashboard/hosting |
+| Customer | guest@staynest.demo | guest1234 | /dashboard |
+
+Re-seed just the logins at any time with `php artisan db:seed --class=DemoAccountsSeeder`.

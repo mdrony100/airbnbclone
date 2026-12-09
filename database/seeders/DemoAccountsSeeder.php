@@ -5,23 +5,23 @@ namespace Database\Seeders;
 use App\Models\SiteSetting;
 use App\Models\Ticket;
 use App\Models\User;
+use App\Support\DemoAccounts;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
 
 /**
- * Gives the marketplace an administrator account and keeps every demo account's
- * role consistent with its host application status.
+ * Creates the three demo logins (admin, host, customer) with known passwords and
+ * keeps every seeded account's role consistent with its host application status.
  */
-class AdminSeeder extends Seeder
+class DemoAccountsSeeder extends Seeder
 {
     public function run(): void
     {
         $admin = User::updateOrCreate(
-            ['id' => 'acc_admin'],
+            ['id' => DemoAccounts::ADMIN['id']],
             [
-                'name' => 'Nadia Rahman',
-                'email' => 'admin@staynest.demo',
+                'name' => DemoAccounts::ADMIN['name'],
+                'email' => DemoAccounts::ADMIN['email'],
                 'phone' => '+1 (415) 555-0100',
                 'initials' => 'NR',
                 'avatar_tone' => 'moss',
@@ -35,7 +35,7 @@ class AdminSeeder extends Seeder
                     'pushBookings' => true, 'pushMessages' => true,
                 ],
                 'email_verified_at' => now(),
-                'password' => Hash::make('password'),
+                'password' => Hash::make(DemoAccounts::ADMIN['password']),
             ],
         );
 
@@ -46,6 +46,30 @@ class AdminSeeder extends Seeder
             $user->status = $user->status ?: 'active';
             $user->save();
         });
+
+        // The documented host and customer logins get their own password and role.
+        foreach ([DemoAccounts::HOST, DemoAccounts::CUSTOMER] as $account) {
+            // Match on the email: these accounts already exist from the catalogue seed.
+            $user = User::updateOrCreate(
+                ['email' => $account['email']],
+                [
+                    'name' => $account['name'],
+                    'email' => $account['email'],
+                    'role' => $account['role'],
+                    'status' => 'active',
+                    'email_verified_at' => now(),
+                    'password' => Hash::make($account['password']),
+                ],
+            );
+
+            if ($account['role'] === 'host' && ($user->host['status'] ?? 'none') !== 'approved') {
+                $host = $user->host ?? [];
+                $host['status'] = 'approved';
+                $host['decidedAt'] = now()->subMonths(2)->toISOString();
+                $user->host = $host;
+                $user->save();
+            }
+        }
 
         $applicant = User::where('email', 'priya@staynest.demo')->first() ?? User::where('role', 'customer')->first();
         if ($applicant && ($applicant->host['status'] ?? 'none') === 'none') {
@@ -66,6 +90,9 @@ class AdminSeeder extends Seeder
             }
         }
 
-        $this->command?->info('Admin ready: admin@staynest.demo / password');
+        $this->command?->table(
+            ['Role', 'Email', 'Password', 'Where'],
+            array_map(fn (array $a) => [$a['role'], $a['email'], $a['password'], $a['panel']], DemoAccounts::all()),
+        );
     }
 }

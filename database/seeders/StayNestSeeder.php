@@ -16,6 +16,7 @@ use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use App\Support\DemoAccounts;
 use Illuminate\Support\Str;
 
 /**
@@ -55,7 +56,7 @@ class StayNestSeeder extends Seeder
                 'host_profile' => $a['hostProfile'] ?? null,
                 'notifications' => $a['notifications'] ?? null,
                 'email_verified_at' => ! empty($a['verified']) ? now() : null,
-                'password' => Hash::make('demo1234'),
+                'password' => Hash::make(DemoAccounts::passwordFor($a['email']) ?? 'demo1234'),
             ]);
         }
 
