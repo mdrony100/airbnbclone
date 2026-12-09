@@ -13,6 +13,7 @@ type NavItem = { to: string; label: string; exact?: boolean }
 
 const nav: NavItem[] = [
   { to: '/admin', label: 'Overview', exact: true },
+  { to: '/admin/homepage', label: 'Homepage' },
   { to: '/admin/users', label: 'People' },
   { to: '/admin/properties', label: 'Properties' },
   { to: '/admin/bookings', label: 'Bookings' },

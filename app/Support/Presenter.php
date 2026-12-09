@@ -5,10 +5,13 @@ namespace App\Support;
 use App\Models\AppNotification;
 use App\Models\Booking;
 use App\Models\Conversation;
+use App\Models\Destination;
+use App\Models\Faq;
 use App\Models\Message;
 use App\Models\Payout;
 use App\Models\Property;
 use App\Models\Review;
+use App\Models\Testimonial;
 use App\Models\Ticket;
 use App\Models\User;
 use Carbon\Carbon;
@@ -289,6 +292,43 @@ class Presenter
             'status' => $t->status,
             'at' => $t->created_at?->toISOString(),
             'reply' => $t->reply,
+        ];
+    }
+
+    public static function destination(Destination $d, int $stayCount = 0): array
+    {
+        return [
+            'slug' => $d->slug,
+            'name' => $d->name,
+            'state' => $d->state,
+            'blurb' => $d->blurb,
+            'photo' => $d->photo,
+            'sort' => (int) $d->sort,
+            'stayCount' => $stayCount,
+        ];
+    }
+
+    public static function faq(Faq $f): array
+    {
+        return [
+            'id' => $f->id,
+            'q' => $f->question,
+            'a' => $f->answer,
+            'sort' => (int) $f->sort,
+            'status' => $f->status,
+        ];
+    }
+
+    public static function testimonial(Testimonial $t): array
+    {
+        return [
+            'id' => $t->id,
+            'name' => $t->name,
+            'location' => $t->location ?? '',
+            'text' => $t->text,
+            'rating' => (int) $t->rating,
+            'sort' => (int) $t->sort,
+            'status' => $t->status,
         ];
     }
 

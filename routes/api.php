@@ -12,9 +12,13 @@ use App\Http\Controllers\Api\PayoutController;
 use App\Http\Controllers\Api\PropertyController;
 use App\Http\Controllers\Api\ReservationController;
 use App\Http\Controllers\Api\ReviewController;
+use App\Http\Controllers\Api\SiteController;
 use App\Http\Controllers\Api\TicketController;
 use App\Http\Controllers\Api\WishlistController;
 use App\Http\Controllers\Api\Admin\BookingController as AdminBookingController;
+use App\Http\Controllers\Api\Admin\DestinationController as AdminDestinationController;
+use App\Http\Controllers\Api\Admin\FaqController as AdminFaqController;
+use App\Http\Controllers\Api\Admin\TestimonialController as AdminTestimonialController;
 use App\Http\Controllers\Api\Admin\OverviewController as AdminOverviewController;
 use App\Http\Controllers\Api\Admin\PayoutController as AdminPayoutController;
 use App\Http\Controllers\Api\Admin\PropertyController as AdminPropertyController;
@@ -32,6 +36,7 @@ Route::get('/properties/{slug}', [PropertyController::class, 'show']);
 Route::get('/properties/{slug}/related', [PropertyController::class, 'related']);
 Route::get('/properties/{slug}/availability', [PropertyController::class, 'availability']);
 Route::get('/destinations', [DestinationController::class, 'index']);
+Route::get('/site', [SiteController::class, 'index']);
 
 // Booking + demo payment
 Route::post('/bookings', [BookingController::class, 'store']);
@@ -109,6 +114,21 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function ()
 
     Route::get('/reviews', [AdminReviewController::class, 'index']);
     Route::patch('/reviews/{id}', [AdminReviewController::class, 'update']);
+
+    Route::get('/destinations', [AdminDestinationController::class, 'index']);
+    Route::post('/destinations', [AdminDestinationController::class, 'store']);
+    Route::patch('/destinations/{slug}', [AdminDestinationController::class, 'update']);
+    Route::delete('/destinations/{slug}', [AdminDestinationController::class, 'destroy']);
+
+    Route::get('/faqs', [AdminFaqController::class, 'index']);
+    Route::post('/faqs', [AdminFaqController::class, 'store']);
+    Route::patch('/faqs/{id}', [AdminFaqController::class, 'update']);
+    Route::delete('/faqs/{id}', [AdminFaqController::class, 'destroy']);
+
+    Route::get('/testimonials', [AdminTestimonialController::class, 'index']);
+    Route::post('/testimonials', [AdminTestimonialController::class, 'store']);
+    Route::patch('/testimonials/{id}', [AdminTestimonialController::class, 'update']);
+    Route::delete('/testimonials/{id}', [AdminTestimonialController::class, 'destroy']);
 
     Route::get('/settings', [AdminSettingController::class, 'show']);
     Route::patch('/settings', [AdminSettingController::class, 'update']);

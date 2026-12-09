@@ -1,6 +1,6 @@
 import { apiFetch } from './api'
 import type {
-  AccountStatus, AdminBookingRow, AdminOverview, AdminPayoutRow, AdminPropertyRow, AdminReviewRow,
+  AccountStatus, AdminDestinationRow, AdminFaqRow, AdminTestimonialRow, AdminBookingRow, AdminOverview, AdminPayoutRow, AdminPropertyRow, AdminReviewRow,
   AdminRole, AdminSettings, AdminTicketRow, AdminUserRow, HostStatus, Paged, PropertyStatus,
   PayoutStatus, ReviewStatus, TicketStatus,
 } from '@/types/admin'
@@ -76,6 +76,54 @@ export const adminApi = {
 
   moderateReview(id: string, status: ReviewStatus): Promise<AdminReviewRow> {
     return apiFetch<AdminReviewRow>(`/admin/reviews/${encodeURIComponent(id)}`, { ...auth, method: 'PATCH', body: JSON.stringify({ status }) })
+  },
+
+  destinations(): Promise<{ data: AdminDestinationRow[] }> {
+    return apiFetch<{ data: AdminDestinationRow[] }>('/admin/destinations', auth)
+  },
+
+  createDestination(payload: { name: string; state: string; blurb?: string; photo?: string; sort?: number }): Promise<AdminDestinationRow> {
+    return apiFetch<AdminDestinationRow>('/admin/destinations', { ...auth, method: 'POST', body: JSON.stringify(payload) })
+  },
+
+  updateDestination(slug: string, payload: Partial<{ name: string; state: string; blurb: string; photo: string; sort: number }>): Promise<AdminDestinationRow> {
+    return apiFetch<AdminDestinationRow>(`/admin/destinations/${encodeURIComponent(slug)}`, { ...auth, method: 'PATCH', body: JSON.stringify(payload) })
+  },
+
+  deleteDestination(slug: string): Promise<{ deleted: boolean }> {
+    return apiFetch<{ deleted: boolean }>(`/admin/destinations/${encodeURIComponent(slug)}`, { ...auth, method: 'DELETE' })
+  },
+
+  faqs(): Promise<{ data: AdminFaqRow[] }> {
+    return apiFetch<{ data: AdminFaqRow[] }>('/admin/faqs', auth)
+  },
+
+  createFaq(payload: { q: string; a: string }): Promise<AdminFaqRow> {
+    return apiFetch<AdminFaqRow>('/admin/faqs', { ...auth, method: 'POST', body: JSON.stringify(payload) })
+  },
+
+  updateFaq(id: string, payload: Partial<{ q: string; a: string; status: ReviewStatus; sort: number }>): Promise<AdminFaqRow> {
+    return apiFetch<AdminFaqRow>(`/admin/faqs/${encodeURIComponent(id)}`, { ...auth, method: 'PATCH', body: JSON.stringify(payload) })
+  },
+
+  deleteFaq(id: string): Promise<{ deleted: boolean }> {
+    return apiFetch<{ deleted: boolean }>(`/admin/faqs/${encodeURIComponent(id)}`, { ...auth, method: 'DELETE' })
+  },
+
+  testimonials(): Promise<{ data: AdminTestimonialRow[] }> {
+    return apiFetch<{ data: AdminTestimonialRow[] }>('/admin/testimonials', auth)
+  },
+
+  createTestimonial(payload: { name: string; location?: string; text: string; rating?: number }): Promise<AdminTestimonialRow> {
+    return apiFetch<AdminTestimonialRow>('/admin/testimonials', { ...auth, method: 'POST', body: JSON.stringify(payload) })
+  },
+
+  updateTestimonial(id: string, payload: Partial<{ name: string; location: string; text: string; rating: number; status: ReviewStatus; sort: number }>): Promise<AdminTestimonialRow> {
+    return apiFetch<AdminTestimonialRow>(`/admin/testimonials/${encodeURIComponent(id)}`, { ...auth, method: 'PATCH', body: JSON.stringify(payload) })
+  },
+
+  deleteTestimonial(id: string): Promise<{ deleted: boolean }> {
+    return apiFetch<{ deleted: boolean }>(`/admin/testimonials/${encodeURIComponent(id)}`, { ...auth, method: 'DELETE' })
   },
 
   settings(): Promise<{ settings: AdminSettings }> {

@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
-import type { Destination, Property } from '@/types'
+import type { Destination, Property, SiteContent } from '@/types'
 import { api } from '@/services/api'
 import { updateMeta } from '@/utils/seo'
 import { destinations } from '@/data/destinations'
-import { FAQS, HOW_IT_WORKS, PROPERTY_TYPES, TESTIMONIALS } from '@/data/content'
+import { FAQS, PROPERTY_TYPES, TESTIMONIALS } from '@/data/content'
 import { properties } from '@/data/properties'
 import { heroPhoto, photo } from '@/data/photos'
 import { nextWeekend } from '@/utils/search'
@@ -21,7 +21,52 @@ const featured = ref<Property[]>([])
 const weekend = ref<Property[]>([])
 const loading = ref(true)
 const weekendDates = computed(() => nextWeekend())
-const dests = ref<Destination[]>(destinations)
+const site = ref<SiteContent | null>(null)
+
+/**
+ * Homepage copy comes from the admin panel (site settings). These fallbacks keep
+ * the page readable if the API is unreachable.
+ */
+const FALLBACK = {
+  heroBadge: '20 handpicked stays across the US',
+  heroTitle: 'Find a place worth staying in longer.',
+  heroSubtitle: 'Cabins, coast houses and desert villas from California to Maine. Real prices, full breakdowns, and a booking flow that takes about two minutes.',
+  heroPrimaryCta: 'Find a stay',
+  heroSecondaryCta: 'List your place',
+  heroImage: '',
+  homeFeaturedTitle: 'Places guests keep coming back to',
+  homeFeaturedSubtitle: 'Featured stays',
+  homeDestinationsTitle: 'Where people are going this season',
+  homeDestinationsSubtitle: 'Popular in the US',
+  homeWeekendTitle: 'Two nights, no long haul',
+  homeWeekendSubtitle: 'Weekend getaways',
+  homeHowTitle: 'Three steps, no phone calls',
+  homeHowSubtitle: 'How it works',
+  howStep1Title: 'Find somewhere that fits',
+  howStep1Body: 'Search by destination and dates, then narrow down by price, size and the things that actually matter to you.',
+  howStep2Title: 'Check the details',
+  howStep2Body: 'Every stay lists the real layout, the house rules and the full price breakdown before you commit to anything.',
+  howStep3Title: 'Book and go',
+  howStep3Body: 'Reserve with your dates and guest count. You get the exact address once the booking is confirmed.',
+  homeTestimonialsTitle: 'What staying with us is like',
+  homeTestimonialsSubtitle: 'Guest stories',
+  hostCtaTitle: '{{ copy.hostCtaTitle }}',
+  hostCtaBody: 'Set your nightly rate and cleaning fee, keep your calendar in your own hands, and pay one flat platform fee on completed stays.',
+  hostCtaButton: 'Start hosting',
+  homeFaqTitle: 'Before you book',
+  homeFaqSubtitle: 'Questions',
+}
+
+const copy = computed<Record<string, string>>(() => ({ ...FALLBACK, ...((site.value?.settings ?? {}) as Record<string, string>) }))
+const dests = computed<Destination[]>(() => (site.value?.destinations?.length ? site.value.destinations : destinations))
+const faqs = computed(() => (site.value?.faqs?.length ? site.value.faqs : FAQS))
+const testimonials = computed(() => (site.value?.testimonials?.length ? site.value.testimonials : TESTIMONIALS))
+const steps = computed(() => [
+  { step: '01', title: copy.value.howStep1Title, body: copy.value.howStep1Body },
+  { step: '02', title: copy.value.howStep2Title, body: copy.value.howStep2Body },
+  { step: '03', title: copy.value.howStep3Title, body: copy.value.howStep3Body },
+])
+const heroImg = computed(() => copy.value.heroImage || heroPhoto())
 
 const typeCounts = computed(() =>
   PROPERTY_TYPES.map((t) => ({ ...t, count: properties.filter((p) => p.type === t.id).length })),
@@ -33,9 +78,14 @@ onMounted(async () => {
     'Handpicked homes, cabins, villas and beach houses across the US. Transparent pricing and a two-minute booking flow.',
     heroPhoto(),
   )
-  const [f, w] = await Promise.all([api.featured(6), api.collection('weekend', 6)])
+  const [f, w, content] = await Promise.all([
+    api.featured(6),
+    api.collection('weekend', 6),
+    api.site().catch(() => null),
+  ])
   featured.value = f
   weekend.value = w
+  site.value = content
   loading.value = false
 })
 </script>
@@ -51,13 +101,13 @@ onMounted(async () => {
           <div>
             <span class="inline-flex items-center gap-2 rounded-pill border border-line bg-white/80 px-3 py-1.5 text-xs font-semibold text-muted shadow-soft">
               <span class="h-1.5 w-1.5 rounded-full bg-coral" />
-              20 handpicked stays across the US
+              {{ copy.heroBadge }}
             </span>
             <h1 class="mt-5 font-display text-[2.6rem] leading-[1.03] tracking-tight text-balance sm:text-6xl">
-              Find a place worth<br class="hidden sm:block" /> staying in longer.
+              {{ copy.heroTitle }}
             </h1>
             <p class="mt-5 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
-              Cabins, coast houses and desert villas from California to Maine. Real prices, full breakdowns, and a booking flow that takes about two minutes.
+              {{ copy.heroSubtitle }}
             </p>
 
             <div class="mt-8">
@@ -73,7 +123,7 @@ onMounted(async () => {
 
           <div class="relative hidden lg:block">
             <div class="grid grid-cols-2 gap-3">
-              <img :src="heroPhoto()" alt="Coastal vacation rental at golden hour" class="col-span-2 h-64 w-full rounded-[28px] object-cover shadow-lift" />
+              <img :src="heroImg" alt="Coastal vacation rental at golden hour" class="col-span-2 h-64 w-full rounded-[28px] object-cover shadow-lift" />
               <img :src="photo('hero-cabin', 'card')" alt="Mountain cabin exterior" class="h-44 w-full rounded-[24px] object-cover shadow-soft" />
               <img :src="photo('hero-desert', 'card')" alt="Desert villa with pool" class="h-44 w-full rounded-[24px] object-cover shadow-soft" />
             </div>
@@ -107,8 +157,8 @@ onMounted(async () => {
     <section class="shell mt-16 sm:mt-24">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p class="label">Featured stays</p>
-          <h2 class="section-title mt-2">Places guests keep coming back to</h2>
+          <p class="label">{{ copy.homeFeaturedSubtitle }}</p>
+          <h2 class="section-title mt-2">{{ copy.homeFeaturedTitle }}</h2>
         </div>
         <RouterLink to="/search" class="btn-ghost !py-2.5 text-sm">
           Browse all stays <AppIcon name="arrow-right" :size="15" />
@@ -127,8 +177,8 @@ onMounted(async () => {
     <section class="shell mt-20 sm:mt-28">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p class="label">Popular in the US</p>
-          <h2 class="section-title mt-2">Where people are going this season</h2>
+          <p class="label">{{ copy.homeDestinationsSubtitle }}</p>
+          <h2 class="section-title mt-2">{{ copy.homeDestinationsTitle }}</h2>
         </div>
         <RouterLink to="/search" class="text-sm font-semibold link-underline">All destinations</RouterLink>
       </div>
@@ -153,8 +203,8 @@ onMounted(async () => {
       <div class="shell">
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p class="label">Weekend getaways</p>
-            <h2 class="section-title mt-2">Two nights, no long haul</h2>
+            <p class="label">{{ copy.homeWeekendSubtitle }}</p>
+            <h2 class="section-title mt-2">{{ copy.homeWeekendTitle }}</h2>
             <p class="mt-2 text-sm text-muted">
               Priced for {{ dateLabel(weekendDates.checkIn) }} – {{ dateLabel(weekendDates.checkOut) }}, the next free weekend on most calendars.
             </p>
@@ -175,8 +225,8 @@ onMounted(async () => {
     <section id="how-it-works" class="shell mt-20 scroll-mt-24 sm:mt-28">
       <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
         <div>
-          <p class="label">How it works</p>
-          <h2 class="section-title mt-2">Three steps, no phone calls</h2>
+          <p class="label">{{ copy.homeHowSubtitle }}</p>
+          <h2 class="section-title mt-2">{{ copy.homeHowTitle }}</h2>
           <p class="mt-4 max-w-md text-base leading-relaxed text-muted">
             StayNest is built around the parts of booking a holiday home that usually go wrong: unclear fees, vague descriptions, and calendars that are out of date.
           </p>
@@ -186,7 +236,7 @@ onMounted(async () => {
           </div>
         </div>
         <ol class="space-y-4">
-          <li v-for="s in HOW_IT_WORKS" :key="s.step" class="reveal flex gap-5 rounded-card border border-line bg-white p-6 shadow-soft">
+          <li v-for="s in steps" :key="s.step" class="reveal flex gap-5 rounded-card border border-line bg-white p-6 shadow-soft">
             <span class="font-display text-2xl font-semibold text-coral">{{ s.step }}</span>
             <div>
               <h3 class="font-display text-lg font-semibold">{{ s.title }}</h3>
@@ -199,10 +249,10 @@ onMounted(async () => {
 
     <!-- Testimonials -->
     <section class="shell mt-20 sm:mt-28">
-      <p class="label">Guest stories</p>
-      <h2 class="section-title mt-2">What staying with us is like</h2>
+      <p class="label">{{ copy.homeTestimonialsSubtitle }}</p>
+      <h2 class="section-title mt-2">{{ copy.homeTestimonialsTitle }}</h2>
       <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        <figure v-for="t in TESTIMONIALS" :key="t.name" class="reveal flex flex-col rounded-card border border-line bg-white p-6 shadow-soft">
+        <figure v-for="t in testimonials" :key="t.name" class="reveal flex flex-col rounded-card border border-line bg-white p-6 shadow-soft">
           <StarRating :value="t.rating" :size="13" />
           <blockquote class="mt-3 flex-1 text-sm leading-relaxed text-muted">“{{ t.text }}”</blockquote>
           <figcaption class="mt-5 text-sm">
@@ -221,12 +271,12 @@ onMounted(async () => {
         <div class="relative grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <div>
             <p class="text-xs font-semibold uppercase tracking-[0.16em] text-coral">Become a host</p>
-            <h2 class="mt-3 max-w-lg font-display text-3xl leading-tight sm:text-4xl">Your place, priced by you, described honestly.</h2>
+            <h2 class="mt-3 max-w-lg font-display text-3xl leading-tight sm:text-4xl">{{ copy.hostCtaTitle }}</h2>
             <p class="mt-4 max-w-md text-sm leading-relaxed text-white/70">
-              Set your nightly rate and cleaning fee, keep your calendar in your own hands, and pay one flat platform fee on completed stays.
+              {{ copy.hostCtaBody }}
             </p>
             <div class="mt-7 flex flex-wrap gap-3">
-              <RouterLink to="/host" class="btn bg-coral text-white hover:bg-coral-dark">Start hosting</RouterLink>
+              <RouterLink to="/host" class="btn bg-coral text-white hover:bg-coral-dark">{{ copy.hostCtaButton }}</RouterLink>
               <RouterLink to="/help" class="btn border border-white/25 text-white hover:bg-white/10">Read host guide</RouterLink>
             </div>
           </div>
@@ -256,13 +306,13 @@ onMounted(async () => {
     <section class="shell mt-20 sm:mt-28">
       <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
         <div>
-          <p class="label">Questions</p>
-          <h2 class="section-title mt-2">Before you book</h2>
+          <p class="label">{{ copy.homeFaqSubtitle }}</p>
+          <h2 class="section-title mt-2">{{ copy.homeFaqTitle }}</h2>
           <p class="mt-3 text-sm leading-relaxed text-muted">
             Still unsure about something? The <RouterLink to="/help" class="link-underline">help centre</RouterLink> covers fees, cancellation and check-in in more detail.
           </p>
         </div>
-        <FaqAccordion :items="FAQS" />
+        <FaqAccordion :items="faqs" />
       </div>
     </section>
   </div>

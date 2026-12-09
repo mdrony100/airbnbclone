@@ -120,6 +120,26 @@ export interface Booking {
   failureReason?: string
 }
 
+export interface SiteFaq { id: string; q: string; a: string; sort: number; status?: string }
+
+export interface SiteTestimonial {
+  id: string
+  name: string
+  location: string
+  text: string
+  rating: number
+  sort: number
+  status?: string
+}
+
+/** Payload of GET /api/site — everything the homepage renders. */
+export interface SiteContent {
+  settings: Record<string, string | number | boolean>
+  destinations: Destination[]
+  faqs: SiteFaq[]
+  testimonials: SiteTestimonial[]
+}
+
 export interface SessionUser {
   name: string
   email: string

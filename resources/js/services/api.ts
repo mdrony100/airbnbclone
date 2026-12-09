@@ -1,4 +1,5 @@
 import type {
+  SiteContent,
   Booking, BookingStatus, Destination, GuestDetails, PriceBreakdown, Property, SearchQuery, SessionUser,
 } from '@/types'
 import { properties, setCatalogue } from '@/data/properties'
@@ -220,6 +221,10 @@ const toBooking = (row: Record<string, unknown>): Booking => ({
 /* --------------------------------- api --------------------------------- */
 
 export const api = {
+  async site(): Promise<SiteContent> {
+    return apiFetch<SiteContent>('/site')
+  },
+
   async destinations(): Promise<Destination[]> {
     await bootstrapCatalogue()
     return destinations

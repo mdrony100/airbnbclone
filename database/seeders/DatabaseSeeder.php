@@ -10,5 +10,6 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(StayNestSeeder::class);
         $this->call(AdminSeeder::class);
+        $this->call(ContentSeeder::class);
     }
 }

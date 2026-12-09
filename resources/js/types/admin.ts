@@ -156,3 +156,31 @@ export interface AdminOverview {
   pendingHosts: AdminUserRow[]
   openTickets: AdminTicketRow[]
 }
+
+export interface AdminDestinationRow {
+  slug: string
+  name: string
+  state: string
+  blurb: string
+  photo: string
+  sort: number
+  stayCount: number
+}
+
+export interface AdminFaqRow {
+  id: string
+  q: string
+  a: string
+  sort: number
+  status: ReviewStatus
+}
+
+export interface AdminTestimonialRow {
+  id: string
+  name: string
+  location: string
+  text: string
+  rating: number
+  sort: number
+  status: ReviewStatus
+}
