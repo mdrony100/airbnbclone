@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Property;
 use App\Models\SiteSetting;
 use App\Models\Ticket;
 use App\Models\User;
@@ -15,6 +16,23 @@ use Illuminate\Support\Facades\Hash;
  */
 class DemoAccountsSeeder extends Seeder
 {
+    /** The documented host login needs listings of its own, or its dashboard is empty. */
+    private function giveHostAPortfolio(User $host): void
+    {
+        if (Property::where('host_user_id', $host->id)->exists()) {
+            return;
+        }
+
+        $listings = Property::query()->orderBy('slug')->get(['id', 'host', 'host_user_id']);
+        $theirs = $listings->filter(fn (Property $p) => (($p->host['name'] ?? null) === $host->name));
+
+        if ($theirs->isEmpty()) {
+            $theirs = $listings->take(4);
+        }
+
+        Property::whereIn('id', $theirs->pluck('id'))->update(['host_user_id' => $host->id]);
+    }
+
     public function run(): void
     {
         $admin = User::updateOrCreate(
@@ -61,6 +79,10 @@ class DemoAccountsSeeder extends Seeder
                     'password' => Hash::make($account['password']),
                 ],
             );
+
+            if ($account['role'] === 'host') {
+                $this->giveHostAPortfolio($user);
+            }
 
             if ($account['role'] === 'host' && ($user->host['status'] ?? 'none') !== 'approved') {
                 $host = $user->host ?? [];
