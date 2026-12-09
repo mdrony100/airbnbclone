@@ -2,48 +2,27 @@ import type {
   Account, AppNotification, Conversation, DashboardState, Listing, Payout, RefundEstimate,
   Reservation, StayReview, SupportTicket,
 } from '@/types/dashboard'
-import { seedDashboard } from '@/data/dashboardSeed'
 import { properties } from '@/data/properties'
-import { priceBreakdown } from './api'
+import { apiFetch, priceBreakdown } from './api'
 import { addDays, daysBetween, todayISO } from '@/utils/dates'
 
 /**
- * Dashboard mock API.
+ * Dashboard API client.
  *
- * Same shape as `services/api.ts`: every function below is one REST call in
- * milestone 3, and everything is persisted under a single localStorage key so
- * the demo survives reloads. Server-side authorization (ownership of a booking,
- * host scope on a listing) is NOT enforced here and must be enforced by Laravel
- * policies in milestone 3. See docs/api-contract.md.
+ * Every read and write is one authenticated request to the Laravel backend.
+ * The server resolves the account from the Sanctum token, so no account id is
+ * ever trusted from the client. See docs/api-contract.md and docs/dashboard.md.
  */
-const KEY = 'staynest.dashboard.v2'
-const wait = (ms = 220) => new Promise((resolve) => setTimeout(resolve, ms))
 
-function read(): DashboardState {
-  try {
-    const raw = localStorage.getItem(KEY)
-    if (raw) return JSON.parse(raw) as DashboardState
-  } catch {
-    /* fall through to a fresh seed */
-  }
-  const seeded = seedDashboard()
-  localStorage.setItem(KEY, JSON.stringify(seeded))
-  return seeded
-}
+let cache: DashboardState | null = null
 
-function write(state: DashboardState): DashboardState {
-  localStorage.setItem(KEY, JSON.stringify(state))
-  return state
-}
-
-function update(mutator: (state: DashboardState) => void): DashboardState {
-  const state = read()
-  mutator(state)
-  return write(state)
-}
+const emptyState = (): DashboardState => ({
+  accounts: [], listings: [], reservations: [], conversations: [],
+  reviews: [], payouts: [], notifications: [], tickets: [],
+})
 
 export function resetDemoData(): void {
-  localStorage.removeItem(KEY)
+  cache = null
 }
 
 /* ------------------------------- refunds ------------------------------- */
@@ -82,265 +61,204 @@ export function refundEstimateFor(reservation: Reservation, cancelOn = todayISO(
   return { refund, kept: paid - refund, policy, explanation, deadline }
 }
 
-/* -------------------------------- listings ------------------------------ */
+/* -------------------------------- client -------------------------------- */
 
-function listingPublicMirror(listing: Listing): void {
-  // Keeps the public catalogue in step when a demo listing is published, so the
-  // milestone 1 site reflects dashboard changes the way the real API will.
-  const existing = properties.find((p) => p.slug === listing.slug)
-  if (!existing) return
-  existing.title = listing.title
-  existing.pricePerNight = listing.pricePerNight
-  existing.cleaningFee = listing.cleaningFee
-  existing.guests = listing.guests
-  existing.bedrooms = listing.bedrooms
-  existing.baths = listing.baths
-  existing.photos = listing.photos
-  existing.amenities = listing.amenities
-  existing.houseRules = listing.houseRules
-  existing.blocked = listing.blocked
+function upsert<T extends { id: string }>(rows: T[], row: T): T[] {
+  const index = rows.findIndex((r) => r.id === row.id)
+  if (index === -1) rows.unshift(row)
+  else rows[index] = row
+  return rows
 }
 
 export const dashboardApi = {
   async load(): Promise<DashboardState> {
-    await wait(260)
-    return read()
+    const state = await apiFetch<DashboardState>('/dashboard', { auth: true })
+    cache = { ...emptyState(), ...state }
+    return cache
   },
 
   reset(): void {
     resetDemoData()
   },
 
-  /* accounts */
   async account(id: string): Promise<Account | null> {
-    await wait(80)
-    return read().accounts.find((a) => a.id === id) ?? null
+    const state = cache ?? (await this.load())
+    return state.accounts.find((a) => a.id === id) ?? null
   },
+
   async updateAccount(id: string, patch: Partial<Account>): Promise<Account> {
-    await wait(160)
-    const state = update((s) => {
-      const a = s.accounts.find((x) => x.id === id)
-      if (a) Object.assign(a, patch)
+    const updated = await apiFetch<Account>(`/accounts/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      auth: true,
+      body: JSON.stringify(patch),
     })
-    return state.accounts.find((a) => a.id === id)!
+    if (cache) upsert(cache.accounts, updated)
+    return updated
   },
 
-  /* host onboarding */
   async submitApplication(id: string, profile: Account['hostProfile']): Promise<Account> {
-    await wait(420)
-    const state = update((s) => {
-      const a = s.accounts.find((x) => x.id === id)
-      if (!a) return
-      a.hostProfile = profile
-      a.host = {
-        status: 'pending',
-        submittedAt: new Date().toISOString(),
-        decidedAt: null,
-        rejectionReason: null,
-        reviewedBy: null,
-      }
+    const updated = await apiFetch<Account>(`/accounts/${encodeURIComponent(id)}/host-application`, {
+      method: 'POST',
+      auth: true,
+      body: JSON.stringify(profile ?? {}),
     })
-    return state.accounts.find((a) => a.id === id)!
+    if (cache) upsert(cache.accounts, updated)
+    return updated
   },
-  /** Demo-only shortcut so the pending, approved and rejected states can all be seen. */
+
+  /** Demo-only: the prototype has no admin console, so the applicant can preview both decisions. */
   async simulateDecision(id: string, decision: 'approved' | 'rejected', reason?: string): Promise<Account> {
-    await wait(380)
-    const state = update((s) => {
-      const a = s.accounts.find((x) => x.id === id)
-      if (!a) return
-      a.host = {
-        status: decision,
-        submittedAt: a.host.submittedAt,
-        decidedAt: new Date().toISOString(),
-        rejectionReason: decision === 'rejected' ? (reason ?? 'Listing details could not be verified.') : null,
-        reviewedBy: 'StayNest host review (simulated)',
-      }
-      if (decision === 'approved') a.mode = 'hosting'
+    const updated = await apiFetch<Account>(`/accounts/${encodeURIComponent(id)}/host-decision`, {
+      method: 'POST',
+      auth: true,
+      body: JSON.stringify({ decision, reason }),
     })
-    return state.accounts.find((a) => a.id === id)!
+    if (cache) upsert(cache.accounts, updated)
+    return updated
   },
 
-  /* reservations */
   async reservations(): Promise<Reservation[]> {
-    await wait(200)
-    return read().reservations
+    const state = cache ?? (await this.load())
+    return state.reservations
   },
+
   async reservation(code: string): Promise<Reservation | null> {
-    await wait(140)
-    return read().reservations.find((r) => r.code === code) ?? null
+    try {
+      return await apiFetch<Reservation>(`/reservations/${encodeURIComponent(code)}`, { auth: true })
+    } catch {
+      return null
+    }
   },
+
   async cancelReservation(code: string): Promise<Reservation> {
-    await wait(420)
-    const state = update((s) => {
-      const r = s.reservations.find((x) => x.code === code)
-      if (!r) return
-      const estimate = refundEstimateFor(r)
-      r.status = 'canceled'
-      r.paymentStatus = 'refunded'
-      r.canceledAt = new Date().toISOString()
-      r.refundAmount = estimate.refund
-      const c = s.conversations.find((x) => x.reservationCode === code)
-      if (c) {
-        c.messages.push({
-          id: `m_${Date.now()}`,
-          from: 'support',
-          authorName: 'StayNest support',
-          body: `Reservation ${r.reference} was cancelled. Refund of $${estimate.refund} issued under the ${r.policy} policy.`,
-          at: new Date().toISOString(),
-          readByGuest: false,
-          readByHost: true,
-        })
-      }
+    const updated = await apiFetch<Reservation>(`/reservations/${encodeURIComponent(code)}/cancel`, {
+      method: 'POST',
+      auth: true,
     })
-    return state.reservations.find((r) => r.code === code)!
+    if (cache) {
+      const index = cache.reservations.findIndex((r) => r.code === updated.code)
+      if (index === -1) cache.reservations.unshift(updated)
+      else cache.reservations[index] = updated
+    }
+    return updated
   },
 
-  /* conversations */
-  async sendMessage(conversationId: string, from: 'guest' | 'host', authorName: string, body: string): Promise<Conversation> {
-    await wait(200)
-    const state = update((s) => {
-      const c = s.conversations.find((x) => x.id === conversationId)
-      if (!c) return
-      c.messages.push({
-        id: `m_${Date.now()}`,
-        from,
-        authorName,
-        body,
-        at: new Date().toISOString(),
-        readByGuest: from === 'guest',
-        readByHost: from === 'host',
-      })
+  async sendMessage(conversationId: string, from: 'guest' | 'host', _authorName: string, body: string): Promise<Conversation> {
+    const updated = await apiFetch<Conversation>(`/conversations/${encodeURIComponent(conversationId)}/messages`, {
+      method: 'POST',
+      auth: true,
+      body: JSON.stringify({ body, from }),
     })
-    return state.conversations.find((c) => c.id === conversationId)!
-  },
-  async markRead(conversationId: string, role: 'guest' | 'host'): Promise<Conversation | null> {
-    const state = update((s) => {
-      const c = s.conversations.find((x) => x.id === conversationId)
-      if (!c) return
-      c.messages.forEach((m) => {
-        if (role === 'guest') m.readByGuest = true
-        else m.readByHost = true
-      })
-    })
-    return state.conversations.find((c) => c.id === conversationId) ?? null
+    if (cache) upsert(cache.conversations, updated)
+    return updated
   },
 
-  /* reviews */
+  async markRead(conversationId: string, _role: 'guest' | 'host'): Promise<Conversation | null> {
+    try {
+      const updated = await apiFetch<Conversation>(`/conversations/${encodeURIComponent(conversationId)}/read`, {
+        method: 'POST',
+        auth: true,
+      })
+      if (cache) upsert(cache.conversations, updated)
+      return updated
+    } catch {
+      return null
+    }
+  },
+
   async addReview(input: { reservationCode: string; rating: number; text: string }): Promise<StayReview> {
-    await wait(380)
-    const state = update((s) => {
-      const r = s.reservations.find((x) => x.code === input.reservationCode)
-      if (!r) throw new Error('Reservation not found')
-      if (r.reviewId) throw new Error('This stay already has a review')
-      const review: StayReview = {
-        id: `rev_${r.code}`,
-        reservationCode: r.code,
-        listingId: r.listingId,
-        propertySlug: r.propertySlug,
-        propertyTitle: r.propertyTitle,
-        guestId: r.guestId,
-        guestName: r.guestName,
-        rating: input.rating,
-        text: input.text.trim(),
-        at: new Date().toISOString(),
-        hostReply: null,
-        hostRepliedAt: null,
-      }
-      s.reviews.push(review)
-      r.reviewId = review.id
+    const review = await apiFetch<StayReview>(`/reservations/${encodeURIComponent(input.reservationCode)}/review`, {
+      method: 'POST',
+      auth: true,
+      body: JSON.stringify({ rating: input.rating, text: input.text }),
     })
-    return state.reviews[state.reviews.length - 1]
+    if (cache) upsert(cache.reviews, review)
+    return review
   },
+
   async replyToReview(reviewId: string, reply: string): Promise<StayReview> {
-    await wait(240)
-    const state = update((s) => {
-      const rv = s.reviews.find((x) => x.id === reviewId)
-      if (rv) {
-        rv.hostReply = reply.trim()
-        rv.hostRepliedAt = new Date().toISOString()
-      }
+    const review = await apiFetch<StayReview>(`/reviews/${encodeURIComponent(reviewId)}/reply`, {
+      method: 'POST',
+      auth: true,
+      body: JSON.stringify({ reply }),
     })
-    return state.reviews.find((r) => r.id === reviewId)!
+    if (cache) upsert(cache.reviews, review)
+    return review
   },
 
-  /* listings */
   async saveListing(listing: Listing): Promise<Listing> {
-    await wait(300)
-    const state = update((s) => {
-      const existing = s.listings.find((l) => l.id === listing.id)
-      listing.updatedAt = new Date().toISOString()
-      if (existing) Object.assign(existing, listing)
-      else s.listings.push(listing)
-      if (listing.status === 'published') listingPublicMirror(listing)
-    })
-    return state.listings.find((l) => l.id === listing.id)!
+    const state = cache ?? (await this.load())
+    const exists = state.listings.some((l) => l.id === listing.id)
+    const saved = exists
+      ? await apiFetch<Listing>(`/listings/${encodeURIComponent(listing.id)}`, {
+          method: 'PATCH',
+          auth: true,
+          body: JSON.stringify(listing),
+        })
+      : await apiFetch<Listing>('/listings', {
+          method: 'POST',
+          auth: true,
+          body: JSON.stringify(listing),
+        })
+    if (cache) upsert(cache.listings, saved)
+    return saved
   },
+
   async deleteListing(id: string): Promise<void> {
-    await wait(200)
-    update((s) => {
-      s.listings = s.listings.filter((l) => l.id !== id)
-    })
+    await apiFetch(`/listings/${encodeURIComponent(id)}`, { method: 'DELETE', auth: true })
+    if (cache) cache.listings = cache.listings.filter((l) => l.id !== id)
   },
+
   async setListingStatus(id: string, status: Listing['status'], reason?: string): Promise<Listing> {
-    await wait(260)
-    const state = update((s) => {
-      const l = s.listings.find((x) => x.id === id)
-      if (!l) return
-      l.status = status
-      l.updatedAt = new Date().toISOString()
-      l.rejectionReason = status === 'rejected' ? (reason ?? 'Listing needs more detail before it can go live.') : null
-      if (status === 'pending') l.submittedAt = new Date().toISOString()
-      if (status === 'published') l.publishedAt = new Date().toISOString()
-      if (status === 'published') listingPublicMirror(l)
+    const updated = await apiFetch<Listing>(`/listings/${encodeURIComponent(id)}/status`, {
+      method: 'POST',
+      auth: true,
+      body: JSON.stringify({ status, reason }),
     })
-    return state.listings.find((l) => l.id === id)!
+    if (cache) upsert(cache.listings, updated)
+    return updated
   },
+
   async setBlockedDates(id: string, dates: string[]): Promise<Listing> {
-    await wait(240)
-    const state = update((s) => {
-      const l = s.listings.find((x) => x.id === id)
-      if (l) {
-        l.blocked = [...new Set(dates)].sort()
-        listingPublicMirror(l)
-      }
+    const updated = await apiFetch<Listing>(`/listings/${encodeURIComponent(id)}/blocked-dates`, {
+      method: 'PUT',
+      auth: true,
+      body: JSON.stringify({ dates }),
     })
-    return state.listings.find((l) => l.id === id)!
+    if (cache) upsert(cache.listings, updated)
+    return updated
   },
 
-  /* payouts */
   async payouts(): Promise<Payout[]> {
-    await wait(180)
-    return read().payouts
+    try {
+      return await apiFetch<Payout[]>('/payouts', { auth: true })
+    } catch {
+      return []
+    }
   },
 
-  /* notifications */
   async rememberNotification(notification: AppNotification): Promise<void> {
-    update((s) => {
-      s.notifications.unshift(notification)
+    const saved = await apiFetch<AppNotification>('/notifications', {
+      method: 'POST',
+      auth: true,
+      body: JSON.stringify(notification),
     })
-  },
-  async markNotificationsRead(ids: string[]): Promise<void> {
-    update((s) => {
-      s.notifications.forEach((n) => {
-        if (ids.includes(n.id)) n.read = true
-      })
-    })
+    if (cache) upsert(cache.notifications, saved)
   },
 
-  /* support */
+  async markNotificationsRead(ids: string[]): Promise<void> {
+    await apiFetch('/notifications/read', { method: 'POST', auth: true, body: JSON.stringify({ ids }) })
+    if (cache) cache.notifications.forEach((n) => { if (ids.includes(n.id)) n.read = true })
+  },
+
   async createTicket(subject: string, body: string): Promise<SupportTicket> {
-    await wait(280)
-    const state = update((s) => {
-      s.tickets.unshift({
-        id: `tk_${Date.now()}`,
-        subject,
-        body,
-        status: 'open',
-        at: new Date().toISOString(),
-        reply: null,
-      })
+    const ticket = await apiFetch<SupportTicket>('/tickets', {
+      method: 'POST',
+      auth: true,
+      body: JSON.stringify({ subject, body }),
     })
-    return state.tickets[0]
+    if (cache) upsert(cache.tickets, ticket)
+    return ticket
   },
 }
 

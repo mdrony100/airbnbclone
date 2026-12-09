@@ -1,27 +1,23 @@
 import type {
   Booking, BookingStatus, Destination, GuestDetails, PriceBreakdown, Property, SearchQuery, SessionUser,
 } from '@/types'
-import { properties, propertyBySlug } from '@/data/properties'
-import { destinations } from '@/data/destinations'
+import { properties, setCatalogue } from '@/data/properties'
+import { destinations, setDestinations } from '@/data/destinations'
 import { nightsBetween } from '@/utils/dates'
 
 /**
- * Mock API layer.
+ * HTTP API layer for the Laravel backend (backend/ in this repository).
  *
- * Every function here mirrors the REST contract the Laravel API will implement
- * in milestone 3, so swapping this module for real fetch calls is the only
- * change needed:
- *
- *   GET    /api/properties                -> { data, meta }
- *   GET    /api/properties/{slug}         -> Property
- *   GET    /api/properties/{slug}/related -> Property[]
- *   GET    /api/destinations              -> Destination[]
- *   GET    /api/properties/{slug}/availability?from&to -> { blocked: string[] }
- *   POST   /api/bookings                  -> Booking
- *   POST   /api/bookings/{code}/confirm    -> Booking
- *   GET    /api/bookings/{code}           -> Booking
- *   POST   /api/auth/login|register|forgot|reset
+ * Every function here calls the REST contract in docs/api-contract.md. Point
+ * VITE_API_BASE_URL at the Laravel host (default `/api`, proxied by Vite in dev).
+ * The bundled demo content in src/data stays as an offline fallback so the UI
+ * still renders if the API is unreachable.
  */
+
+const BASE = String((import.meta as unknown as { env?: Record<string, string> }).env?.VITE_API_BASE_URL ?? '/api').replace(/\/+$/, '')
+
+const TOKEN_KEY = 'staynest.token.v1'
+const ACCOUNT_KEY = 'staynest.session.account.v1'
 
 const KEY = {
   wishlist: 'staynest.wishlist.v1',
@@ -45,8 +41,6 @@ const write = (key: string, value: unknown): void => {
     /* storage may be unavailable in private mode: the app still works in memory */
   }
 }
-
-const wait = (ms = 260): Promise<void> => new Promise((r) => setTimeout(r, ms))
 
 export const PLATFORM_FEE_RATE = 0.09
 export const TAX_RATE = 0.085
@@ -78,83 +72,193 @@ export function isRangeAvailable(property: Property, checkIn: string, checkOut: 
   return true
 }
 
+/* ------------------------------ transport ------------------------------ */
+
+export interface ApiError extends Error {
+  status?: number
+  errors?: Record<string, string[]>
+}
+
+export function getToken(): string | null {
+  try {
+    return localStorage.getItem(TOKEN_KEY)
+  } catch {
+    return null
+  }
+}
+
+function setToken(token: string | null): void {
+  try {
+    if (token) localStorage.setItem(TOKEN_KEY, token)
+    else localStorage.removeItem(TOKEN_KEY)
+  } catch {
+    /* ignore */
+  }
+}
+
+export async function apiFetch<T>(path: string, options: RequestInit & { auth?: boolean } = {}): Promise<T> {
+  const headers: Record<string, string> = { Accept: 'application/json' }
+  if (options.body) headers['Content-Type'] = 'application/json'
+  let token = getToken()
+  if (options.auth && !token) token = await ensureSession()
+  if (token) headers.Authorization = `Bearer ${token}`
+
+  const res = await fetch(BASE + path, { ...options, headers: { ...headers, ...(options.headers as Record<string, string> | undefined) } })
+  const text = await res.text()
+  let data: unknown = null
+  try {
+    data = text ? JSON.parse(text) : null
+  } catch {
+    data = null
+  }
+
+  if (!res.ok) {
+    if (res.status === 401) setToken(null)
+    const payload = (data ?? {}) as { message?: string; errors?: Record<string, string[]> }
+    const err = new Error(payload.message || 'Something went wrong. Please try again.') as ApiError
+    err.status = res.status
+    err.errors = payload.errors
+    throw err
+  }
+
+  return data as T
+}
+
+/**
+ * The dashboard demo buttons sign in without a password. This exchanges the
+ * remembered demo account for a real Sanctum token so every dashboard read is
+ * still authenticated server-side (the API never trusts an account id).
+ */
+let sessionPromise: Promise<string | null> | null = null
+export async function ensureSession(): Promise<string | null> {
+  const existing = getToken()
+  if (existing) return existing
+  const account = localStorage.getItem(ACCOUNT_KEY)
+  if (!account) return null
+  if (!sessionPromise) {
+    sessionPromise = (async () => {
+      try {
+        const res = await apiFetch<{ token: string }>('/auth/demo', {
+          method: 'POST',
+          body: JSON.stringify({ account }),
+        })
+        setToken(res.token)
+        return res.token
+      } catch {
+        return null
+      } finally {
+        sessionPromise = null
+      }
+    })()
+  }
+  return sessionPromise
+}
+
+/* ------------------------------- catalogue ------------------------------ */
+
+let catalogue: Promise<void> | null = null
+
+/** Loads the live catalogue once and keeps the bundled demo arrays in step. */
+export async function bootstrapCatalogue(): Promise<void> {
+  if (!catalogue) {
+    catalogue = (async () => {
+      try {
+        const [props, dests] = await Promise.all([
+          apiFetch<{ data: Property[] }>('/properties?perPage=50'),
+          apiFetch<Destination[]>('/destinations'),
+        ])
+        if (props?.data?.length) setCatalogue(props.data)
+        if (Array.isArray(dests) && dests.length) setDestinations(dests)
+      } catch {
+        /* API offline: the bundled demo content stays in place */
+      }
+    })()
+  }
+  return catalogue
+}
+
 export interface SearchResult {
   data: Property[]
   meta: { page: number; perPage: number; total: number; totalPages: number }
 }
 
+function searchQuery(q: SearchQuery): string {
+  const params = new URLSearchParams()
+  if (q.destination) params.set('destination', q.destination)
+  if (q.checkIn) params.set('checkIn', q.checkIn)
+  if (q.checkOut) params.set('checkOut', q.checkOut)
+  if (q.guests) params.set('guests', String(q.guests))
+  if (q.minPrice) params.set('minPrice', String(q.minPrice))
+  if (q.maxPrice) params.set('maxPrice', String(q.maxPrice))
+  if (q.types.length) params.set('types', q.types.join(','))
+  if (q.bedrooms) params.set('bedrooms', String(q.bedrooms))
+  if (q.bathrooms) params.set('bathrooms', String(q.bathrooms))
+  if (q.amenities.length) params.set('amenities', q.amenities.join(','))
+  if (q.sort) params.set('sort', q.sort)
+  params.set('page', String(q.page || 1))
+  params.set('perPage', String(PER_PAGE))
+  return params.toString()
+}
+
+const toBooking = (row: Record<string, unknown>): Booking => ({
+  code: String(row.code ?? ''),
+  propertySlug: String(row.propertySlug ?? ''),
+  propertyTitle: String(row.propertyTitle ?? ''),
+  propertyPhoto: String(row.propertyPhoto ?? ''),
+  city: String(row.city ?? ''),
+  state: String(row.state ?? ''),
+  checkIn: String(row.checkIn ?? ''),
+  checkOut: String(row.checkOut ?? ''),
+  guests: Number(row.guests ?? 1),
+  guest: (row.guest as GuestDetails) ?? { firstName: '', lastName: '', email: '', phone: '', message: '' },
+  breakdown: row.breakdown as PriceBreakdown,
+  status: (row.status as BookingStatus) ?? 'processing',
+  createdAt: String(row.createdAt ?? new Date().toISOString()),
+  failureReason: row.failureReason ? String(row.failureReason) : undefined,
+})
+
+/* --------------------------------- api --------------------------------- */
+
 export const api = {
   async destinations(): Promise<Destination[]> {
-    await wait(120)
+    await bootstrapCatalogue()
     return destinations
   },
 
   async searchProperties(q: SearchQuery): Promise<SearchResult> {
-    await wait(320)
-    let rows = properties.slice()
-
-    if (q.destination) {
-      const needle = q.destination.toLowerCase()
-      rows = rows.filter((p) =>
-        p.city.toLowerCase().includes(needle) ||
-        p.state.toLowerCase().includes(needle) ||
-        p.slug.includes(needle.replace(/\s+/g, '-')),
-      )
+    await bootstrapCatalogue()
+    try {
+      return await apiFetch<SearchResult>(`/properties?${searchQuery(q)}`)
+    } catch {
+      return { data: [], meta: { page: 1, perPage: PER_PAGE, total: 0, totalPages: 1 } }
     }
-    if (q.guests > 1) rows = rows.filter((p) => p.guests >= q.guests)
-    if (q.minPrice > 0) rows = rows.filter((p) => p.pricePerNight >= q.minPrice)
-    if (q.maxPrice) rows = rows.filter((p) => p.pricePerNight <= q.maxPrice)
-    if (q.types.length) rows = rows.filter((p) => q.types.includes(p.type))
-    if (q.bedrooms) rows = rows.filter((p) => p.bedrooms >= q.bedrooms)
-    if (q.bathrooms) rows = rows.filter((p) => p.baths >= q.bathrooms)
-    if (q.amenities.length) rows = rows.filter((p) => q.amenities.every((a) => p.amenities.includes(a)))
-    if (q.checkIn && q.checkOut) rows = rows.filter((p) => isRangeAvailable(p, q.checkIn, q.checkOut))
-
-    switch (q.sort) {
-      case 'price-asc': rows.sort((a, b) => a.pricePerNight - b.pricePerNight); break
-      case 'price-desc': rows.sort((a, b) => b.pricePerNight - a.pricePerNight); break
-      case 'rating': rows.sort((a, b) => b.rating - a.rating); break
-      default: rows.sort((a, b) => Number(b.featured) - Number(a.featured) || b.rating - a.rating)
-    }
-
-    const total = rows.length
-    const totalPages = Math.max(1, Math.ceil(total / PER_PAGE))
-    const page = Math.min(q.page, totalPages)
-    return { data: rows.slice((page - 1) * PER_PAGE, page * PER_PAGE), meta: { page, perPage: PER_PAGE, total, totalPages } }
   },
 
   async property(slug: string): Promise<Property | null> {
-    await wait(180)
-    return propertyBySlug(slug) ?? null
+    try {
+      return await apiFetch<Property>(`/properties/${encodeURIComponent(slug)}`)
+    } catch (error) {
+      if ((error as ApiError).status === 404) return null
+      throw error
+    }
   },
 
   async featured(limit = 6): Promise<Property[]> {
-    await wait(160)
-    return properties.filter((p) => p.featured).slice(0, limit)
+    const res = await apiFetch<{ data: Property[] }>(`/properties?featured=1&limit=${limit}`)
+    return res.data
   },
 
   async collection(name: string, limit = 4): Promise<Property[]> {
-    await wait(140)
-    return properties.filter((p) => p.collections.includes(name)).slice(0, limit)
+    const res = await apiFetch<{ data: Property[] }>(`/properties?collection=${encodeURIComponent(name)}&limit=${limit}`)
+    return res.data
   },
 
   async related(slug: string, limit = 4): Promise<Property[]> {
-    await wait(140)
-    const base = propertyBySlug(slug)
-    if (!base) return []
-    return properties
-      .filter((p) => p.slug !== slug)
-      .sort((a, b) => {
-        const score = (x: Property) => (x.type === base.type ? 2 : 0) + (x.region === base.region ? 1 : 0)
-        return score(b) - score(a)
-      })
-      .slice(0, limit)
+    return apiFetch<Property[]>(`/properties/${encodeURIComponent(slug)}/related?limit=${limit}`)
   },
 
   async availability(slug: string): Promise<{ blocked: string[] }> {
-    await wait(120)
-    const p = propertyBySlug(slug)
-    return { blocked: p ? p.blocked : [] }
+    return apiFetch<{ blocked: string[] }>(`/properties/${encodeURIComponent(slug)}/availability`)
   },
 
   async createBooking(input: {
@@ -164,31 +268,14 @@ export const api = {
     guests: number
     guest: GuestDetails
   }): Promise<Booking> {
-    await wait(420)
-    const property = propertyBySlug(input.propertySlug)
-    if (!property) throw new Error('That stay could not be found.')
-    if (nightsBetween(input.checkIn, input.checkOut) < 1) throw new Error('Choose at least one night.')
-    if (input.guests > property.guests) throw new Error(`This stay sleeps up to ${property.guests} guests.`)
-    if (!isRangeAvailable(property, input.checkIn, input.checkOut)) throw new Error('Those dates are no longer available.')
-
-    const booking: Booking = {
-      code: 'SN-' + Math.random().toString(36).slice(2, 8).toUpperCase(),
-      propertySlug: property.slug,
-      propertyTitle: property.title,
-      propertyPhoto: property.photos[0],
-      city: property.city,
-      state: property.state,
-      checkIn: input.checkIn,
-      checkOut: input.checkOut,
-      guests: input.guests,
-      guest: input.guest,
-      breakdown: priceBreakdown(property, input.checkIn, input.checkOut),
-      status: 'processing',
-      createdAt: new Date().toISOString(),
-    }
-    const all = read<Booking[]>(KEY.bookings, [])
-    write(KEY.bookings, [booking, ...all])
-    return booking
+    const booking = await apiFetch<Record<string, unknown>>('/bookings', {
+      method: 'POST',
+      auth: true,
+      body: JSON.stringify({ ...input, acceptedPolicies: true }),
+    })
+    const parsed = toBooking(booking)
+    write(KEY.bookings, [parsed, ...read<Booking[]>(KEY.bookings, []).filter((b) => b.code !== parsed.code)])
+    return parsed
   },
 
   /**
@@ -196,25 +283,44 @@ export const api = {
    * mirroring the usual sandbox convention so the failure screen is testable.
    */
   async confirmBooking(code: string, cardNumber: string): Promise<Booking> {
-    await wait(1400)
-    const all = read<Booking[]>(KEY.bookings, [])
-    const idx = all.findIndex((b) => b.code === code)
-    if (idx === -1) throw new Error('That booking could not be found.')
-    const fails = cardNumber.replace(/\s+/g, '').endsWith('0002')
-    const status: BookingStatus = fails ? 'failed' : 'confirmed'
-    all[idx] = { ...all[idx], status, failureReason: fails ? 'The card was declined by the issuer (demo).' : undefined }
-    write(KEY.bookings, all)
-    return all[idx]
+    const booking = await apiFetch<Record<string, unknown>>(`/bookings/${encodeURIComponent(code)}/confirm`, {
+      method: 'POST',
+      body: JSON.stringify({ cardNumber }),
+    })
+    const parsed = toBooking(booking)
+    write(KEY.bookings, read<Booking[]>(KEY.bookings, []).map((b) => (b.code === parsed.code ? parsed : b)))
+    return parsed
   },
 
   async booking(code: string): Promise<Booking | null> {
-    await wait(120)
-    return read<Booking[]>(KEY.bookings, []).find((b) => b.code === code) ?? null
+    try {
+      const booking = await apiFetch<Record<string, unknown>>(`/bookings/${encodeURIComponent(code)}`)
+      return toBooking(booking)
+    } catch (error) {
+      if ((error as ApiError).status === 404) return null
+      throw error
+    }
   },
 
   async myBookings(): Promise<Booking[]> {
-    await wait(120)
-    return read<Booking[]>(KEY.bookings, [])
+    const local = read<Booking[]>(KEY.bookings, [])
+    if (!getToken()) return local
+    try {
+      const state = await apiFetch<{ reservations: Record<string, unknown>[] }>('/dashboard', { auth: true })
+      const account = localStorage.getItem(ACCOUNT_KEY)
+      return (state.reservations ?? [])
+        .filter((r) => !account || r.guestId === account)
+        .map((r) => {
+          const name = String(r.guestName ?? '').split(' ')
+          return toBooking({
+            ...r,
+            guest: { firstName: name[0] ?? '', lastName: name.slice(1).join(' '), email: r.guestEmail, phone: '', message: '' },
+            status: r.status === 'canceled' ? 'failed' : 'confirmed',
+          })
+        })
+    } catch {
+      return local
+    }
   },
 
   wishlist(): string[] {
@@ -223,6 +329,20 @@ export const api = {
 
   setWishlist(slugs: string[]): void {
     write(KEY.wishlist, slugs)
+    if (!getToken()) return
+    void (async () => {
+      try {
+        const server = await apiFetch<string[]>('/wishlist', { auth: true })
+        const add = slugs.filter((s) => !server.includes(s))
+        const remove = server.filter((s) => !slugs.includes(s))
+        await Promise.all([
+          ...add.map((s) => apiFetch(`/wishlist/${encodeURIComponent(s)}`, { method: 'POST', auth: true })),
+          ...remove.map((s) => apiFetch(`/wishlist/${encodeURIComponent(s)}`, { method: 'DELETE', auth: true })),
+        ])
+      } catch {
+        /* the local list stays authoritative until the API is reachable */
+      }
+    })()
   },
 
   currentUser(): SessionUser | null {
@@ -230,55 +350,74 @@ export const api = {
   },
 
   async login(email: string, password: string): Promise<SessionUser> {
-    await wait(400)
-    const users = read<(SessionUser & { password: string })[]>(KEY.users, [])
-    const found = users.find((u) => u.email.toLowerCase() === email.trim().toLowerCase())
-    if (!found || found.password !== password) throw new Error('That email and password do not match.')
-    const user: SessionUser = { name: found.name, email: found.email, verified: found.verified }
-    write(KEY.session, user)
-    return user
+    const res = await apiFetch<{ token: string; user: SessionUser; account: { id: string } }>('/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ email, password }),
+    })
+    setToken(res.token)
+    try {
+      localStorage.setItem(ACCOUNT_KEY, res.account.id)
+    } catch {
+      /* ignore */
+    }
+    write(KEY.session, res.user)
+    return res.user
   },
 
   async register(name: string, email: string, password: string): Promise<SessionUser> {
-    await wait(450)
-    const users = read<(SessionUser & { password: string })[]>(KEY.users, [])
-    if (users.some((u) => u.email.toLowerCase() === email.trim().toLowerCase())) {
-      throw new Error('An account with that email already exists.')
+    const res = await apiFetch<{ token: string; user: SessionUser; account: { id: string } }>('/auth/register', {
+      method: 'POST',
+      body: JSON.stringify({ name, email, password }),
+    })
+    setToken(res.token)
+    try {
+      localStorage.setItem(ACCOUNT_KEY, res.account.id)
+    } catch {
+      /* ignore */
     }
-    const user = { name: name.trim(), email: email.trim(), verified: false, password }
-    write(KEY.users, [...users, user])
-    const session: SessionUser = { name: user.name, email: user.email, verified: false }
-    write(KEY.session, session)
-    return session
+    write(KEY.session, res.user)
+    return res.user
   },
 
   async verifyEmail(email: string): Promise<SessionUser> {
-    await wait(350)
-    const users = read<(SessionUser & { password: string })[]>(KEY.users, [])
-    const next = users.map((u) => (u.email === email ? { ...u, verified: true } : u))
-    write(KEY.users, next)
-    const session = read<SessionUser | null>(KEY.session, null)
-    if (session && session.email === email) {
-      const updated = { ...session, verified: true }
-      write(KEY.session, updated)
-      return updated
-    }
-    return { name: email.split('@')[0], email, verified: true }
+    const res = await apiFetch<{ user: SessionUser }>('/auth/verify-email', {
+      method: 'POST',
+      body: JSON.stringify({ email }),
+    })
+    write(KEY.session, res.user)
+    return res.user
   },
 
   async requestReset(email: string): Promise<void> {
-    await wait(400)
-    if (!email.includes('@')) throw new Error('Enter a valid email address.')
+    await apiFetch<{ message: string; token?: string }>('/auth/forgot', {
+      method: 'POST',
+      body: JSON.stringify({ email }),
+    })
   },
 
-  async resetPassword(email: string, password: string): Promise<void> {
-    await wait(400)
-    const users = read<(SessionUser & { password: string })[]>(KEY.users, [])
-    const next = users.map((u) => (u.email.toLowerCase() === email.toLowerCase() ? { ...u, password } : u))
-    write(KEY.users, next)
+  async resetPassword(email: string, password: string, token?: string): Promise<void> {
+    let resetToken = token
+    if (!resetToken) {
+      const res = await apiFetch<{ token?: string }>('/auth/forgot', {
+        method: 'POST',
+        body: JSON.stringify({ email }),
+      })
+      resetToken = res.token
+    }
+    if (!resetToken) throw new Error('That reset link is no longer valid.')
+    await apiFetch('/auth/reset', {
+      method: 'POST',
+      body: JSON.stringify({ email, password, token: resetToken }),
+    })
   },
 
   logout(): void {
+    if (getToken()) {
+      void apiFetch('/auth/logout', { method: 'POST', auth: true }).catch(() => undefined)
+    }
+    setToken(null)
     write(KEY.session, null)
   },
 }
+
+export { properties }

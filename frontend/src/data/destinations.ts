@@ -13,3 +13,10 @@ export const destinations: Destination[] = [
   { slug: 'hudson-valley', name: 'Hudson Valley', state: 'New York', blurb: 'Farmhouses, orchards, and two hours from the city.', photo: photo('dest-hudson', 'card') },
   { slug: 'stowe', name: 'Stowe', state: 'Vermont', blurb: 'Maple runs, covered bridges, quiet snow.', photo: photo('dest-stowe', 'card') },
 ]
+
+
+/** Keeps the destination list in step with the API. */
+export function setDestinations(rows: Destination[]): void {
+  if (!rows.length) return
+  destinations.splice(0, destinations.length, ...rows)
+}

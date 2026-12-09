@@ -424,3 +424,13 @@ export const DEMO_REVIEW_TEXT: Omit<Review, 'id' | 'date' | 'guest' | 'initials'
   { rating: 5, text: 'Booked it for a work week and ended up staying an extra two days. The desk and the wifi both hold up.' },
   { rating: 4, text: 'Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.' },
 ]
+
+
+/**
+ * Replaces the bundled demo catalogue in place with rows from the API, so pages
+ * that read `properties` directly stay in step with the Laravel database.
+ */
+export function setCatalogue(rows: Property[]): void {
+  if (!rows.length) return
+  properties.splice(0, properties.length, ...rows)
+}
