@@ -36,6 +36,18 @@ class NotificationController extends Controller
         return response()->json(Presenter::notification($notification), 201);
     }
 
+    public function index(Request $request): JsonResponse
+    {
+        $rows = AppNotification::where('user_id', $request->user()->id)
+            ->orderByDesc('at')
+            ->get();
+
+        return response()->json([
+            'data' => $rows->map(fn (AppNotification $n) => Presenter::notification($n))->all(),
+            'unread' => $rows->where('read', false)->count(),
+        ]);
+    }
+
     public function markRead(Request $request): JsonResponse
     {
         $data = $request->validate([

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
 import AppIcon from '@/components/AppIcon.vue'
 import AppLogo from '@/components/AppLogo.vue'
@@ -24,12 +24,16 @@ watch(() => route.fullPath, () => { mobileOpen.value = false })
 
 const isGuestOnly = computed(() => (auth.user?.role ?? 'customer') === 'customer')
 
+let notificationTimer: ReturnType<typeof setInterval> | null = null
+
 onMounted(async () => {
   if (!dash.accounts.length) await dash.load(auth.accountId)
   else dash.setAccount(auth.accountId)
   if (dash.mode === 'hosting' && (isGuestOnly.value || dash.hostStatus !== 'approved')) {
     await dash.switchMode('traveling')
   }
+  // Poll so new notifications and their counts arrive without a reload.
+  notificationTimer = setInterval(() => { void dash.syncNotifications() }, 15000)
 })
 
 type NavItem = { to: string; label: string; icon: string; exact?: boolean; badge?: number }
@@ -64,14 +68,25 @@ function isActive(item: { to: string; exact?: boolean }): boolean {
   return item.exact ? route.path === item.to : route.path.startsWith(item.to)
 }
 
-async function openNotifications(): Promise<void> {
+function openNotifications(): void {
   noticesOpen.value = !noticesOpen.value
   userOpen.value = false
-  if (noticesOpen.value) {
-    const unread = notifications.value.filter((n) => !n.read).map((n) => n.id)
-    if (unread.length) await dash.markNotificationsRead(unread)
-  }
+  if (!noticesOpen.value) return
+  const unread = notifications.value.filter((n) => !n.read).map((n) => n.id)
+  // Optimistic: the store clears these flags immediately, the badge drops with them.
+  if (unread.length) void dash.markNotificationsRead(unread)
 }
+
+/** Opening a single notification clears just that one, then follows its link. */
+function openNotification(id: string): void {
+  noticesOpen.value = false
+  const item = notifications.value.find((n) => n.id === id)
+  if (item && !item.read) void dash.markNotificationsRead([id])
+}
+
+onBeforeUnmount(() => {
+  if (notificationTimer) clearInterval(notificationTimer)
+})
 
 function signOut(): void {
   auth.logout()
@@ -172,7 +187,7 @@ function signOut(): void {
                 <p class="border-b border-line px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-muted">Notifications</p>
                 <ul class="max-h-80 divide-y divide-line overflow-y-auto">
                   <li v-for="n in notifications" :key="n.id">
-                    <RouterLink :to="n.href ?? '/dashboard'" class="block px-4 py-3 hover:bg-sand/60" @click="noticesOpen = false">
+                    <RouterLink :to="n.href ?? '/dashboard'" class="block px-4 py-3 hover:bg-sand/60" @click="openNotification(n.id)">
                       <p class="text-sm font-semibold text-ink">{{ n.title }}</p>
                       <p class="mt-0.5 text-xs text-muted">{{ n.body }}</p>
                     </RouterLink>

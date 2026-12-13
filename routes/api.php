@@ -101,6 +101,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/conversations/{id}/read', [ConversationController::class, 'markRead']);
 
     Route::post('/notifications', [NotificationController::class, 'store']);
+    Route::get('/notifications', [NotificationController::class, 'index']);
     Route::post('/notifications/read', [NotificationController::class, 'markRead']);
 
     Route::get('/payouts', [PayoutController::class, 'index']);

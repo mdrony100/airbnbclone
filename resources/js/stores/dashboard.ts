@@ -272,9 +272,31 @@ export const useDashboardStore = defineStore('dashboard', () => {
     if (idx >= 0) accounts.value[idx] = updated
   }
 
+  /**
+   * Clears the badge the moment the list is opened, then persists it. If the
+   * request fails the previous read flags are restored, so the count never lies.
+   */
   async function markNotificationsRead(ids: string[]): Promise<void> {
-    await dashboardApi.markNotificationsRead(ids)
+    if (!ids.length) return
+    const before = notifications.value.filter((n) => ids.includes(n.id)).map((n) => ({ id: n.id, read: n.read }))
     notifications.value.forEach((n) => { if (ids.includes(n.id)) n.read = true })
+    try {
+      await dashboardApi.markNotificationsRead(ids)
+    } catch {
+      before.forEach((row) => {
+        const item = notifications.value.find((n) => n.id === row.id)
+        if (item) item.read = row.read
+      })
+    }
+  }
+
+  /** Re-reads notifications so the badge stays current without a page reload. */
+  async function syncNotifications(): Promise<void> {
+    try {
+      notifications.value = await dashboardApi.notifications()
+    } catch {
+      /* offline or signed out: keep the current list */
+    }
   }
 
   return {
@@ -288,7 +310,7 @@ export const useDashboardStore = defineStore('dashboard', () => {
     load, refresh, setAccount, switchMode, updateProfile,
     reservation, conversation, conversationForReservation, listing, refundEstimate,
     cancelReservation, refreshConversations, openConversation, sendMessage, markConversationRead, addReview, replyToReview,
+    markNotificationsRead, syncNotifications,
     saveListing, setListingStatus, setBlockedDates, submitTicket, submitApplication, simulateDecision,
-    markNotificationsRead,
   }
 })

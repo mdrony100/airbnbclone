@@ -262,6 +262,13 @@ export const dashboardApi = {
     if (cache) upsert(cache.notifications, saved)
   },
 
+  /** Latest notifications for the signed-in account, newest first. */
+  async notifications(): Promise<AppNotification[]> {
+    const res = await apiFetch<{ data: AppNotification[]; unread: number }>('/notifications', { auth: true })
+    if (cache) cache.notifications = res.data
+    return res.data
+  },
+
   async markNotificationsRead(ids: string[]): Promise<void> {
     await apiFetch('/notifications/read', { method: 'POST', auth: true, body: JSON.stringify({ ids }) })
     if (cache) cache.notifications.forEach((n) => { if (ids.includes(n.id)) n.read = true })
