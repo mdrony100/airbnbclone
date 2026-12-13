@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Messages — StayNest</title>
+  <meta name="description" content="Demo conversations with your hosts.">
+  <meta name="theme-color" content="#FBF8F4">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="dash-messages" class="">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[70] focus:rounded-pill focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper">Skip to content</a>
+  <header class="header-shell">
+  <div class="shell flex h-[68px] items-center justify-between gap-3">
+    <a href="index.html" class="group flex items-center gap-2.5" aria-label="StayNest home">
+      <svg viewBox="0 0 32 32" class="h-8 w-8 transition duration-300 ease-gentle group-hover:-rotate-3" aria-hidden="true">
+        <rect width="32" height="32" rx="10" fill="#C4472F"></rect>
+        <path d="M16 8.8 23.4 15.6h-3.1v5.3h-8.6v-5.3H8.6Z" fill="#FBF8F4"></path>
+        <path d="M9.4 24.4c2.2 0 2.2-1.6 4.4-1.6s2.2 1.6 4.4 1.6 2.2-1.6 4.4-1.6" stroke="#221E1A" stroke-width="1.7" stroke-linecap="round" fill="none" opacity=".55"></path>
+      </svg>
+      <span class="font-display text-[1.35rem] tracking-tight">StayNest</span>
+    </a>
+
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Primary">
+      <a href="search.html" class="nav-link" data-nav="stays">Stays</a>
+      <a href="index.html#destinations" class="nav-link" data-nav="destinations">Destinations</a>
+      <a href="host.html" class="nav-link" data-nav="hosts">Hosts</a>
+      <a href="help.html" class="nav-link" data-nav="help">Help</a>
+    </nav>
+
+    <div class="flex items-center gap-1.5">
+      <button type="button" class="icon-btn relative" data-open-saved aria-haspopup="dialog" aria-label="Saved stays">
+        <svg viewBox="0 0 24 24" class="h-[19px] w-[19px]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3S4 15.4 4 9.9A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.9c0 5.5-8 10.4-8 10.4Z"></path></svg>
+        <span data-saved-count hidden
+          class="absolute -right-0.5 -top-0.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-coral px-1 text-[10px] font-bold text-white">0</span>
+      </button>
+      <div data-session-slot></div>
+      <button type="button" class="icon-btn md:hidden" data-open-menu aria-haspopup="dialog" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Saved stays drawer ------------------------------------------------------>
+<dialog id="saved-dialog" aria-labelledby="saved-title" class="w-[min(440px,calc(100vw-1.5rem))]">
+  <div class="dialog-panel card max-h-[85dvh] overflow-hidden">
+    <div class="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
+      <h2 id="saved-title" class="display-3">Saved stays <span class="text-muted" data-saved-drawer-count>0</span></h2>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="Close saved stays">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m5.5 5.5 13 13M18.5 5.5l-13 13"></path></svg>
+      </button>
+    </div>
+    <div class="max-h-[62dvh] overflow-y-auto px-5">
+      <ul data-saved-list class="divide-y divide-line"></ul>
+      <div data-saved-empty hidden class="py-12 text-center">
+        <p class="font-display text-xl">Nothing saved yet</p>
+        <p class="mx-auto mt-2 max-w-[26ch] text-sm text-muted">Tap the heart on any stay and it will wait for you here, even after a reload.</p>
+        <a href="search.html" class="btn-ghost btn-sm mt-5">Browse stays</a>
+      </div>
+    </div>
+    <div class="flex items-center justify-between gap-3 border-t border-line px-5 py-3 text-xs text-muted">
+      <span>Saved on this device</span>
+      <a href="saved.html" class="link font-medium">Manage saved</a>
+    </div>
+  </div>
+</dialog>
+
+<!-- Mobile menu ------------------------------------------------------------>>
+<dialog id="menu-dialog" aria-labelledby="menu-title" class="w-[min(420px,calc(100vw-1.5rem))]">
+  <div class="dialog-panel card overflow-hidden">
+    <div class="flex items-center justify-between border-b border-line px-5 py-4">
+      <h2 id="menu-title" class="display-3">Menu</h2>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="Close menu">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m5.5 5.5 13 13M18.5 5.5l-13 13"></path></svg>
+      </button>
+    </div>
+    <nav class="flex flex-col p-2" aria-label="Mobile">
+      <a href="search.html" class="rounded-xl px-3 py-3 text-base hover:bg-sand">Stays</a>
+      <a href="index.html#destinations" class="rounded-xl px-3 py-3 text-base hover:bg-sand">Destinations</a>
+      <a href="host.html" class="rounded-xl px-3 py-3 text-base hover:bg-sand">Hosts</a>
+      <a href="help.html" class="rounded-xl px-3 py-3 text-base hover:bg-sand">Help</a>
+      <div class="my-1 h-px bg-line"></div>
+      <div data-menu-account class="contents"></div>
+    </nav>
+  </div>
+</dialog>
+
+  <div data-dash-shell hidden class="shell flex gap-6 pb-28 pt-5 sm:gap-8 lg:pb-16 lg:pt-8">
+    <aside data-dash-sidebar hidden class="hidden w-[236px] shrink-0 lg:block" aria-label="Account navigation">
+  <div class="sticky top-24">
+    <p class="eyebrow px-3 pb-2">Your account</p>
+    <nav class="space-y-1">
+      <a href="dashboard.html" class="dash-link" data-nav="overview">
+        <span class="dash-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1v-9.5Z"></path></svg></span>
+        Overview
+      </a>
+      <a href="trips.html" class="dash-link" data-nav="trips">
+        <span class="dash-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="13" rx="2"></rect><path d="M9 7V4.5h6V7M9.5 11v5M14.5 11v5"></path></svg></span>
+        My trips
+        <span class="count-badge" data-nav-count="trips" hidden>0</span>
+      </a>
+      <a href="saved.html" class="dash-link" data-nav="saved">
+        <span class="dash-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.3S4 15.4 4 9.9A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.9c0 5.5-8 10.4-8 10.4Z"></path></svg></span>
+        Saved stays
+        <span class="count-badge" data-nav-count="saved" hidden>0</span>
+      </a>
+      <a href="messages.html" class="dash-link" data-nav="messages">
+        <span class="dash-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12c0 4.1-3.8 7.4-8.5 7.4-1 0-2-.15-2.9-.43L4 20.5l1.6-3.8A7 7 0 0 1 3.5 12c0-4.1 3.8-7.4 8.5-7.4s8.5 3.3 8.5 7.4Z"></path></svg></span>
+        Messages
+        <span class="count-badge" data-nav-count="messages" hidden>0</span>
+      </a>
+      <a href="settings.html" class="dash-link" data-nav="settings">
+        <span class="dash-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.8"></circle><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"></path></svg></span>
+        Profile and settings
+      </a>
+      <a href="support.html" class="dash-link" data-nav="support">
+        <span class="dash-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="3.6"></circle><path d="m6 6 3.6 3.6M18 6l-3.6 3.6M18 18l-3.6-3.6M6 18l3.6-3.6"></path></svg></span>
+        Help and support
+      </a>
+    </nav>
+
+    <div class="mt-6 rounded-card border border-line bg-sand/50 p-4">
+      <p class="text-sm font-semibold">Planning something?</p>
+      <p class="mt-1 text-xs leading-relaxed text-muted">Fourteen demo stays across the US, priced in USD.</p>
+      <a href="search.html" class="btn-ghost btn-sm btn-block mt-3">Browse stays</a>
+    </div>
+
+    <div data-dash-user class="mt-3"></div>
+  </div>
+</aside>
+
+    <main id="main" class="min-w-0 flex-1">
+<section class="flex flex-wrap items-end justify-between gap-3">
+  <div>
+    <p class="eyebrow">Inbox</p>
+    <h1 class="display-2 mt-2">Messages</h1>
+    <p class="mt-2 max-w-[56ch] text-sm text-muted">One thread per stay. Replies are simulated, and everything stays in this browser.</p>
+  </div>
+  <a href="trips.html" class="btn-ghost btn-sm">My trips</a>
+</section>
+
+<div data-inbox class="mt-6"></div>
+      <footer class="mt-12 border-t border-line pt-6 text-xs text-muted">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <span>© <span data-year>2026</span> StayNest demo</span>
+          <a href="terms.html" class="link-plain">Terms</a>
+          <a href="privacy.html" class="link-plain">Privacy</a>
+          <a href="help.html" class="link-plain">Help centre</a>
+          <a href="index.html" class="link-plain">Back to the public site</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+  <nav data-dash-tabbar hidden class="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 backdrop-blur lg:hidden" aria-label="Account">
+  <div class="safe-bottom flex items-stretch px-1">
+    <a href="dashboard.html" class="tabbar-link" data-nav="overview">
+      <svg viewBox="0 0 24 24" class="h-[21px] w-[21px]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1v-9.5Z"></path></svg>
+      <span>Overview</span>
+    </a>
+    <a href="trips.html" class="tabbar-link" data-nav="trips">
+      <svg viewBox="0 0 24 24" class="h-[21px] w-[21px]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="13" rx="2"></rect><path d="M9 7V4.5h6V7M9.5 11v5M14.5 11v5"></path></svg>
+      <span>Trips</span>
+    </a>
+    <a href="saved.html" class="tabbar-link" data-nav="saved">
+      <svg viewBox="0 0 24 24" class="h-[21px] w-[21px]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3S4 15.4 4 9.9A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.9c0 5.5-8 10.4-8 10.4Z"></path></svg>
+      <span>Saved</span>
+    </a>
+    <a href="messages.html" class="tabbar-link" data-nav="messages">
+      <span class="relative">
+        <svg viewBox="0 0 24 24" class="h-[21px] w-[21px]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12c0 4.1-3.8 7.4-8.5 7.4-1 0-2-.15-2.9-.43L4 20.5l1.6-3.8A7 7 0 0 1 3.5 12c0-4.1 3.8-7.4 8.5-7.4s8.5 3.3 8.5 7.4Z"></path></svg>
+        <span data-nav-dot class="absolute -right-1 -top-0.5 h-2 w-2 rounded-full bg-coral ring-2 ring-paper" hidden></span>
+      </span>
+      <span>Messages</span>
+    </a>
+    <a href="settings.html" class="tabbar-link" data-nav="settings">
+      <svg viewBox="0 0 24 24" class="h-[21px] w-[21px]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.8"></circle><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"></path></svg>
+      <span>Account</span>
+    </a>
+  </div>
+</nav>
+
+  <script type="module" src="assets/js/ui.js"></script>
+  <script type="module" src="assets/js/dash-messages.js"></script>
+</body>
+</html>

@@ -1,0 +1,4419 @@
+{
+ "properties": [
+  {
+   "id": "stay_001",
+   "slug": "cypress-point-cabin",
+   "title": "Cypress Point Cabin",
+   "type": "cabin",
+   "summary": "Cedar cabin on the ridge above the Pacific, with a deck built for watching fog roll in.",
+   "city": "Big Sur",
+   "state": "California",
+   "stateCode": "CA",
+   "region": "West",
+   "lat": 36.2704,
+   "lng": -121.8081,
+   "pricePerNight": 420,
+   "cleaningFee": 180,
+   "rating": 4.94,
+   "reviewCount": 128,
+   "guests": 4,
+   "bedrooms": 2,
+   "beds": 2,
+   "baths": 2,
+   "amenities": [
+    "wifi",
+    "kitchen",
+    "heating",
+    "workspace",
+    "smoke-alarm",
+    "co-alarm",
+    "first-aid",
+    "fireplace",
+    "hot-tub",
+    "free-parking",
+    "washers"
+   ],
+   "host": {
+    "name": "Marisol",
+    "initials": "MA",
+    "superhost": true,
+    "joined": "2017",
+    "bio": "Coastal architect. I restore old beach cottages and keep the good parts.",
+    "responseRate": 96,
+    "responseTime": "within an hour"
+   },
+   "description": [
+    "A quiet two-bedroom cabin ten minutes up a private road from the highway. The living room is one long window facing west, so the whole house fills with light in the afternoon.",
+    "The kitchen is small but serious: gas range, sharp knives, a pantry stocked with coffee from a roaster in Carmel. Bring groceries, the nearest market is a 25 minute drive.",
+    "Cell service is patchy by design. There is fibre wifi for anyone who needs it, and a landline for the rest."
+   ],
+   "houseRules": [
+    "Check-in after 4:00 PM, check-out by 11:00 AM",
+    "No parties or events",
+    "No smoking indoors",
+    "Pets welcome on request for select stays",
+    "Quiet hours 10:00 PM to 8:00 AM"
+   ],
+   "photos": [
+    "https://picsum.photos/seed/staynest-cypress-point-cabin-a/1500/1100",
+    "https://picsum.photos/seed/staynest-cypress-point-cabin-b/1500/1100",
+    "https://picsum.photos/seed/staynest-cypress-point-cabin-c/1500/1100",
+    "https://picsum.photos/seed/staynest-cypress-point-cabin-d/1500/1100",
+    "https://picsum.photos/seed/staynest-cypress-point-cabin-e/1500/1100"
+   ],
+   "featured": true,
+   "collections": [
+    "coastal",
+    "weekend"
+   ],
+   "blocked": [
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-25",
+    "2027-01-26",
+    "2027-01-27",
+    "2027-02-19",
+    "2027-02-20",
+    "2027-02-21",
+    "2027-03-13",
+    "2027-03-14",
+    "2027-03-15"
+   ]
+  },
+  {
+   "id": "stay_002",
+   "slug": "sands-end-beach-house",
+   "title": "Sand's End Beach House",
+   "type": "beachhouse",
+   "summary": "Shingled beach house one dune back from the sand, with a wood stove and a deep porch.",
+   "city": "Cannon Beach",
+   "state": "Oregon",
+   "stateCode": "OR",
+   "region": "Pacific",
+   "lat": 45.8918,
+   "lng": -123.9615,
+   "pricePerNight": 365,
+   "cleaningFee": 160,
+   "rating": 4.88,
+   "reviewCount": 214,
+   "guests": 8,
+   "bedrooms": 4,
+   "beds": 5,
+   "baths": 3,
+   "amenities": [
+    "wifi",
+    "kitchen",
+    "heating",
+    "workspace",
+    "smoke-alarm",
+    "co-alarm",
+    "first-aid",
+    "beach-access",
+    "outdoor-shower",
+    "washers",
+    "free-parking"
+   ],
+   "host": {
+    "name": "Tessa",
+    "initials": "TE",
+    "superhost": true,
+    "joined": "2021",
+    "bio": "Former hotelier who thinks a good rental should feel like a friend lent you their place.",
+    "responseRate": 96,
+    "responseTime": "within a few hours"
+   },
+   "description": [
+    "Four bedrooms spread across two floors, which makes it work for two families or a group of friends who still want their own space.",
+    "The porch is where everyone ends up. Two rockers, a long table, and a path straight over the dune to the beach.",
+    "Wetsuits, beach chairs and a crab pot live in the shed. Help yourself."
+   ],
+   "houseRules": [
+    "Check-in after 4:00 PM, check-out by 11:00 AM",
+    "No parties or events",
+    "No smoking",
+    "Pets welcome on request for select stays",
+    "Quiet hours 10:00 PM to 8:00 AM"
+   ],
+   "photos": [
+    "https://picsum.photos/seed/staynest-sands-end-beach-house-a/1500/1100",
+    "https://picsum.photos/seed/staynest-sands-end-beach-house-b/1500/1100",
+    "https://picsum.photos/seed/staynest-sands-end-beach-house-c/1500/1100",
+    "https://picsum.photos/seed/staynest-sands-end-beach-house-d/1500/1100",
+    "https://picsum.photos/seed/staynest-sands-end-beach-house-e/1500/1100"
+   ],
+   "featured": true,
+   "collections": [
+    "coastal",
+    "family",
+    "weekend"
+   ],
+   "blocked": [
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2027-01-05",
+    "2027-01-06",
+    "2027-01-07",
+    "2027-01-08",
+    "2027-01-28",
+    "2027-01-29",
+    "2027-01-30",
+    "2027-02-18",
+    "2027-02-19"
+   ]
+  },
+  {
+   "id": "stay_003",
+   "slug": "tahoe-ridge-cabin",
+   "title": "Tahoe Ridge Cabin",
+   "type": "cabin",
+   "summary": "Timber A-frame with a hot tub under the pines, fifteen minutes from the lifts.",
+   "city": "South Lake Tahoe",
+   "state": "California",
+   "stateCode": "CA",
+   "region": "West",
+   "lat": 38.9399,
+   "lng": -119.9772,
+   "pricePerNight": 290,
+   "cleaningFee": 140,
+   "rating": 4.91,
+   "reviewCount": 176,
+   "guests": 6,
+   "bedrooms": 3,
+   "beds": 4,
+   "baths": 2,
+   "amenities": [
+    "wifi",
+    "kitchen",
+    "heating",
+    "workspace",
+    "smoke-alarm",
+    "co-alarm",
+    "first-aid",
+    "fireplace",
+    "free-parking",
+    "mountain-view",
+    "washers"
+   ],
+   "host": {
+    "name": "Jonah",
+    "initials": "JO",
+    "superhost": true,
+    "joined": "2018",
+    "bio": "Ski patroller in winter, trail builder in summer. Ask me where the quiet runs are.",
+    "responseRate": 97,
+    "responseTime": "within a few hours"
+   },
+   "description": [
+    "Built in 1974 and renovated in 2021, so it has the bones of an old ski cabin and none of the draft.",
+    "Upstairs is one open room with a wood stove and a wall of windows. The bunk room sleeps four and is genuinely popular with kids.",
+    "Hot tub on the lower deck, cleared after every snowfall."
+   ],
+   "houseRules": [
+    "Check-in after 4:00 PM, check-out by 11:00 AM",
+    "No parties or events",
+    "No smoking indoors",
+    "Pets welcome on request for select stays",
+    "Quiet hours 10:00 PM to 8:00 AM"
+   ],
+   "photos": [
+    "https://picsum.photos/seed/staynest-tahoe-ridge-cabin-a/1500/1100",
+    "https://picsum.photos/seed/staynest-tahoe-ridge-cabin-b/1500/1100",
+    "https://picsum.photos/seed/staynest-tahoe-ridge-cabin-c/1500/1100",
+    "https://picsum.photos/seed/staynest-tahoe-ridge-cabin-d/1500/1100",
+    "https://picsum.photos/seed/staynest-tahoe-ridge-cabin-e/1500/1100"
+   ],
+   "featured": false,
+   "collections": [
+    "mountain",
+    "weekend"
+   ],
+   "blocked": [
+    "2027-02-21",
+    "2027-02-22",
+    "2027-02-23",
+    "2027-02-24"
+   ]
+  },
+  {
+   "id": "stay_004",
+   "slug": "joshua-tree-desert-villa",
+   "title": "Joshua Tree Desert Villa",
+   "type": "villa",
+   "summary": "Low-slung desert villa with an outdoor bath, a plunge pool and nothing but boulders behind it.",
+   "city": "Joshua Tree",
+   "state": "California",
+   "stateCode": "CA",
+   "region": "Southwest",
+   "lat": 34.1347,
+   "lng": -116.3131,
+   "pricePerNight": 480,
+   "cleaningFee": 200,
+   "rating": 4.97,
+   "reviewCount": 96,
+   "guests": 6,
+   "bedrooms": 3,
+   "beds": 3,
+   "baths": 3,
+   "amenities": [
+    "wifi",
+    "kitchen",
+    "heating",
+    "workspace",
+    "smoke-alarm",
+    "co-alarm",
+    "first-aid",
+    "air-conditioning",
+    "outdoor-shower",
+    "fire-pit"
+   ],
+   "host": {
+    "name": "Dell",
+    "initials": "DE",
+    "superhost": true,
+    "joined": "2020",
+    "bio": "Third-generation rancher. The desert is better in person than in photos.",
+    "responseRate": 99,
+    "responseTime": "within an hour"
+   },
+   "description": [
+    "The house sits on five acres at the end of a dirt road, angled so no neighbour is visible from the pool.",
+    "Concrete floors, plaster walls, and a kitchen that opens entirely to the courtyard. Designed for warm evenings.",
+    "The outdoor tub fills in about ten minutes. Best at dusk, when the sky goes pink behind the rocks."
+   ],
+   "houseRules": [
+    "Check-in after 4:00 PM, check-out by 11:00 AM",
+    "No parties or events",
+    "No smoking",
+    "Pets welcome on request for select stays",
+    "Quiet hours 10:00 PM to 8:00 AM"
+   ],
+   "photos": [
+    "https://picsum.photos/seed/staynest-joshua-tree-desert-villa-a/1500/1100",
+    "https://picsum.photos/seed/staynest-joshua-tree-desert-villa-b/1500/1100",
+    "https://picsum.photos/seed/staynest-joshua-tree-desert-villa-c/1500/1100",
+    "https://picsum.photos/seed/staynest-joshua-tree-desert-villa-d/1500/1100",
+    "https://picsum.photos/seed/staynest-joshua-tree-desert-villa-e/1500/1100"
+   ],
+   "featured": true,
+   "collections": [
+    "desert",
+    "design"
+   ],
+   "blocked": [
+    "2026-12-18",
+    "2026-12-19",
+    "2027-02-22",
+    "2027-02-23",
+    "2027-02-24"
+   ]
+  },
+  {
+   "id": "stay_005",
+   "slug": "sedona-red-rock-villa",
+   "title": "Red Rock Villa",
+   "type": "villa",
+   "summary": "Terracotta villa facing Cathedral Rock, with a long veranda and a courtyard fire pit.",
+   "city": "Sedona",
+   "state": "Arizona",
+   "stateCode": "AZ",
+   "region": "Southwest",
+   "lat": 34.8697,
+   "lng": -111.761,
+   "pricePerNight": 395,
+   "cleaningFee": 175,
+   "rating": 4.86,
+   "reviewCount": 142,
+   "guests": 8,
+   "bedrooms": 4,
+   "beds": 4,
+   "baths": 3,
+   "amenities": [
+    "wifi",
+    "kitchen",
+    "heating",
+    "workspace",
+    "smoke-alarm",
+    "co-alarm",
+    "first-aid",
+    "pool",
+    "air-conditioning",
+    "outdoor-shower",
+    "free-parking"
+   ],
+   "host": {
+    "name": "Priya",
+    "initials": "PR",
+    "superhost": false,
+    "joined": "2019",
+    "bio": "I run a small design studio and host two cabins I built with my brother.",
+    "responseRate": 98,
+    "responseTime": "same day"
+   },
+   "description": [
+    "Four bedrooms around a central courtyard, which keeps the house cool in the afternoon and loud in a good way at dinner.",
+    "Trailheads for Cathedral Rock and Bell Rock are within a ten minute drive. The host keeps printed maps and a headlamp in the hall cupboard.",
+    "Fire pit is wood-burning. Please check the county fire restrictions before lighting it in summer."
+   ],
+   "houseRules": [
+    "Check-in after 4:00 PM, check-out by 11:00 AM",
+    "No parties or events",
+    "No smoking",
+    "Pets welcome on request for select stays",
+    "Quiet hours 10:00 PM to 8:00 AM"
+   ],
+   "photos": [
+    "https://picsum.photos/seed/staynest-sedona-red-rock-villa-a/1500/1100",
+    "https://picsum.photos/seed/staynest-sedona-red-rock-villa-b/1500/1100",
+    "https://picsum.photos/seed/staynest-sedona-red-rock-villa-c/1500/1100",
+    "https://picsum.photos/seed/staynest-sedona-red-rock-villa-d/1500/1100",
+    "https://picsum.photos/seed/staynest-sedona-red-rock-villa-e/1500/1100"
+   ],
+   "featured": false,
+   "collections": [
+    "desert",
+    "family"
+   ],
+   "blocked": [
+    "2027-01-09",
+    "2027-01-10",
+    "2027-03-14",
+    "2027-03-15",
+    "2027-03-16",
+    "2027-03-17"
+   ]
+  },
+  {
+   "id": "stay_006",
+   "slug": "aspen-hollow-lodge",
+   "title": "Aspen Hollow Lodge",
+   "type": "house",
+   "summary": "Stone and timber lodge with a boot room, a sauna and space for ten.",
+   "city": "Aspen",
+   "state": "Colorado",
+   "stateCode": "CO",
+   "region": "West",
+   "lat": 39.1911,
+   "lng": -106.8175,
+   "pricePerNight": 780,
+   "cleaningFee": 320,
+   "rating": 4.95,
+   "reviewCount": 74,
+   "guests": 10,
+   "bedrooms": 5,
+   "beds": 6,
+   "baths": 4,
+   "amenities": [
+    "wifi",
+    "kitchen",
+    "heating",
+    "workspace",
+    "smoke-alarm",
+    "co-alarm",
+    "first-aid",
+    "fireplace",
+    "garden",
+    "bbq",
+    "washers"
+   ],
+   "host": {
+    "name": "Jonah",
+    "initials": "JO",
+    "superhost": true,
+    "joined": "2018",
+    "bio": "Ski patroller in winter, trail builder in summer. Ask me where the quiet runs are.",
+    "responseRate": 97,
+    "responseTime": "within a few hours"
+   },
+   "description": [
+    "A proper ski house: heated boot room at the entrance, drying racks for gloves, and a shuttle stop at the end of the drive.",
+    "The main room has a twenty foot stone fireplace and enough seating for everyone to be in it at once.",
+    "The sauna is wood-fired and takes about forty minutes to come up to temperature. Instructions are on the wall."
+   ],
+   "houseRules": [
+    "Check-in after 4:00 PM, check-out by 11:00 AM",
+    "No parties or events",
+    "No smoking indoors",
+    "Pets welcome on request for select stays",
+    "Quiet hours 10:00 PM to 8:00 AM"
+   ],
+   "photos": [
+    "https://picsum.photos/seed/staynest-aspen-hollow-lodge-a/1500/1100",
+    "https://picsum.photos/seed/staynest-aspen-hollow-lodge-b/1500/1100",
+    "https://picsum.photos/seed/staynest-aspen-hollow-lodge-c/1500/1100",
+    "https://picsum.photos/seed/staynest-aspen-hollow-lodge-d/1500/1100",
+    "https://picsum.photos/seed/staynest-aspen-hollow-lodge-e/1500/1100"
+   ],
+   "featured": true,
+   "collections": [
+    "mountain",
+    "ski",
+    "family"
+   ],
+   "blocked": [
+    "2027-01-05",
+    "2027-01-06",
+    "2027-01-28",
+    "2027-01-29",
+    "2027-02-20",
+    "2027-02-21",
+    "2027-02-22",
+    "2027-02-23",
+    "2027-02-24",
+    "2027-03-15",
+    "2027-03-16",
+    "2027-03-17",
+    "2027-03-18",
+    "2027-03-19"
+   ]
+  },
+  {
+   "id": "stay_007",
+   "slug": "boulder-creek-house",
+   "title": "Boulder Creek House",
+   "type": "house",
+   "summary": "Creekside house with a bike workshop and direct access to the creek path.",
+   "city": "Boulder",
+   "state": "Colorado",
+   "stateCode": "CO",
+   "region": "West",
+   "lat": 40.015,
+   "lng": -105.2705,
+   "pricePerNight": 310,
+   "cleaningFee": 150,
+   "rating": 4.82,
+   "reviewCount": 163,
+   "guests": 6,
+   "bedrooms": 3,
+   "beds": 4,
+   "baths": 2,
+   "amenities": [
+    "wifi",
+    "kitchen",
+    "heating",
+    "workspace",
+    "smoke-alarm",
+    "co-alarm",
+    "first-aid",
+    "fireplace",
+    "free-parking",
+    "bbq",
+    "washers"
+   ],
+   "host": {
+    "name": "Ben",
+    "initials": "BE",
+    "superhost": true,
+    "joined": "2019",
+    "bio": "Carpenter, sailor, part-time tour guide on the weekends.",
+    "responseRate": 99,
+    "responseTime": "within a few hours"
+   },
+   "description": [
+    "The creek runs along the back of the property and you can hear it from every bedroom with the windows open.",
+    "There is a real workshop in the garage: stand pump, tools, and a hose for washing bikes after the trails.",
+    "Downtown is a twenty minute walk along the path, or four minutes on a bike."
+   ],
+   "houseRules": [
+    "Check-in after 4:00 PM, check-out by 11:00 AM",
+    "No parties or events",
+    "No smoking indoors",
+    "Pets welcome on request for select stays",
+    "Quiet hours 10:00 PM to 8:00 AM"
+   ],
+   "photos": [
+    "https://picsum.photos/seed/staynest-boulder-creek-house-a/1500/1100",
+    "https://picsum.photos/seed/staynest-boulder-creek-house-b/1500/1100",
+    "https://picsum.photos/seed/staynest-boulder-creek-house-c/1500/1100",
+    "https://picsum.photos/seed/staynest-boulder-creek-house-d/1500/1100",
+    "https://picsum.photos/seed/staynest-boulder-creek-house-e/1500/1100"
+   ],
+   "featured": false,
+   "collections": [
+    "mountain",
+    "weekend"
+   ],
+   "blocked": [
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21",
+    "2027-01-06",
+    "2027-01-07",
+    "2027-01-08",
+    "2027-02-18",
+    "2027-02-19",
+    "2027-02-20",
+    "2027-02-21"
+   ]
+  },
+  {
+   "id": "stay_008",
+   "slug": "ocean-drive-apartment",
+   "title": "Ocean Drive Apartment",
+   "type": "apartment",
+   "summary": "Art Deco two-bedroom one block from the sand, with a balcony over the boulevard.",
+   "city": "Miami Beach",
+   "state": "Florida",
+   "stateCode": "FL",
+   "region": "South",
+   "lat": 25.7825,
+   "lng": -80.13,
+   "pricePerNight": 340,
+   "cleaningFee": 130,
+   "rating": 4.79,
+   "reviewCount": 288,
+   "guests": 4,
+   "bedrooms": 2,
+   "beds": 2,
+   "baths": 2,
+   "amenities": [
+    "wifi",
+    "kitchen",
+    "heating",
+    "workspace",
+    "smoke-alarm",
+    "co-alarm",
+    "first-aid",
+    "air-conditioning",
+    "tv",
+    "city-view"
+   ],
+   "host": {
+    "name": "Marcus",
+    "initials": "MA",
+    "superhost": false,
+    "joined": "2017",
+    "bio": "Chef turned host. There is always something simmering when you arrive.",
+    "responseRate": 97,
+    "responseTime": "same day"
+   },
+   "description": [
+    "Second floor of a 1939 building, restored in 2022 with the original terrazzo floors kept and the bathrooms replaced.",
+    "The balcony faces the boulevard. It is lively at night, which is either the point or the reason to bring earplugs.",
+    "Beach towels, chairs and an umbrella are in the hall closet."
+   ],
+   "houseRules": [
+    "Check-in after 4:00 PM, check-out by 11:00 AM",
+    "No parties or events",
+    "No smoking",
+    "Pets welcome on request for select stays",
+    "Quiet hours 10:00 PM to 8:00 AM"
+   ],
+   "photos": [
+    "https://picsum.photos/seed/staynest-ocean-drive-apartment-a/1500/1100",
+    "https://picsum.photos/seed/staynest-ocean-drive-apartment-b/1500/1100",
+    "https://picsum.photos/seed/staynest-ocean-drive-apartment-c/1500/1100",
+    "https://picsum.photos/seed/staynest-ocean-drive-apartment-d/1500/1100",
+    "https://picsum.photos/seed/staynest-ocean-drive-apartment-e/1500/1100"
+   ],
+   "featured": false,
+   "collections": [
+    "city",
+    "coastal"
+   ],
+   "blocked": [
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2027-01-07",
+    "2027-01-08",
+    "2027-01-09",
+    "2027-01-10",
+    "2027-01-11",
+    "2027-02-19",
+    "2027-02-20",
+    "2027-02-21",
+    "2027-02-22"
+   ]
+  },
+  {
+   "id": "stay_009",
+   "slug": "key-west-conch-cottage",
+   "title": "Conch Cottage",
+   "type": "beachhouse",
+   "summary": "Classic conch cottage with a shaded garden, outdoor shower and two cruiser bikes.",
+   "city": "Key West",
+   "state": "Florida",
+   "stateCode": "FL",
+   "region": "South",
+   "lat": 24.5551,
+   "lng": -81.78,
+   "pricePerNight": 410,
+   "cleaningFee": 165,
+   "rating": 4.9,
+   "reviewCount": 191,
+   "guests": 5,
+   "bedrooms": 3,
+   "beds": 3,
+   "baths": 2,
+   "amenities": [
+    "wifi",
+    "kitchen",
+    "heating",
+    "workspace",
+    "smoke-alarm",
+    "co-alarm",
+    "first-aid",
+    "beach-access",
+    "outdoor-shower",
+    "bbq",
+    "free-parking"
+   ],
+   "host": {
+    "name": "Aiko",
+    "initials": "AI",
+    "superhost": true,
+    "joined": "2018",
+    "bio": "Grew up on the island. I stock the kitchen with things I actually cook.",
+    "responseRate": 98,
+    "responseTime": "within an hour"
+   },
+   "description": [
+    "One of the small wooden houses the island is known for, with a wraparound porch and a garden that stays cool all day.",
+    "Two cruiser bikes come with the cottage. The old town is flat and everything is ten minutes away.",
+    "Outdoor shower off the back porch, which is the correct way to end a beach day."
+   ],
+   "houseRules": [
+    "Check-in after 4:00 PM, check-out by 11:00 AM",
+    "No parties or events",
+    "No smoking",
+    "Pets welcome on request for select stays",
+    "Quiet hours 10:00 PM to 8:00 AM"
+   ],
+   "photos": [
+    "https://picsum.photos/seed/staynest-key-west-conch-cottage-a/1500/1100",
+    "https://picsum.photos/seed/staynest-key-west-conch-cottage-b/1500/1100",
+    "https://picsum.photos/seed/staynest-key-west-conch-cottage-c/1500/1100",
+    "https://picsum.photos/seed/staynest-key-west-conch-cottage-d/1500/1100",
+    "https://picsum.photos/seed/staynest-key-west-conch-cottage-e/1500/1100"
+   ],
+   "featured": false,
+   "collections": [
+    "coastal",
+    "island",
+    "weekend"
+   ],
+   "blocked": [
+    "2026-12-20",
+    "2026-12-21",
+    "2027-01-30",
+    "2027-01-31",
+    "2027-03-13",
+    "2027-03-14",
+    "2027-03-15",
+    "2027-03-16"
+   ]
+  },
+  {
+   "id": "stay_010",
+   "slug": "savannah-forsyth-flat",
+   "title": "Forsyth Flat",
+   "type": "apartment",
+   "summary": "Second-floor flat on a quiet square, with twelve foot ceilings and live oaks outside.",
+   "city": "Savannah",
+   "state": "Georgia",
+   "stateCode": "GA",
+   "region": "South",
+   "lat": 32.0717,
+   "lng": -81.0957,
+   "pricePerNight": 235,
+   "cleaningFee": 105,
+   "rating": 4.84,
+   "reviewCount": 207,
+   "guests": 4,
+   "bedrooms": 2,
+   "beds": 2,
+   "baths": 1,
+   "amenities": [
+    "wifi",
+    "kitchen",
+    "heating",
+    "workspace",
+    "smoke-alarm",
+    "co-alarm",
+    "first-aid",
+    "elevator",
+    "air-conditioning",
+    "city-view",
+    "gym"
+   ],
+   "host": {
+    "name": "Tessa",
+    "initials": "TE",
+    "superhost": true,
+    "joined": "2021",
+    "bio": "Former hotelier who thinks a good rental should feel like a friend lent you their place.",
+    "responseRate": 96,
+    "responseTime": "within a few hours"
+   },
+   "description": [
+    "Tall windows, heart pine floors, and a sitting room that gets the morning sun through the oaks.",
+    "Forsyth Park is two blocks one way, coffee and a bakery two blocks the other.",
+    "Street parking is by permit. The host leaves a visitor pass in the kitchen drawer."
+   ],
+   "houseRules": [
+    "Check-in after 4:00 PM, check-out by 11:00 AM",
+    "No parties or events",
+    "No smoking",
+    "Pets welcome on request for select stays",
+    "Quiet hours 10:00 PM to 8:00 AM"
+   ],
+   "photos": [
+    "https://picsum.photos/seed/staynest-savannah-forsyth-flat-a/1500/1100",
+    "https://picsum.photos/seed/staynest-savannah-forsyth-flat-b/1500/1100",
+    "https://picsum.photos/seed/staynest-savannah-forsyth-flat-c/1500/1100",
+    "https://picsum.photos/seed/staynest-savannah-forsyth-flat-d/1500/1100",
+    "https://picsum.photos/seed/staynest-savannah-forsyth-flat-e/1500/1100"
+   ],
+   "featured": false,
+   "collections": [
+    "city",
+    "historic"
+   ],
+   "blocked": [
+    "2027-01-08",
+    "2027-01-09",
+    "2027-02-18",
+    "2027-02-19",
+    "2027-02-20",
+    "2027-03-17",
+    "2027-03-18",
+    "2027-03-19"
+   ]
+  },
+  {
+   "id": "stay_011",
+   "slug": "bar-harbor-harborside-house",
+   "title": "Harborside House",
+   "type": "house",
+   "summary": "White clapboard house above the harbour, with a screened porch and a wood stove.",
+   "city": "Bar Harbor",
+   "state": "Maine",
+   "stateCode": "ME",
+   "region": "Northeast",
+   "lat": 44.3876,
+   "lng": -68.2039,
+   "pricePerNight": 320,
+   "cleaningFee": 155,
+   "rating": 4.87,
+   "reviewCount": 119,
+   "guests": 7,
+   "bedrooms": 4,
+   "beds": 4,
+   "baths": 2,
+   "amenities": [
+    "wifi",
+    "kitchen",
+    "heating",
+    "workspace",
+    "smoke-alarm",
+    "co-alarm",
+    "first-aid",
+    "fireplace",
+    "free-parking",
+    "bbq",
+    "washers"
+   ],
+   "host": {
+    "name": "Ben",
+    "initials": "BE",
+    "superhost": true,
+    "joined": "2019",
+    "bio": "Carpenter, sailor, part-time tour guide on the weekends.",
+    "responseRate": 99,
+    "responseTime": "within a few hours"
+   },
+   "description": [
+    "The screened porch faces the water and is where breakfast happens, even in September with a blanket.",
+    "Acadia entrance is a five minute drive. The host leaves a park pass on the hook by the door.",
+    "Kitchen is stocked for lobster nights: two big pots, crackers, and a roll of paper towels you will need."
+   ],
+   "houseRules": [
+    "Check-in after 4:00 PM, check-out by 11:00 AM",
+    "No parties or events",
+    "No smoking indoors",
+    "Pets welcome on request for select stays",
+    "Quiet hours 10:00 PM to 8:00 AM"
+   ],
+   "photos": [
+    "https://picsum.photos/seed/staynest-bar-harbor-harborside-house-a/1500/1100",
+    "https://picsum.photos/seed/staynest-bar-harbor-harborside-house-b/1500/1100",
+    "https://picsum.photos/seed/staynest-bar-harbor-harborside-house-c/1500/1100",
+    "https://picsum.photos/seed/staynest-bar-harbor-harborside-house-d/1500/1100",
+    "https://picsum.photos/seed/staynest-bar-harbor-harborside-house-e/1500/1100"
+   ],
+   "featured": false,
+   "collections": [
+    "coastal",
+    "family"
+   ],
+   "blocked": [
+    "2027-02-18",
+    "2027-02-19",
+    "2027-02-20",
+    "2027-02-21",
+    "2027-02-22"
+   ]
+  },
+  {
+   "id": "stay_012",
+   "slug": "cape-cod-shingle-house",
+   "title": "Shingle House on the Neck",
+   "type": "house",
+   "summary": "Weathered shingle house with an outdoor shower and a path to the bay.",
+   "city": "Wellfleet",
+   "state": "Massachusetts",
+   "stateCode": "MA",
+   "region": "Northeast",
+   "lat": 41.9376,
+   "lng": -70.0325,
+   "pricePerNight": 285,
+   "cleaningFee": 140,
+   "rating": 4.83,
+   "reviewCount": 155,
+   "guests": 6,
+   "bedrooms": 3,
+   "beds": 3,
+   "baths": 2,
+   "amenities": [
+    "wifi",
+    "kitchen",
+    "heating",
+    "workspace",
+    "smoke-alarm",
+    "co-alarm",
+    "first-aid",
+    "garden",
+    "free-parking",
+    "bbq"
+   ],
+   "host": {
+    "name": "Marisol",
+    "initials": "MA",
+    "superhost": true,
+    "joined": "2017",
+    "bio": "Coastal architect. I restore old beach cottages and keep the good parts.",
+    "responseRate": 96,
+    "responseTime": "within an hour"
+   },
+   "description": [
+    "A classic Cape house that has been in the same family since the fifties, with the good kind of wear on the floors.",
+    "The bay beach is a four minute walk down a sandy path. Warm water, big tides, no waves.",
+    "Bikes in the shed for the ride into town, and a kettle that whistles."
+   ],
+   "houseRules": [
+    "Check-in after 4:00 PM, check-out by 11:00 AM",
+    "No parties or events",
+    "No smoking indoors",
+    "Pets welcome on request for select stays",
+    "Quiet hours 10:00 PM to 8:00 AM"
+   ],
+   "photos": [
+    "https://picsum.photos/seed/staynest-cape-cod-shingle-house-a/1500/1100",
+    "https://picsum.photos/seed/staynest-cape-cod-shingle-house-b/1500/1100",
+    "https://picsum.photos/seed/staynest-cape-cod-shingle-house-c/1500/1100",
+    "https://picsum.photos/seed/staynest-cape-cod-shingle-house-d/1500/1100",
+    "https://picsum.photos/seed/staynest-cape-cod-shingle-house-e/1500/1100"
+   ],
+   "featured": false,
+   "collections": [
+    "coastal",
+    "historic",
+    "weekend"
+   ],
+   "blocked": [
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2027-02-22",
+    "2027-02-23",
+    "2027-02-24",
+    "2027-02-25"
+   ]
+  },
+  {
+   "id": "stay_013",
+   "slug": "sleeping-bear-dunes-cabin",
+   "title": "Sleeping Bear Dunes Cabin",
+   "type": "cabin",
+   "summary": "Timber cabin minutes from the dune climb, with a fire pit and a screened sleeping porch.",
+   "city": "Empire",
+   "state": "Michigan",
+   "stateCode": "MI",
+   "region": "Midwest",
+   "lat": 44.8117,
+   "lng": -86.0533,
+   "pricePerNight": 245,
+   "cleaningFee": 120,
+   "rating": 4.81,
+   "reviewCount": 133,
+   "guests": 5,
+   "bedrooms": 3,
+   "beds": 4,
+   "baths": 2,
+   "amenities": [
+    "wifi",
+    "kitchen",
+    "heating",
+    "workspace",
+    "smoke-alarm",
+    "co-alarm",
+    "first-aid",
+    "fireplace",
+    "hot-tub",
+    "free-parking",
+    "washers"
+   ],
+   "host": {
+    "name": "Priya",
+    "initials": "PR",
+    "superhost": false,
+    "joined": "2019",
+    "bio": "I run a small design studio and host two cabins I built with my brother.",
+    "responseRate": 98,
+    "responseTime": "same day"
+   },
+   "description": [
+    "The lake is a short drive, the dunes are closer. The cabin is set back in the trees so the fire pit is genuinely private.",
+    "Sleeping porch has two single beds and screens on three sides. Popular from June to September only.",
+    "Firewood is provided. Please do not bring your own, to keep local pests out."
+   ],
+   "houseRules": [
+    "Check-in after 4:00 PM, check-out by 11:00 AM",
+    "No parties or events",
+    "No smoking indoors",
+    "Pets welcome on request for select stays",
+    "Quiet hours 10:00 PM to 8:00 AM"
+   ],
+   "photos": [
+    "https://picsum.photos/seed/staynest-sleeping-bear-dunes-cabin-a/1500/1100",
+    "https://picsum.photos/seed/staynest-sleeping-bear-dunes-cabin-b/1500/1100",
+    "https://picsum.photos/seed/staynest-sleeping-bear-dunes-cabin-c/1500/1100",
+    "https://picsum.photos/seed/staynest-sleeping-bear-dunes-cabin-d/1500/1100",
+    "https://picsum.photos/seed/staynest-sleeping-bear-dunes-cabin-e/1500/1100"
+   ],
+   "featured": false,
+   "collections": [
+    "lakeside",
+    "family",
+    "weekend"
+   ],
+   "blocked": [
+    "2027-02-22",
+    "2027-02-23",
+    "2027-02-24",
+    "2027-02-25",
+    "2027-02-26"
+   ]
+  },
+  {
+   "id": "stay_014",
+   "slug": "taos-adobe-villa",
+   "title": "Adobe Courtyard Villa",
+   "type": "villa",
+   "summary": "Earth-walled adobe villa around a courtyard, with a kiva fireplace and mountain views.",
+   "city": "Taos",
+   "state": "New Mexico",
+   "stateCode": "NM",
+   "region": "Southwest",
+   "lat": 36.4072,
+   "lng": -105.5734,
+   "pricePerNight": 340,
+   "cleaningFee": 150,
+   "rating": 4.89,
+   "reviewCount": 88,
+   "guests": 6,
+   "bedrooms": 3,
+   "beds": 3,
+   "baths": 2,
+   "amenities": [
+    "wifi",
+    "kitchen",
+    "heating",
+    "workspace",
+    "smoke-alarm",
+    "co-alarm",
+    "first-aid",
+    "pool",
+    "air-conditioning",
+    "fire-pit",
+    "free-parking"
+   ],
+   "host": {
+    "name": "Dell",
+    "initials": "DE",
+    "superhost": true,
+    "joined": "2020",
+    "bio": "Third-generation rancher. The desert is better in person than in photos.",
+    "responseRate": 99,
+    "responseTime": "within an hour"
+   },
+   "description": [
+    "Thick adobe walls keep the house cool without air conditioning, which is the entire trick.",
+    "Kiva fireplace in the sitting room; firewood and matches are by the hearth. The chimney is cleaned each October.",
+    "The courtyard has a table for six and a view of the Sangre de Cristo range."
+   ],
+   "houseRules": [
+    "Check-in after 4:00 PM, check-out by 11:00 AM",
+    "No parties or events",
+    "No smoking",
+    "Pets welcome on request for select stays",
+    "Quiet hours 10:00 PM to 8:00 AM"
+   ],
+   "photos": [
+    "https://picsum.photos/seed/staynest-taos-adobe-villa-a/1500/1100",
+    "https://picsum.photos/seed/staynest-taos-adobe-villa-b/1500/1100",
+    "https://picsum.photos/seed/staynest-taos-adobe-villa-c/1500/1100",
+    "https://picsum.photos/seed/staynest-taos-adobe-villa-d/1500/1100",
+    "https://picsum.photos/seed/staynest-taos-adobe-villa-e/1500/1100"
+   ],
+   "featured": false,
+   "collections": [
+    "desert",
+    "design"
+   ],
+   "blocked": [
+    "2026-12-21",
+    "2026-12-22",
+    "2027-01-29",
+    "2027-01-30",
+    "2027-01-31",
+    "2027-02-01",
+    "2027-02-02",
+    "2027-02-22",
+    "2027-02-23"
+   ]
+  },
+  {
+   "id": "stay_015",
+   "slug": "hudson-valley-farmhouse",
+   "title": "Hudson Valley Farmhouse",
+   "type": "house",
+   "summary": "1880s farmhouse on four acres, with a pond, an orchard and a very good porch.",
+   "city": "Rhinebeck",
+   "state": "New York",
+   "stateCode": "NY",
+   "region": "Northeast",
+   "lat": 41.9268,
+   "lng": -73.9126,
+   "pricePerNight": 275,
+   "cleaningFee": 135,
+   "rating": 4.86,
+   "reviewCount": 172,
+   "guests": 8,
+   "bedrooms": 4,
+   "beds": 5,
+   "baths": 3,
+   "amenities": [
+    "wifi",
+    "kitchen",
+    "heating",
+    "workspace",
+    "smoke-alarm",
+    "co-alarm",
+    "first-aid",
+    "fireplace",
+    "free-parking",
+    "bbq",
+    "washers"
+   ],
+   "host": {
+    "name": "Tessa",
+    "initials": "TE",
+    "superhost": true,
+    "joined": "2021",
+    "bio": "Former hotelier who thinks a good rental should feel like a friend lent you their place.",
+    "responseRate": 96,
+    "responseTime": "within a few hours"
+   },
+   "description": [
+    "Four bedrooms upstairs, all with window seats, and a kitchen that was extended in 2019 with a long table for eight.",
+    "Apple trees in the orchard, a rowboat on the pond, and a fire pit with a stack of seasoned wood.",
+    "Ten minutes to Rhinebeck for dinner, twenty to the train if you are coming up from the city."
+   ],
+   "houseRules": [
+    "Check-in after 4:00 PM, check-out by 11:00 AM",
+    "No parties or events",
+    "No smoking indoors",
+    "Pets welcome on request for select stays",
+    "Quiet hours 10:00 PM to 8:00 AM"
+   ],
+   "photos": [
+    "https://picsum.photos/seed/staynest-hudson-valley-farmhouse-a/1500/1100",
+    "https://picsum.photos/seed/staynest-hudson-valley-farmhouse-b/1500/1100",
+    "https://picsum.photos/seed/staynest-hudson-valley-farmhouse-c/1500/1100",
+    "https://picsum.photos/seed/staynest-hudson-valley-farmhouse-d/1500/1100",
+    "https://picsum.photos/seed/staynest-hudson-valley-farmhouse-e/1500/1100"
+   ],
+   "featured": false,
+   "collections": [
+    "countryside",
+    "family",
+    "weekend"
+   ],
+   "blocked": [
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2027-01-26",
+    "2027-01-27",
+    "2027-01-28"
+   ]
+  },
+  {
+   "id": "stay_016",
+   "slug": "asheville-blue-ridge-cabin",
+   "title": "Blue Ridge Frame",
+   "type": "cabin",
+   "summary": "Glass-fronted cabin on a ridge with a wood-fired tub and long mountain views.",
+   "city": "Asheville",
+   "state": "North Carolina",
+   "stateCode": "NC",
+   "region": "South",
+   "lat": 35.5951,
+   "lng": -82.5515,
+   "pricePerNight": 260,
+   "cleaningFee": 125,
+   "rating": 4.92,
+   "reviewCount": 236,
+   "guests": 6,
+   "bedrooms": 3,
+   "beds": 3,
+   "baths": 2,
+   "amenities": [
+    "wifi",
+    "kitchen",
+    "heating",
+    "workspace",
+    "smoke-alarm",
+    "co-alarm",
+    "first-aid",
+    "hot-tub",
+    "free-parking",
+    "mountain-view"
+   ],
+   "host": {
+    "name": "Jonah",
+    "initials": "JO",
+    "superhost": true,
+    "joined": "2018",
+    "bio": "Ski patroller in winter, trail builder in summer. Ask me where the quiet runs are.",
+    "responseRate": 97,
+    "responseTime": "within a few hours"
+   },
+   "description": [
+    "Built in 2020, mostly of glass and blackened timber, facing the ridge line.",
+    "Wood-fired tub on the deck takes about an hour to heat. Start it when you arrive and eat late.",
+    "The Blue Ridge Parkway is six minutes away, and there is a trailhead at the bottom of the access road."
+   ],
+   "houseRules": [
+    "Check-in after 4:00 PM, check-out by 11:00 AM",
+    "No parties or events",
+    "No smoking indoors",
+    "Pets welcome on request for select stays",
+    "Quiet hours 10:00 PM to 8:00 AM"
+   ],
+   "photos": [
+    "https://picsum.photos/seed/staynest-asheville-blue-ridge-cabin-a/1500/1100",
+    "https://picsum.photos/seed/staynest-asheville-blue-ridge-cabin-b/1500/1100",
+    "https://picsum.photos/seed/staynest-asheville-blue-ridge-cabin-c/1500/1100",
+    "https://picsum.photos/seed/staynest-asheville-blue-ridge-cabin-d/1500/1100",
+    "https://picsum.photos/seed/staynest-asheville-blue-ridge-cabin-e/1500/1100"
+   ],
+   "featured": false,
+   "collections": [
+    "mountain",
+    "weekend"
+   ],
+   "blocked": [
+    "2027-01-06",
+    "2027-01-07",
+    "2027-01-08",
+    "2027-01-09",
+    "2027-01-10",
+    "2027-01-30",
+    "2027-01-31",
+    "2027-02-01",
+    "2027-02-02",
+    "2027-02-03"
+   ]
+  },
+  {
+   "id": "stay_017",
+   "slug": "charleston-piazza-flat",
+   "title": "Piazza Flat",
+   "type": "apartment",
+   "summary": "Single-house flat with a private piazza, two blocks from the market.",
+   "city": "Charleston",
+   "state": "South Carolina",
+   "stateCode": "SC",
+   "region": "South",
+   "lat": 32.7765,
+   "lng": -79.9311,
+   "pricePerNight": 250,
+   "cleaningFee": 110,
+   "rating": 4.8,
+   "reviewCount": 148,
+   "guests": 4,
+   "bedrooms": 2,
+   "beds": 2,
+   "baths": 1,
+   "amenities": [
+    "wifi",
+    "kitchen",
+    "heating",
+    "workspace",
+    "smoke-alarm",
+    "co-alarm",
+    "first-aid",
+    "elevator",
+    "air-conditioning",
+    "tv",
+    "gym"
+   ],
+   "host": {
+    "name": "Marcus",
+    "initials": "MA",
+    "superhost": false,
+    "joined": "2017",
+    "bio": "Chef turned host. There is always something simmering when you arrive.",
+    "responseRate": 97,
+    "responseTime": "same day"
+   },
+   "description": [
+    "The piazza is yours alone and faces east, so it is the coolest spot on the street by four in the afternoon.",
+    "Walk to the market in four minutes, to the water in fifteen. Most guests leave the car parked all week.",
+    "Kitchen is small but well equipped, with a proper coffee ritual supplied."
+   ],
+   "houseRules": [
+    "Check-in after 4:00 PM, check-out by 11:00 AM",
+    "No parties or events",
+    "No smoking",
+    "Pets welcome on request for select stays",
+    "Quiet hours 10:00 PM to 8:00 AM"
+   ],
+   "photos": [
+    "https://picsum.photos/seed/staynest-charleston-piazza-flat-a/1500/1100",
+    "https://picsum.photos/seed/staynest-charleston-piazza-flat-b/1500/1100",
+    "https://picsum.photos/seed/staynest-charleston-piazza-flat-c/1500/1100",
+    "https://picsum.photos/seed/staynest-charleston-piazza-flat-d/1500/1100",
+    "https://picsum.photos/seed/staynest-charleston-piazza-flat-e/1500/1100"
+   ],
+   "featured": false,
+   "collections": [
+    "city",
+    "historic"
+   ],
+   "blocked": [
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-25",
+    "2027-02-19",
+    "2027-02-20",
+    "2027-02-21",
+    "2027-02-22",
+    "2027-02-23",
+    "2027-03-14",
+    "2027-03-15",
+    "2027-03-16",
+    "2027-03-17"
+   ]
+  },
+  {
+   "id": "stay_018",
+   "slug": "park-city-slope-side-condo",
+   "title": "Slope Side Condo",
+   "type": "apartment",
+   "summary": "Three-bedroom condo with ski lockers, a shared hot tub and a shuttle at the door.",
+   "city": "Park City",
+   "state": "Utah",
+   "stateCode": "UT",
+   "region": "West",
+   "lat": 40.6461,
+   "lng": -111.498,
+   "pricePerNight": 305,
+   "cleaningFee": 145,
+   "rating": 4.85,
+   "reviewCount": 201,
+   "guests": 6,
+   "bedrooms": 3,
+   "beds": 4,
+   "baths": 2,
+   "amenities": [
+    "wifi",
+    "kitchen",
+    "heating",
+    "workspace",
+    "smoke-alarm",
+    "co-alarm",
+    "first-aid",
+    "elevator",
+    "air-conditioning",
+    "city-view",
+    "gym"
+   ],
+   "host": {
+    "name": "Aiko",
+    "initials": "AI",
+    "superhost": true,
+    "joined": "2018",
+    "bio": "Grew up on the island. I stock the kitchen with things I actually cook.",
+    "responseRate": 98,
+    "responseTime": "within an hour"
+   },
+   "description": [
+    "True ski-in, ski-out on the lower mountain, which matters more than the photos suggest.",
+    "Heated ski locker in the lobby, shared hot tub a short walk away, and a shuttle stop right outside.",
+    "Summer guests get mountain bike storage in the garage and trail access from the same door."
+   ],
+   "houseRules": [
+    "Check-in after 4:00 PM, check-out by 11:00 AM",
+    "No parties or events",
+    "No smoking",
+    "Pets welcome on request for select stays",
+    "Quiet hours 10:00 PM to 8:00 AM"
+   ],
+   "photos": [
+    "https://picsum.photos/seed/staynest-park-city-slope-side-condo-a/1500/1100",
+    "https://picsum.photos/seed/staynest-park-city-slope-side-condo-b/1500/1100",
+    "https://picsum.photos/seed/staynest-park-city-slope-side-condo-c/1500/1100",
+    "https://picsum.photos/seed/staynest-park-city-slope-side-condo-d/1500/1100",
+    "https://picsum.photos/seed/staynest-park-city-slope-side-condo-e/1500/1100"
+   ],
+   "featured": false,
+   "collections": [
+    "mountain",
+    "ski",
+    "family"
+   ],
+   "blocked": [
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2027-02-20",
+    "2027-02-21",
+    "2027-02-22",
+    "2027-02-23"
+   ]
+  },
+  {
+   "id": "stay_019",
+   "slug": "stowe-maple-cabin",
+   "title": "Maple Run Cabin",
+   "type": "cabin",
+   "summary": "Small cabin on the maple run, with a wood stove and a porch that faces the mountain.",
+   "city": "Stowe",
+   "state": "Vermont",
+   "stateCode": "VT",
+   "region": "Northeast",
+   "lat": 44.4654,
+   "lng": -72.6874,
+   "pricePerNight": 230,
+   "cleaningFee": 115,
+   "rating": 4.88,
+   "reviewCount": 167,
+   "guests": 4,
+   "bedrooms": 2,
+   "beds": 3,
+   "baths": 1,
+   "amenities": [
+    "wifi",
+    "kitchen",
+    "heating",
+    "workspace",
+    "smoke-alarm",
+    "co-alarm",
+    "first-aid",
+    "fireplace",
+    "free-parking",
+    "mountain-view",
+    "washers"
+   ],
+   "host": {
+    "name": "Ben",
+    "initials": "BE",
+    "superhost": true,
+    "joined": "2019",
+    "bio": "Carpenter, sailor, part-time tour guide on the weekends.",
+    "responseRate": 99,
+    "responseTime": "within a few hours"
+   },
+   "description": [
+    "Two bedrooms, a sleeping loft for a third couple or two kids, and one bathroom that everyone shall share.",
+    "The stove heats the whole place in twenty minutes. Firewood is stacked on the porch.",
+    "The ski hill is twelve minutes away, a farm stand with the best cheddar in the state is eight."
+   ],
+   "houseRules": [
+    "Check-in after 4:00 PM, check-out by 11:00 AM",
+    "No parties or events",
+    "No smoking indoors",
+    "Pets welcome on request for select stays",
+    "Quiet hours 10:00 PM to 8:00 AM"
+   ],
+   "photos": [
+    "https://picsum.photos/seed/staynest-stowe-maple-cabin-a/1500/1100",
+    "https://picsum.photos/seed/staynest-stowe-maple-cabin-b/1500/1100",
+    "https://picsum.photos/seed/staynest-stowe-maple-cabin-c/1500/1100",
+    "https://picsum.photos/seed/staynest-stowe-maple-cabin-d/1500/1100",
+    "https://picsum.photos/seed/staynest-stowe-maple-cabin-e/1500/1100"
+   ],
+   "featured": false,
+   "collections": [
+    "mountain",
+    "weekend",
+    "ski"
+   ],
+   "blocked": [
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2027-01-26",
+    "2027-01-27",
+    "2027-01-28",
+    "2027-01-29"
+   ]
+  },
+  {
+   "id": "stay_020",
+   "slug": "marfa-desert-studio",
+   "title": "Marfa Light Studio",
+   "type": "villa",
+   "summary": "Restored adobe studio with a dark-sky deck, a record player and almost no neighbours.",
+   "city": "Marfa",
+   "state": "Texas",
+   "stateCode": "TX",
+   "region": "Southwest",
+   "lat": 30.3095,
+   "lng": -104.0207,
+   "pricePerNight": 265,
+   "cleaningFee": 120,
+   "rating": 4.93,
+   "reviewCount": 64,
+   "guests": 3,
+   "bedrooms": 2,
+   "beds": 2,
+   "baths": 1,
+   "amenities": [
+    "wifi",
+    "kitchen",
+    "heating",
+    "workspace",
+    "smoke-alarm",
+    "co-alarm",
+    "first-aid",
+    "air-conditioning",
+    "outdoor-shower",
+    "fire-pit"
+   ],
+   "host": {
+    "name": "Priya",
+    "initials": "PR",
+    "superhost": false,
+    "joined": "2019",
+    "bio": "I run a small design studio and host two cabins I built with my brother.",
+    "responseRate": 98,
+    "responseTime": "same day"
+   },
+   "description": [
+    "One big studio room with a sleeping end and a sitting end, plus a small second bedroom off the courtyard.",
+    "The deck faces east for sunrise and is far enough from town that the sky is genuinely dark.",
+    "Records, books, and a very slow coffee routine are provided. Ask about the light watch nights."
+   ],
+   "houseRules": [
+    "Check-in after 4:00 PM, check-out by 11:00 AM",
+    "No parties or events",
+    "No smoking",
+    "Pets welcome on request for select stays",
+    "Quiet hours 10:00 PM to 8:00 AM"
+   ],
+   "photos": [
+    "https://picsum.photos/seed/staynest-marfa-desert-studio-a/1500/1100",
+    "https://picsum.photos/seed/staynest-marfa-desert-studio-b/1500/1100",
+    "https://picsum.photos/seed/staynest-marfa-desert-studio-c/1500/1100",
+    "https://picsum.photos/seed/staynest-marfa-desert-studio-d/1500/1100",
+    "https://picsum.photos/seed/staynest-marfa-desert-studio-e/1500/1100"
+   ],
+   "featured": false,
+   "collections": [
+    "desert",
+    "design"
+   ],
+   "blocked": [
+    "2026-12-18",
+    "2026-12-19",
+    "2027-01-29",
+    "2027-01-30",
+    "2027-01-31"
+   ]
+  }
+ ],
+ "destinations": [
+  {
+   "slug": "big-sur",
+   "name": "Big Sur",
+   "state": "California",
+   "blurb": "Cliff roads, redwoods, and fog that burns off by noon.",
+   "photo": "https://picsum.photos/seed/staynest-dest-bigsur/900/700"
+  },
+  {
+   "slug": "lake-tahoe",
+   "name": "Lake Tahoe",
+   "state": "California",
+   "blurb": "Alpine water, granite shorelines, ski runs in winter.",
+   "photo": "https://picsum.photos/seed/staynest-dest-tahoe/900/700"
+  },
+  {
+   "slug": "joshua-tree",
+   "name": "Joshua Tree",
+   "state": "California",
+   "blurb": "Boulders, dark skies, and desert houses built for dusk.",
+   "photo": "https://picsum.photos/seed/staynest-dest-joshua/900/700"
+  },
+  {
+   "slug": "aspen",
+   "name": "Aspen",
+   "state": "Colorado",
+   "blurb": "Timber lodges, powder days, and long fireside evenings.",
+   "photo": "https://picsum.photos/seed/staynest-dest-aspen/900/700"
+  },
+  {
+   "slug": "sedona",
+   "name": "Sedona",
+   "state": "Arizona",
+   "blurb": "Red rock trails straight from the veranda.",
+   "photo": "https://picsum.photos/seed/staynest-dest-sedona/900/700"
+  },
+  {
+   "slug": "miami-beach",
+   "name": "Miami Beach",
+   "state": "Florida",
+   "blurb": "Art Deco blocks, warm water, late dinners.",
+   "photo": "https://picsum.photos/seed/staynest-dest-miami/900/700"
+  },
+  {
+   "slug": "cannon-beach",
+   "name": "Cannon Beach",
+   "state": "Oregon",
+   "blurb": "Sea stacks, driftwood, and a very good chowder.",
+   "photo": "https://picsum.photos/seed/staynest-dest-cannon/900/700"
+  },
+  {
+   "slug": "asheville",
+   "name": "Asheville",
+   "state": "North Carolina",
+   "blurb": "Blue ridge views with a city worth leaving the cabin for.",
+   "photo": "https://picsum.photos/seed/staynest-dest-asheville/900/700"
+  },
+  {
+   "slug": "hudson-valley",
+   "name": "Hudson Valley",
+   "state": "New York",
+   "blurb": "Farmhouses, orchards, and two hours from the city.",
+   "photo": "https://picsum.photos/seed/staynest-dest-hudson/900/700"
+  },
+  {
+   "slug": "stowe",
+   "name": "Stowe",
+   "state": "Vermont",
+   "blurb": "Maple runs, covered bridges, quiet snow.",
+   "photo": "https://picsum.photos/seed/staynest-dest-stowe/900/700"
+  }
+ ],
+ "reviews": [
+  {
+   "slug": "cypress-point-cabin",
+   "reviews": [
+    {
+     "id": "cypress-point-cabin-r0",
+     "guest": "Elliot Jones",
+     "initials": "EJ",
+     "date": "June 2025",
+     "rating": 4,
+     "text": "Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.",
+     "demo": true
+    },
+    {
+     "id": "cypress-point-cabin-r1",
+     "guest": "Chris Patel",
+     "initials": "CP",
+     "date": "January 2025",
+     "rating": 4,
+     "text": "Lovely house and a thoughtful host. Only note is the road in, take it slow after dark.",
+     "demo": true
+    },
+    {
+     "id": "cypress-point-cabin-r2",
+     "guest": "Diego Marín",
+     "initials": "DM",
+     "date": "May 2024",
+     "rating": 5,
+     "text": "Booked it for a work week and ended up staying an extra two days. The desk and the wifi both hold up.",
+     "demo": true
+    },
+    {
+     "id": "cypress-point-cabin-r3",
+     "guest": "Hannah Cole",
+     "initials": "HC",
+     "date": "November 2025",
+     "rating": 4,
+     "text": "Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.",
+     "demo": true
+    },
+    {
+     "id": "cypress-point-cabin-r4",
+     "guest": "Ade Okafor",
+     "initials": "AO",
+     "date": "July 2025",
+     "rating": 5,
+     "text": "The photos undersell the light. We spent most of the trip on the porch doing nothing at all.",
+     "demo": true
+    },
+    {
+     "id": "cypress-point-cabin-r5",
+     "guest": "Ade Okafor",
+     "initials": "AO",
+     "date": "August 2024",
+     "rating": 5,
+     "text": "Spotless, easy check-in, and the kitchen had everything we needed for a proper breakfast every day.",
+     "demo": true
+    },
+    {
+     "id": "cypress-point-cabin-r6",
+     "guest": "Isabel Ruiz",
+     "initials": "IR",
+     "date": "March 2025",
+     "rating": 4,
+     "text": "Lovely house and a thoughtful host. Only note is the road in, take it slow after dark.",
+     "demo": true
+    },
+    {
+     "id": "cypress-point-cabin-r7",
+     "guest": "Lena Fischer",
+     "initials": "LF",
+     "date": "August 2024",
+     "rating": 4,
+     "text": "Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.",
+     "demo": true
+    }
+   ]
+  },
+  {
+   "slug": "sands-end-beach-house",
+   "reviews": [
+    {
+     "id": "sands-end-beach-house-r0",
+     "guest": "Diego Marín",
+     "initials": "DM",
+     "date": "July 2025",
+     "rating": 5,
+     "text": "Exactly as described, and quieter than we expected. We walked to dinner every night and never moved the car.",
+     "demo": true
+    },
+    {
+     "id": "sands-end-beach-house-r1",
+     "guest": "Hannah Cole",
+     "initials": "HC",
+     "date": "June 2024",
+     "rating": 4,
+     "text": "Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.",
+     "demo": true
+    },
+    {
+     "id": "sands-end-beach-house-r2",
+     "guest": "Hannah Cole",
+     "initials": "HC",
+     "date": "May 2024",
+     "rating": 5,
+     "text": "Booked it for a work week and ended up staying an extra two days. The desk and the wifi both hold up.",
+     "demo": true
+    },
+    {
+     "id": "sands-end-beach-house-r3",
+     "guest": "Ade Okafor",
+     "initials": "AO",
+     "date": "February 2024",
+     "rating": 4,
+     "text": "Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.",
+     "demo": true
+    },
+    {
+     "id": "sands-end-beach-house-r4",
+     "guest": "Owen Brady",
+     "initials": "OB",
+     "date": "February 2025",
+     "rating": 5,
+     "text": "Booked it for a work week and ended up staying an extra two days. The desk and the wifi both hold up.",
+     "demo": true
+    },
+    {
+     "id": "sands-end-beach-house-r5",
+     "guest": "Priya Raman",
+     "initials": "PR",
+     "date": "October 2024",
+     "rating": 4,
+     "text": "Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.",
+     "demo": true
+    },
+    {
+     "id": "sands-end-beach-house-r6",
+     "guest": "Maya Chen",
+     "initials": "MC",
+     "date": "January 2025",
+     "rating": 5,
+     "text": "Booked it for a work week and ended up staying an extra two days. The desk and the wifi both hold up.",
+     "demo": true
+    },
+    {
+     "id": "sands-end-beach-house-r7",
+     "guest": "Owen Brady",
+     "initials": "OB",
+     "date": "October 2025",
+     "rating": 5,
+     "text": "The photos undersell the light. We spent most of the trip on the porch doing nothing at all.",
+     "demo": true
+    }
+   ]
+  },
+  {
+   "slug": "tahoe-ridge-cabin",
+   "reviews": [
+    {
+     "id": "tahoe-ridge-cabin-r0",
+     "guest": "Priya Raman",
+     "initials": "PR",
+     "date": "February 2025",
+     "rating": 4,
+     "text": "Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.",
+     "demo": true
+    },
+    {
+     "id": "tahoe-ridge-cabin-r1",
+     "guest": "Sarah Whitfield",
+     "initials": "SW",
+     "date": "February 2025",
+     "rating": 5,
+     "text": "Spotless, easy check-in, and the kitchen had everything we needed for a proper breakfast every day.",
+     "demo": true
+    },
+    {
+     "id": "tahoe-ridge-cabin-r2",
+     "guest": "Noah Grant",
+     "initials": "NG",
+     "date": "March 2025",
+     "rating": 4,
+     "text": "Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.",
+     "demo": true
+    },
+    {
+     "id": "tahoe-ridge-cabin-r3",
+     "guest": "Owen Brady",
+     "initials": "OB",
+     "date": "February 2025",
+     "rating": 4,
+     "text": "Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.",
+     "demo": true
+    },
+    {
+     "id": "tahoe-ridge-cabin-r4",
+     "guest": "Diego Marín",
+     "initials": "DM",
+     "date": "February 2024",
+     "rating": 5,
+     "text": "Exactly as described, and quieter than we expected. We walked to dinner every night and never moved the car.",
+     "demo": true
+    },
+    {
+     "id": "tahoe-ridge-cabin-r5",
+     "guest": "Hannah Cole",
+     "initials": "HC",
+     "date": "March 2025",
+     "rating": 4,
+     "text": "Lovely house and a thoughtful host. Only note is the road in, take it slow after dark.",
+     "demo": true
+    },
+    {
+     "id": "tahoe-ridge-cabin-r6",
+     "guest": "Priya Raman",
+     "initials": "PR",
+     "date": "April 2024",
+     "rating": 4,
+     "text": "Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.",
+     "demo": true
+    },
+    {
+     "id": "tahoe-ridge-cabin-r7",
+     "guest": "Ade Okafor",
+     "initials": "AO",
+     "date": "May 2025",
+     "rating": 4,
+     "text": "Lovely house and a thoughtful host. Only note is the road in, take it slow after dark.",
+     "demo": true
+    }
+   ]
+  },
+  {
+   "slug": "joshua-tree-desert-villa",
+   "reviews": [
+    {
+     "id": "joshua-tree-desert-villa-r0",
+     "guest": "Hannah Cole",
+     "initials": "HC",
+     "date": "August 2025",
+     "rating": 4,
+     "text": "Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.",
+     "demo": true
+    },
+    {
+     "id": "joshua-tree-desert-villa-r1",
+     "guest": "Diego Marín",
+     "initials": "DM",
+     "date": "October 2025",
+     "rating": 4,
+     "text": "Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.",
+     "demo": true
+    },
+    {
+     "id": "joshua-tree-desert-villa-r2",
+     "guest": "Lena Fischer",
+     "initials": "LF",
+     "date": "March 2024",
+     "rating": 5,
+     "text": "Booked it for a work week and ended up staying an extra two days. The desk and the wifi both hold up.",
+     "demo": true
+    },
+    {
+     "id": "joshua-tree-desert-villa-r3",
+     "guest": "Maya Chen",
+     "initials": "MC",
+     "date": "October 2025",
+     "rating": 4,
+     "text": "Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.",
+     "demo": true
+    },
+    {
+     "id": "joshua-tree-desert-villa-r4",
+     "guest": "Sarah Whitfield",
+     "initials": "SW",
+     "date": "January 2024",
+     "rating": 5,
+     "text": "The photos undersell the light. We spent most of the trip on the porch doing nothing at all.",
+     "demo": true
+    },
+    {
+     "id": "joshua-tree-desert-villa-r5",
+     "guest": "Hannah Cole",
+     "initials": "HC",
+     "date": "April 2024",
+     "rating": 4,
+     "text": "Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.",
+     "demo": true
+    },
+    {
+     "id": "joshua-tree-desert-villa-r6",
+     "guest": "Owen Brady",
+     "initials": "OB",
+     "date": "June 2024",
+     "rating": 4,
+     "text": "Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.",
+     "demo": true
+    },
+    {
+     "id": "joshua-tree-desert-villa-r7",
+     "guest": "Sarah Whitfield",
+     "initials": "SW",
+     "date": "May 2025",
+     "rating": 5,
+     "text": "Exactly as described, and quieter than we expected. We walked to dinner every night and never moved the car.",
+     "demo": true
+    }
+   ]
+  },
+  {
+   "slug": "sedona-red-rock-villa",
+   "reviews": [
+    {
+     "id": "sedona-red-rock-villa-r0",
+     "guest": "Priya Raman",
+     "initials": "PR",
+     "date": "August 2024",
+     "rating": 5,
+     "text": "The photos undersell the light. We spent most of the trip on the porch doing nothing at all.",
+     "demo": true
+    },
+    {
+     "id": "sedona-red-rock-villa-r1",
+     "guest": "Isabel Ruiz",
+     "initials": "IR",
+     "date": "May 2024",
+     "rating": 4,
+     "text": "Lovely house and a thoughtful host. Only note is the road in, take it slow after dark.",
+     "demo": true
+    },
+    {
+     "id": "sedona-red-rock-villa-r2",
+     "guest": "Chris Patel",
+     "initials": "CP",
+     "date": "March 2025",
+     "rating": 4,
+     "text": "Lovely house and a thoughtful host. Only note is the road in, take it slow after dark.",
+     "demo": true
+    },
+    {
+     "id": "sedona-red-rock-villa-r3",
+     "guest": "Sarah Whitfield",
+     "initials": "SW",
+     "date": "October 2024",
+     "rating": 5,
+     "text": "The photos undersell the light. We spent most of the trip on the porch doing nothing at all.",
+     "demo": true
+    },
+    {
+     "id": "sedona-red-rock-villa-r4",
+     "guest": "Chris Patel",
+     "initials": "CP",
+     "date": "July 2024",
+     "rating": 5,
+     "text": "Booked it for a work week and ended up staying an extra two days. The desk and the wifi both hold up.",
+     "demo": true
+    },
+    {
+     "id": "sedona-red-rock-villa-r5",
+     "guest": "Sarah Whitfield",
+     "initials": "SW",
+     "date": "October 2024",
+     "rating": 5,
+     "text": "Exactly as described, and quieter than we expected. We walked to dinner every night and never moved the car.",
+     "demo": true
+    },
+    {
+     "id": "sedona-red-rock-villa-r6",
+     "guest": "Noah Grant",
+     "initials": "NG",
+     "date": "May 2025",
+     "rating": 5,
+     "text": "The photos undersell the light. We spent most of the trip on the porch doing nothing at all.",
+     "demo": true
+    },
+    {
+     "id": "sedona-red-rock-villa-r7",
+     "guest": "Hannah Cole",
+     "initials": "HC",
+     "date": "March 2025",
+     "rating": 4,
+     "text": "Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.",
+     "demo": true
+    }
+   ]
+  },
+  {
+   "slug": "aspen-hollow-lodge",
+   "reviews": [
+    {
+     "id": "aspen-hollow-lodge-r0",
+     "guest": "Elliot Jones",
+     "initials": "EJ",
+     "date": "January 2025",
+     "rating": 5,
+     "text": "Spotless, easy check-in, and the kitchen had everything we needed for a proper breakfast every day.",
+     "demo": true
+    },
+    {
+     "id": "aspen-hollow-lodge-r1",
+     "guest": "Chris Patel",
+     "initials": "CP",
+     "date": "August 2024",
+     "rating": 4,
+     "text": "Lovely house and a thoughtful host. Only note is the road in, take it slow after dark.",
+     "demo": true
+    },
+    {
+     "id": "aspen-hollow-lodge-r2",
+     "guest": "Owen Brady",
+     "initials": "OB",
+     "date": "February 2024",
+     "rating": 5,
+     "text": "Spotless, easy check-in, and the kitchen had everything we needed for a proper breakfast every day.",
+     "demo": true
+    },
+    {
+     "id": "aspen-hollow-lodge-r3",
+     "guest": "Elliot Jones",
+     "initials": "EJ",
+     "date": "March 2024",
+     "rating": 4,
+     "text": "Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.",
+     "demo": true
+    },
+    {
+     "id": "aspen-hollow-lodge-r4",
+     "guest": "Hannah Cole",
+     "initials": "HC",
+     "date": "April 2025",
+     "rating": 5,
+     "text": "Spotless, easy check-in, and the kitchen had everything we needed for a proper breakfast every day.",
+     "demo": true
+    },
+    {
+     "id": "aspen-hollow-lodge-r5",
+     "guest": "Sarah Whitfield",
+     "initials": "SW",
+     "date": "March 2024",
+     "rating": 5,
+     "text": "Booked it for a work week and ended up staying an extra two days. The desk and the wifi both hold up.",
+     "demo": true
+    },
+    {
+     "id": "aspen-hollow-lodge-r6",
+     "guest": "Elliot Jones",
+     "initials": "EJ",
+     "date": "April 2025",
+     "rating": 5,
+     "text": "The photos undersell the light. We spent most of the trip on the porch doing nothing at all.",
+     "demo": true
+    },
+    {
+     "id": "aspen-hollow-lodge-r7",
+     "guest": "Isabel Ruiz",
+     "initials": "IR",
+     "date": "April 2025",
+     "rating": 5,
+     "text": "The photos undersell the light. We spent most of the trip on the porch doing nothing at all.",
+     "demo": true
+    }
+   ]
+  },
+  {
+   "slug": "boulder-creek-house",
+   "reviews": [
+    {
+     "id": "boulder-creek-house-r0",
+     "guest": "Priya Raman",
+     "initials": "PR",
+     "date": "April 2024",
+     "rating": 4,
+     "text": "Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.",
+     "demo": true
+    },
+    {
+     "id": "boulder-creek-house-r1",
+     "guest": "Owen Brady",
+     "initials": "OB",
+     "date": "April 2024",
+     "rating": 5,
+     "text": "Spotless, easy check-in, and the kitchen had everything we needed for a proper breakfast every day.",
+     "demo": true
+    },
+    {
+     "id": "boulder-creek-house-r2",
+     "guest": "Sarah Whitfield",
+     "initials": "SW",
+     "date": "May 2025",
+     "rating": 5,
+     "text": "The photos undersell the light. We spent most of the trip on the porch doing nothing at all.",
+     "demo": true
+    },
+    {
+     "id": "boulder-creek-house-r3",
+     "guest": "Maya Chen",
+     "initials": "MC",
+     "date": "June 2025",
+     "rating": 5,
+     "text": "The photos undersell the light. We spent most of the trip on the porch doing nothing at all.",
+     "demo": true
+    },
+    {
+     "id": "boulder-creek-house-r4",
+     "guest": "Isabel Ruiz",
+     "initials": "IR",
+     "date": "September 2025",
+     "rating": 4,
+     "text": "Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.",
+     "demo": true
+    },
+    {
+     "id": "boulder-creek-house-r5",
+     "guest": "Hannah Cole",
+     "initials": "HC",
+     "date": "June 2024",
+     "rating": 4,
+     "text": "Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.",
+     "demo": true
+    },
+    {
+     "id": "boulder-creek-house-r6",
+     "guest": "Sarah Whitfield",
+     "initials": "SW",
+     "date": "October 2025",
+     "rating": 5,
+     "text": "Booked it for a work week and ended up staying an extra two days. The desk and the wifi both hold up.",
+     "demo": true
+    },
+    {
+     "id": "boulder-creek-house-r7",
+     "guest": "Priya Raman",
+     "initials": "PR",
+     "date": "March 2024",
+     "rating": 5,
+     "text": "The photos undersell the light. We spent most of the trip on the porch doing nothing at all.",
+     "demo": true
+    }
+   ]
+  },
+  {
+   "slug": "ocean-drive-apartment",
+   "reviews": [
+    {
+     "id": "ocean-drive-apartment-r0",
+     "guest": "Hannah Cole",
+     "initials": "HC",
+     "date": "October 2024",
+     "rating": 5,
+     "text": "Spotless, easy check-in, and the kitchen had everything we needed for a proper breakfast every day.",
+     "demo": true
+    },
+    {
+     "id": "ocean-drive-apartment-r1",
+     "guest": "Elliot Jones",
+     "initials": "EJ",
+     "date": "April 2024",
+     "rating": 5,
+     "text": "Spotless, easy check-in, and the kitchen had everything we needed for a proper breakfast every day.",
+     "demo": true
+    },
+    {
+     "id": "ocean-drive-apartment-r2",
+     "guest": "Isabel Ruiz",
+     "initials": "IR",
+     "date": "July 2025",
+     "rating": 4,
+     "text": "Lovely house and a thoughtful host. Only note is the road in, take it slow after dark.",
+     "demo": true
+    },
+    {
+     "id": "ocean-drive-apartment-r3",
+     "guest": "Sarah Whitfield",
+     "initials": "SW",
+     "date": "November 2025",
+     "rating": 4,
+     "text": "Lovely house and a thoughtful host. Only note is the road in, take it slow after dark.",
+     "demo": true
+    },
+    {
+     "id": "ocean-drive-apartment-r4",
+     "guest": "Diego Marín",
+     "initials": "DM",
+     "date": "October 2025",
+     "rating": 4,
+     "text": "Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.",
+     "demo": true
+    },
+    {
+     "id": "ocean-drive-apartment-r5",
+     "guest": "Owen Brady",
+     "initials": "OB",
+     "date": "January 2024",
+     "rating": 5,
+     "text": "The photos undersell the light. We spent most of the trip on the porch doing nothing at all.",
+     "demo": true
+    },
+    {
+     "id": "ocean-drive-apartment-r6",
+     "guest": "Elliot Jones",
+     "initials": "EJ",
+     "date": "July 2025",
+     "rating": 4,
+     "text": "Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.",
+     "demo": true
+    },
+    {
+     "id": "ocean-drive-apartment-r7",
+     "guest": "Diego Marín",
+     "initials": "DM",
+     "date": "May 2025",
+     "rating": 5,
+     "text": "Exactly as described, and quieter than we expected. We walked to dinner every night and never moved the car.",
+     "demo": true
+    }
+   ]
+  },
+  {
+   "slug": "key-west-conch-cottage",
+   "reviews": [
+    {
+     "id": "key-west-conch-cottage-r0",
+     "guest": "Isabel Ruiz",
+     "initials": "IR",
+     "date": "November 2025",
+     "rating": 5,
+     "text": "Spotless, easy check-in, and the kitchen had everything we needed for a proper breakfast every day.",
+     "demo": true
+    },
+    {
+     "id": "key-west-conch-cottage-r1",
+     "guest": "Maya Chen",
+     "initials": "MC",
+     "date": "May 2025",
+     "rating": 4,
+     "text": "Lovely house and a thoughtful host. Only note is the road in, take it slow after dark.",
+     "demo": true
+    },
+    {
+     "id": "key-west-conch-cottage-r2",
+     "guest": "Lena Fischer",
+     "initials": "LF",
+     "date": "June 2025",
+     "rating": 5,
+     "text": "The photos undersell the light. We spent most of the trip on the porch doing nothing at all.",
+     "demo": true
+    },
+    {
+     "id": "key-west-conch-cottage-r3",
+     "guest": "Elliot Jones",
+     "initials": "EJ",
+     "date": "March 2025",
+     "rating": 4,
+     "text": "Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.",
+     "demo": true
+    },
+    {
+     "id": "key-west-conch-cottage-r4",
+     "guest": "Priya Raman",
+     "initials": "PR",
+     "date": "September 2024",
+     "rating": 4,
+     "text": "Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.",
+     "demo": true
+    },
+    {
+     "id": "key-west-conch-cottage-r5",
+     "guest": "Lena Fischer",
+     "initials": "LF",
+     "date": "June 2024",
+     "rating": 5,
+     "text": "Booked it for a work week and ended up staying an extra two days. The desk and the wifi both hold up.",
+     "demo": true
+    },
+    {
+     "id": "key-west-conch-cottage-r6",
+     "guest": "Maya Chen",
+     "initials": "MC",
+     "date": "August 2024",
+     "rating": 4,
+     "text": "Lovely house and a thoughtful host. Only note is the road in, take it slow after dark.",
+     "demo": true
+    },
+    {
+     "id": "key-west-conch-cottage-r7",
+     "guest": "Sarah Whitfield",
+     "initials": "SW",
+     "date": "November 2024",
+     "rating": 4,
+     "text": "Lovely house and a thoughtful host. Only note is the road in, take it slow after dark.",
+     "demo": true
+    }
+   ]
+  },
+  {
+   "slug": "savannah-forsyth-flat",
+   "reviews": [
+    {
+     "id": "savannah-forsyth-flat-r0",
+     "guest": "Hannah Cole",
+     "initials": "HC",
+     "date": "June 2024",
+     "rating": 4,
+     "text": "Lovely house and a thoughtful host. Only note is the road in, take it slow after dark.",
+     "demo": true
+    },
+    {
+     "id": "savannah-forsyth-flat-r1",
+     "guest": "Chris Patel",
+     "initials": "CP",
+     "date": "June 2025",
+     "rating": 5,
+     "text": "Spotless, easy check-in, and the kitchen had everything we needed for a proper breakfast every day.",
+     "demo": true
+    },
+    {
+     "id": "savannah-forsyth-flat-r2",
+     "guest": "Ade Okafor",
+     "initials": "AO",
+     "date": "May 2024",
+     "rating": 5,
+     "text": "Exactly as described, and quieter than we expected. We walked to dinner every night and never moved the car.",
+     "demo": true
+    },
+    {
+     "id": "savannah-forsyth-flat-r3",
+     "guest": "Ade Okafor",
+     "initials": "AO",
+     "date": "May 2025",
+     "rating": 5,
+     "text": "Booked it for a work week and ended up staying an extra two days. The desk and the wifi both hold up.",
+     "demo": true
+    },
+    {
+     "id": "savannah-forsyth-flat-r4",
+     "guest": "Priya Raman",
+     "initials": "PR",
+     "date": "January 2024",
+     "rating": 4,
+     "text": "Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.",
+     "demo": true
+    },
+    {
+     "id": "savannah-forsyth-flat-r5",
+     "guest": "Chris Patel",
+     "initials": "CP",
+     "date": "October 2025",
+     "rating": 5,
+     "text": "Exactly as described, and quieter than we expected. We walked to dinner every night and never moved the car.",
+     "demo": true
+    },
+    {
+     "id": "savannah-forsyth-flat-r6",
+     "guest": "Lena Fischer",
+     "initials": "LF",
+     "date": "August 2025",
+     "rating": 5,
+     "text": "Spotless, easy check-in, and the kitchen had everything we needed for a proper breakfast every day.",
+     "demo": true
+    },
+    {
+     "id": "savannah-forsyth-flat-r7",
+     "guest": "Maya Chen",
+     "initials": "MC",
+     "date": "September 2025",
+     "rating": 5,
+     "text": "Spotless, easy check-in, and the kitchen had everything we needed for a proper breakfast every day.",
+     "demo": true
+    }
+   ]
+  },
+  {
+   "slug": "bar-harbor-harborside-house",
+   "reviews": [
+    {
+     "id": "bar-harbor-harborside-house-r0",
+     "guest": "Noah Grant",
+     "initials": "NG",
+     "date": "February 2024",
+     "rating": 4,
+     "text": "Lovely house and a thoughtful host. Only note is the road in, take it slow after dark.",
+     "demo": true
+    },
+    {
+     "id": "bar-harbor-harborside-house-r1",
+     "guest": "Owen Brady",
+     "initials": "OB",
+     "date": "November 2024",
+     "rating": 5,
+     "text": "The photos undersell the light. We spent most of the trip on the porch doing nothing at all.",
+     "demo": true
+    },
+    {
+     "id": "bar-harbor-harborside-house-r2",
+     "guest": "Chris Patel",
+     "initials": "CP",
+     "date": "June 2025",
+     "rating": 4,
+     "text": "Lovely house and a thoughtful host. Only note is the road in, take it slow after dark.",
+     "demo": true
+    },
+    {
+     "id": "bar-harbor-harborside-house-r3",
+     "guest": "Priya Raman",
+     "initials": "PR",
+     "date": "July 2024",
+     "rating": 4,
+     "text": "Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.",
+     "demo": true
+    },
+    {
+     "id": "bar-harbor-harborside-house-r4",
+     "guest": "Diego Marín",
+     "initials": "DM",
+     "date": "November 2024",
+     "rating": 5,
+     "text": "Exactly as described, and quieter than we expected. We walked to dinner every night and never moved the car.",
+     "demo": true
+    },
+    {
+     "id": "bar-harbor-harborside-house-r5",
+     "guest": "Elliot Jones",
+     "initials": "EJ",
+     "date": "May 2024",
+     "rating": 5,
+     "text": "Spotless, easy check-in, and the kitchen had everything we needed for a proper breakfast every day.",
+     "demo": true
+    },
+    {
+     "id": "bar-harbor-harborside-house-r6",
+     "guest": "Priya Raman",
+     "initials": "PR",
+     "date": "February 2024",
+     "rating": 5,
+     "text": "Booked it for a work week and ended up staying an extra two days. The desk and the wifi both hold up.",
+     "demo": true
+    },
+    {
+     "id": "bar-harbor-harborside-house-r7",
+     "guest": "Noah Grant",
+     "initials": "NG",
+     "date": "April 2025",
+     "rating": 5,
+     "text": "Booked it for a work week and ended up staying an extra two days. The desk and the wifi both hold up.",
+     "demo": true
+    }
+   ]
+  },
+  {
+   "slug": "cape-cod-shingle-house",
+   "reviews": [
+    {
+     "id": "cape-cod-shingle-house-r0",
+     "guest": "Ade Okafor",
+     "initials": "AO",
+     "date": "November 2024",
+     "rating": 4,
+     "text": "Lovely house and a thoughtful host. Only note is the road in, take it slow after dark.",
+     "demo": true
+    },
+    {
+     "id": "cape-cod-shingle-house-r1",
+     "guest": "Sarah Whitfield",
+     "initials": "SW",
+     "date": "March 2024",
+     "rating": 4,
+     "text": "Lovely house and a thoughtful host. Only note is the road in, take it slow after dark.",
+     "demo": true
+    },
+    {
+     "id": "cape-cod-shingle-house-r2",
+     "guest": "Owen Brady",
+     "initials": "OB",
+     "date": "November 2025",
+     "rating": 5,
+     "text": "Spotless, easy check-in, and the kitchen had everything we needed for a proper breakfast every day.",
+     "demo": true
+    },
+    {
+     "id": "cape-cod-shingle-house-r3",
+     "guest": "Hannah Cole",
+     "initials": "HC",
+     "date": "April 2024",
+     "rating": 4,
+     "text": "Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.",
+     "demo": true
+    },
+    {
+     "id": "cape-cod-shingle-house-r4",
+     "guest": "Diego Marín",
+     "initials": "DM",
+     "date": "April 2024",
+     "rating": 5,
+     "text": "The photos undersell the light. We spent most of the trip on the porch doing nothing at all.",
+     "demo": true
+    },
+    {
+     "id": "cape-cod-shingle-house-r5",
+     "guest": "Elliot Jones",
+     "initials": "EJ",
+     "date": "July 2024",
+     "rating": 4,
+     "text": "Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.",
+     "demo": true
+    },
+    {
+     "id": "cape-cod-shingle-house-r6",
+     "guest": "Diego Marín",
+     "initials": "DM",
+     "date": "July 2025",
+     "rating": 5,
+     "text": "Booked it for a work week and ended up staying an extra two days. The desk and the wifi both hold up.",
+     "demo": true
+    },
+    {
+     "id": "cape-cod-shingle-house-r7",
+     "guest": "Noah Grant",
+     "initials": "NG",
+     "date": "September 2024",
+     "rating": 5,
+     "text": "The photos undersell the light. We spent most of the trip on the porch doing nothing at all.",
+     "demo": true
+    }
+   ]
+  },
+  {
+   "slug": "sleeping-bear-dunes-cabin",
+   "reviews": [
+    {
+     "id": "sleeping-bear-dunes-cabin-r0",
+     "guest": "Sarah Whitfield",
+     "initials": "SW",
+     "date": "November 2025",
+     "rating": 5,
+     "text": "Booked it for a work week and ended up staying an extra two days. The desk and the wifi both hold up.",
+     "demo": true
+    },
+    {
+     "id": "sleeping-bear-dunes-cabin-r1",
+     "guest": "Maya Chen",
+     "initials": "MC",
+     "date": "June 2024",
+     "rating": 4,
+     "text": "Lovely house and a thoughtful host. Only note is the road in, take it slow after dark.",
+     "demo": true
+    },
+    {
+     "id": "sleeping-bear-dunes-cabin-r2",
+     "guest": "Elliot Jones",
+     "initials": "EJ",
+     "date": "February 2025",
+     "rating": 5,
+     "text": "Booked it for a work week and ended up staying an extra two days. The desk and the wifi both hold up.",
+     "demo": true
+    },
+    {
+     "id": "sleeping-bear-dunes-cabin-r3",
+     "guest": "Chris Patel",
+     "initials": "CP",
+     "date": "November 2024",
+     "rating": 5,
+     "text": "The photos undersell the light. We spent most of the trip on the porch doing nothing at all.",
+     "demo": true
+    },
+    {
+     "id": "sleeping-bear-dunes-cabin-r4",
+     "guest": "Owen Brady",
+     "initials": "OB",
+     "date": "March 2025",
+     "rating": 5,
+     "text": "The photos undersell the light. We spent most of the trip on the porch doing nothing at all.",
+     "demo": true
+    },
+    {
+     "id": "sleeping-bear-dunes-cabin-r5",
+     "guest": "Owen Brady",
+     "initials": "OB",
+     "date": "June 2025",
+     "rating": 5,
+     "text": "Spotless, easy check-in, and the kitchen had everything we needed for a proper breakfast every day.",
+     "demo": true
+    },
+    {
+     "id": "sleeping-bear-dunes-cabin-r6",
+     "guest": "Noah Grant",
+     "initials": "NG",
+     "date": "August 2024",
+     "rating": 5,
+     "text": "Spotless, easy check-in, and the kitchen had everything we needed for a proper breakfast every day.",
+     "demo": true
+    },
+    {
+     "id": "sleeping-bear-dunes-cabin-r7",
+     "guest": "Elliot Jones",
+     "initials": "EJ",
+     "date": "May 2024",
+     "rating": 4,
+     "text": "Lovely house and a thoughtful host. Only note is the road in, take it slow after dark.",
+     "demo": true
+    }
+   ]
+  },
+  {
+   "slug": "taos-adobe-villa",
+   "reviews": [
+    {
+     "id": "taos-adobe-villa-r0",
+     "guest": "Noah Grant",
+     "initials": "NG",
+     "date": "March 2024",
+     "rating": 5,
+     "text": "Exactly as described, and quieter than we expected. We walked to dinner every night and never moved the car.",
+     "demo": true
+    },
+    {
+     "id": "taos-adobe-villa-r1",
+     "guest": "Priya Raman",
+     "initials": "PR",
+     "date": "September 2024",
+     "rating": 5,
+     "text": "Booked it for a work week and ended up staying an extra two days. The desk and the wifi both hold up.",
+     "demo": true
+    },
+    {
+     "id": "taos-adobe-villa-r2",
+     "guest": "Maya Chen",
+     "initials": "MC",
+     "date": "April 2025",
+     "rating": 5,
+     "text": "Booked it for a work week and ended up staying an extra two days. The desk and the wifi both hold up.",
+     "demo": true
+    },
+    {
+     "id": "taos-adobe-villa-r3",
+     "guest": "Maya Chen",
+     "initials": "MC",
+     "date": "April 2025",
+     "rating": 5,
+     "text": "Exactly as described, and quieter than we expected. We walked to dinner every night and never moved the car.",
+     "demo": true
+    },
+    {
+     "id": "taos-adobe-villa-r4",
+     "guest": "Priya Raman",
+     "initials": "PR",
+     "date": "July 2025",
+     "rating": 4,
+     "text": "Lovely house and a thoughtful host. Only note is the road in, take it slow after dark.",
+     "demo": true
+    },
+    {
+     "id": "taos-adobe-villa-r5",
+     "guest": "Priya Raman",
+     "initials": "PR",
+     "date": "July 2025",
+     "rating": 4,
+     "text": "Lovely house and a thoughtful host. Only note is the road in, take it slow after dark.",
+     "demo": true
+    },
+    {
+     "id": "taos-adobe-villa-r6",
+     "guest": "Owen Brady",
+     "initials": "OB",
+     "date": "May 2025",
+     "rating": 4,
+     "text": "Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.",
+     "demo": true
+    },
+    {
+     "id": "taos-adobe-villa-r7",
+     "guest": "Hannah Cole",
+     "initials": "HC",
+     "date": "November 2024",
+     "rating": 5,
+     "text": "Spotless, easy check-in, and the kitchen had everything we needed for a proper breakfast every day.",
+     "demo": true
+    }
+   ]
+  },
+  {
+   "slug": "hudson-valley-farmhouse",
+   "reviews": [
+    {
+     "id": "hudson-valley-farmhouse-r0",
+     "guest": "Sarah Whitfield",
+     "initials": "SW",
+     "date": "March 2025",
+     "rating": 5,
+     "text": "Spotless, easy check-in, and the kitchen had everything we needed for a proper breakfast every day.",
+     "demo": true
+    },
+    {
+     "id": "hudson-valley-farmhouse-r1",
+     "guest": "Elliot Jones",
+     "initials": "EJ",
+     "date": "March 2025",
+     "rating": 5,
+     "text": "Booked it for a work week and ended up staying an extra two days. The desk and the wifi both hold up.",
+     "demo": true
+    },
+    {
+     "id": "hudson-valley-farmhouse-r2",
+     "guest": "Chris Patel",
+     "initials": "CP",
+     "date": "January 2024",
+     "rating": 5,
+     "text": "Spotless, easy check-in, and the kitchen had everything we needed for a proper breakfast every day.",
+     "demo": true
+    },
+    {
+     "id": "hudson-valley-farmhouse-r3",
+     "guest": "Elliot Jones",
+     "initials": "EJ",
+     "date": "March 2024",
+     "rating": 5,
+     "text": "Exactly as described, and quieter than we expected. We walked to dinner every night and never moved the car.",
+     "demo": true
+    },
+    {
+     "id": "hudson-valley-farmhouse-r4",
+     "guest": "Chris Patel",
+     "initials": "CP",
+     "date": "May 2024",
+     "rating": 5,
+     "text": "Booked it for a work week and ended up staying an extra two days. The desk and the wifi both hold up.",
+     "demo": true
+    },
+    {
+     "id": "hudson-valley-farmhouse-r5",
+     "guest": "Priya Raman",
+     "initials": "PR",
+     "date": "April 2025",
+     "rating": 5,
+     "text": "The photos undersell the light. We spent most of the trip on the porch doing nothing at all.",
+     "demo": true
+    },
+    {
+     "id": "hudson-valley-farmhouse-r6",
+     "guest": "Noah Grant",
+     "initials": "NG",
+     "date": "February 2025",
+     "rating": 4,
+     "text": "Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.",
+     "demo": true
+    },
+    {
+     "id": "hudson-valley-farmhouse-r7",
+     "guest": "Diego Marín",
+     "initials": "DM",
+     "date": "April 2024",
+     "rating": 5,
+     "text": "Exactly as described, and quieter than we expected. We walked to dinner every night and never moved the car.",
+     "demo": true
+    }
+   ]
+  },
+  {
+   "slug": "asheville-blue-ridge-cabin",
+   "reviews": [
+    {
+     "id": "asheville-blue-ridge-cabin-r0",
+     "guest": "Lena Fischer",
+     "initials": "LF",
+     "date": "March 2025",
+     "rating": 5,
+     "text": "Exactly as described, and quieter than we expected. We walked to dinner every night and never moved the car.",
+     "demo": true
+    },
+    {
+     "id": "asheville-blue-ridge-cabin-r1",
+     "guest": "Elliot Jones",
+     "initials": "EJ",
+     "date": "September 2025",
+     "rating": 5,
+     "text": "Exactly as described, and quieter than we expected. We walked to dinner every night and never moved the car.",
+     "demo": true
+    },
+    {
+     "id": "asheville-blue-ridge-cabin-r2",
+     "guest": "Sarah Whitfield",
+     "initials": "SW",
+     "date": "June 2025",
+     "rating": 5,
+     "text": "Exactly as described, and quieter than we expected. We walked to dinner every night and never moved the car.",
+     "demo": true
+    },
+    {
+     "id": "asheville-blue-ridge-cabin-r3",
+     "guest": "Ade Okafor",
+     "initials": "AO",
+     "date": "June 2024",
+     "rating": 4,
+     "text": "Lovely house and a thoughtful host. Only note is the road in, take it slow after dark.",
+     "demo": true
+    },
+    {
+     "id": "asheville-blue-ridge-cabin-r4",
+     "guest": "Ade Okafor",
+     "initials": "AO",
+     "date": "April 2025",
+     "rating": 4,
+     "text": "Lovely house and a thoughtful host. Only note is the road in, take it slow after dark.",
+     "demo": true
+    },
+    {
+     "id": "asheville-blue-ridge-cabin-r5",
+     "guest": "Noah Grant",
+     "initials": "NG",
+     "date": "February 2025",
+     "rating": 5,
+     "text": "Exactly as described, and quieter than we expected. We walked to dinner every night and never moved the car.",
+     "demo": true
+    },
+    {
+     "id": "asheville-blue-ridge-cabin-r6",
+     "guest": "Diego Marín",
+     "initials": "DM",
+     "date": "August 2024",
+     "rating": 5,
+     "text": "The photos undersell the light. We spent most of the trip on the porch doing nothing at all.",
+     "demo": true
+    },
+    {
+     "id": "asheville-blue-ridge-cabin-r7",
+     "guest": "Owen Brady",
+     "initials": "OB",
+     "date": "October 2025",
+     "rating": 4,
+     "text": "Lovely house and a thoughtful host. Only note is the road in, take it slow after dark.",
+     "demo": true
+    }
+   ]
+  },
+  {
+   "slug": "charleston-piazza-flat",
+   "reviews": [
+    {
+     "id": "charleston-piazza-flat-r0",
+     "guest": "Ade Okafor",
+     "initials": "AO",
+     "date": "April 2025",
+     "rating": 5,
+     "text": "Exactly as described, and quieter than we expected. We walked to dinner every night and never moved the car.",
+     "demo": true
+    },
+    {
+     "id": "charleston-piazza-flat-r1",
+     "guest": "Maya Chen",
+     "initials": "MC",
+     "date": "February 2024",
+     "rating": 5,
+     "text": "Spotless, easy check-in, and the kitchen had everything we needed for a proper breakfast every day.",
+     "demo": true
+    },
+    {
+     "id": "charleston-piazza-flat-r2",
+     "guest": "Isabel Ruiz",
+     "initials": "IR",
+     "date": "April 2025",
+     "rating": 5,
+     "text": "Booked it for a work week and ended up staying an extra two days. The desk and the wifi both hold up.",
+     "demo": true
+    },
+    {
+     "id": "charleston-piazza-flat-r3",
+     "guest": "Maya Chen",
+     "initials": "MC",
+     "date": "September 2024",
+     "rating": 5,
+     "text": "Spotless, easy check-in, and the kitchen had everything we needed for a proper breakfast every day.",
+     "demo": true
+    },
+    {
+     "id": "charleston-piazza-flat-r4",
+     "guest": "Maya Chen",
+     "initials": "MC",
+     "date": "January 2025",
+     "rating": 5,
+     "text": "The photos undersell the light. We spent most of the trip on the porch doing nothing at all.",
+     "demo": true
+    },
+    {
+     "id": "charleston-piazza-flat-r5",
+     "guest": "Noah Grant",
+     "initials": "NG",
+     "date": "September 2024",
+     "rating": 5,
+     "text": "Exactly as described, and quieter than we expected. We walked to dinner every night and never moved the car.",
+     "demo": true
+    },
+    {
+     "id": "charleston-piazza-flat-r6",
+     "guest": "Hannah Cole",
+     "initials": "HC",
+     "date": "November 2025",
+     "rating": 5,
+     "text": "Spotless, easy check-in, and the kitchen had everything we needed for a proper breakfast every day.",
+     "demo": true
+    },
+    {
+     "id": "charleston-piazza-flat-r7",
+     "guest": "Owen Brady",
+     "initials": "OB",
+     "date": "January 2024",
+     "rating": 5,
+     "text": "Exactly as described, and quieter than we expected. We walked to dinner every night and never moved the car.",
+     "demo": true
+    }
+   ]
+  },
+  {
+   "slug": "park-city-slope-side-condo",
+   "reviews": [
+    {
+     "id": "park-city-slope-side-condo-r0",
+     "guest": "Priya Raman",
+     "initials": "PR",
+     "date": "June 2025",
+     "rating": 4,
+     "text": "Lovely house and a thoughtful host. Only note is the road in, take it slow after dark.",
+     "demo": true
+    },
+    {
+     "id": "park-city-slope-side-condo-r1",
+     "guest": "Priya Raman",
+     "initials": "PR",
+     "date": "May 2024",
+     "rating": 4,
+     "text": "Lovely house and a thoughtful host. Only note is the road in, take it slow after dark.",
+     "demo": true
+    },
+    {
+     "id": "park-city-slope-side-condo-r2",
+     "guest": "Noah Grant",
+     "initials": "NG",
+     "date": "September 2024",
+     "rating": 5,
+     "text": "Booked it for a work week and ended up staying an extra two days. The desk and the wifi both hold up.",
+     "demo": true
+    },
+    {
+     "id": "park-city-slope-side-condo-r3",
+     "guest": "Diego Marín",
+     "initials": "DM",
+     "date": "September 2024",
+     "rating": 5,
+     "text": "The photos undersell the light. We spent most of the trip on the porch doing nothing at all.",
+     "demo": true
+    },
+    {
+     "id": "park-city-slope-side-condo-r4",
+     "guest": "Diego Marín",
+     "initials": "DM",
+     "date": "May 2024",
+     "rating": 4,
+     "text": "Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.",
+     "demo": true
+    },
+    {
+     "id": "park-city-slope-side-condo-r5",
+     "guest": "Elliot Jones",
+     "initials": "EJ",
+     "date": "May 2024",
+     "rating": 5,
+     "text": "Booked it for a work week and ended up staying an extra two days. The desk and the wifi both hold up.",
+     "demo": true
+    },
+    {
+     "id": "park-city-slope-side-condo-r6",
+     "guest": "Maya Chen",
+     "initials": "MC",
+     "date": "May 2024",
+     "rating": 5,
+     "text": "Booked it for a work week and ended up staying an extra two days. The desk and the wifi both hold up.",
+     "demo": true
+    },
+    {
+     "id": "park-city-slope-side-condo-r7",
+     "guest": "Diego Marín",
+     "initials": "DM",
+     "date": "January 2025",
+     "rating": 5,
+     "text": "Exactly as described, and quieter than we expected. We walked to dinner every night and never moved the car.",
+     "demo": true
+    }
+   ]
+  },
+  {
+   "slug": "stowe-maple-cabin",
+   "reviews": [
+    {
+     "id": "stowe-maple-cabin-r0",
+     "guest": "Maya Chen",
+     "initials": "MC",
+     "date": "June 2025",
+     "rating": 4,
+     "text": "Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.",
+     "demo": true
+    },
+    {
+     "id": "stowe-maple-cabin-r1",
+     "guest": "Diego Marín",
+     "initials": "DM",
+     "date": "May 2024",
+     "rating": 5,
+     "text": "Spotless, easy check-in, and the kitchen had everything we needed for a proper breakfast every day.",
+     "demo": true
+    },
+    {
+     "id": "stowe-maple-cabin-r2",
+     "guest": "Sarah Whitfield",
+     "initials": "SW",
+     "date": "March 2025",
+     "rating": 5,
+     "text": "Spotless, easy check-in, and the kitchen had everything we needed for a proper breakfast every day.",
+     "demo": true
+    },
+    {
+     "id": "stowe-maple-cabin-r3",
+     "guest": "Maya Chen",
+     "initials": "MC",
+     "date": "June 2025",
+     "rating": 5,
+     "text": "Spotless, easy check-in, and the kitchen had everything we needed for a proper breakfast every day.",
+     "demo": true
+    },
+    {
+     "id": "stowe-maple-cabin-r4",
+     "guest": "Chris Patel",
+     "initials": "CP",
+     "date": "May 2024",
+     "rating": 4,
+     "text": "Lovely house and a thoughtful host. Only note is the road in, take it slow after dark.",
+     "demo": true
+    },
+    {
+     "id": "stowe-maple-cabin-r5",
+     "guest": "Diego Marín",
+     "initials": "DM",
+     "date": "May 2024",
+     "rating": 5,
+     "text": "The photos undersell the light. We spent most of the trip on the porch doing nothing at all.",
+     "demo": true
+    },
+    {
+     "id": "stowe-maple-cabin-r6",
+     "guest": "Hannah Cole",
+     "initials": "HC",
+     "date": "February 2024",
+     "rating": 5,
+     "text": "The photos undersell the light. We spent most of the trip on the porch doing nothing at all.",
+     "demo": true
+    },
+    {
+     "id": "stowe-maple-cabin-r7",
+     "guest": "Owen Brady",
+     "initials": "OB",
+     "date": "March 2024",
+     "rating": 5,
+     "text": "Spotless, easy check-in, and the kitchen had everything we needed for a proper breakfast every day.",
+     "demo": true
+    }
+   ]
+  },
+  {
+   "slug": "marfa-desert-studio",
+   "reviews": [
+    {
+     "id": "marfa-desert-studio-r0",
+     "guest": "Priya Raman",
+     "initials": "PR",
+     "date": "August 2024",
+     "rating": 5,
+     "text": "Exactly as described, and quieter than we expected. We walked to dinner every night and never moved the car.",
+     "demo": true
+    },
+    {
+     "id": "marfa-desert-studio-r1",
+     "guest": "Elliot Jones",
+     "initials": "EJ",
+     "date": "January 2024",
+     "rating": 5,
+     "text": "Exactly as described, and quieter than we expected. We walked to dinner every night and never moved the car.",
+     "demo": true
+    },
+    {
+     "id": "marfa-desert-studio-r2",
+     "guest": "Chris Patel",
+     "initials": "CP",
+     "date": "June 2024",
+     "rating": 5,
+     "text": "Exactly as described, and quieter than we expected. We walked to dinner every night and never moved the car.",
+     "demo": true
+    },
+    {
+     "id": "marfa-desert-studio-r3",
+     "guest": "Maya Chen",
+     "initials": "MC",
+     "date": "June 2024",
+     "rating": 5,
+     "text": "Exactly as described, and quieter than we expected. We walked to dinner every night and never moved the car.",
+     "demo": true
+    },
+    {
+     "id": "marfa-desert-studio-r4",
+     "guest": "Sarah Whitfield",
+     "initials": "SW",
+     "date": "November 2024",
+     "rating": 4,
+     "text": "Great for our group of six. Bathrooms are on the small side but the living space more than makes up for it.",
+     "demo": true
+    },
+    {
+     "id": "marfa-desert-studio-r5",
+     "guest": "Hannah Cole",
+     "initials": "HC",
+     "date": "April 2024",
+     "rating": 5,
+     "text": "The photos undersell the light. We spent most of the trip on the porch doing nothing at all.",
+     "demo": true
+    },
+    {
+     "id": "marfa-desert-studio-r6",
+     "guest": "Chris Patel",
+     "initials": "CP",
+     "date": "October 2025",
+     "rating": 5,
+     "text": "Exactly as described, and quieter than we expected. We walked to dinner every night and never moved the car.",
+     "demo": true
+    },
+    {
+     "id": "marfa-desert-studio-r7",
+     "guest": "Owen Brady",
+     "initials": "OB",
+     "date": "February 2025",
+     "rating": 5,
+     "text": "Booked it for a work week and ended up staying an extra two days. The desk and the wifi both hold up.",
+     "demo": true
+    }
+   ]
+  }
+ ],
+ "amenities": [
+  {
+   "id": "wifi",
+   "label": "Fast wifi",
+   "icon": "wifi",
+   "group": "essentials"
+  },
+  {
+   "id": "kitchen",
+   "label": "Full kitchen",
+   "icon": "kitchen",
+   "group": "essentials"
+  },
+  {
+   "id": "heating",
+   "label": "Heating",
+   "icon": "heating",
+   "group": "essentials"
+  },
+  {
+   "id": "air-conditioning",
+   "label": "Air conditioning",
+   "icon": "ac",
+   "group": "essentials"
+  },
+  {
+   "id": "washers",
+   "label": "Washer and dryer",
+   "icon": "washer",
+   "group": "essentials"
+  },
+  {
+   "id": "workspace",
+   "label": "Dedicated workspace",
+   "icon": "desk",
+   "group": "essentials"
+  },
+  {
+   "id": "fireplace",
+   "label": "Fireplace",
+   "icon": "fire",
+   "group": "features"
+  },
+  {
+   "id": "hot-tub",
+   "label": "Hot tub",
+   "icon": "tub",
+   "group": "features"
+  },
+  {
+   "id": "pool",
+   "label": "Pool",
+   "icon": "pool",
+   "group": "features"
+  },
+  {
+   "id": "beach-access",
+   "label": "Beach access",
+   "icon": "beach",
+   "group": "features"
+  },
+  {
+   "id": "mountain-view",
+   "label": "Mountain view",
+   "icon": "mountain",
+   "group": "features"
+  },
+  {
+   "id": "city-view",
+   "label": "City view",
+   "icon": "city",
+   "group": "features"
+  },
+  {
+   "id": "garden",
+   "label": "Garden",
+   "icon": "garden",
+   "group": "features"
+  },
+  {
+   "id": "free-parking",
+   "label": "Free parking",
+   "icon": "parking",
+   "group": "features"
+  },
+  {
+   "id": "bbq",
+   "label": "BBQ grill",
+   "icon": "bbq",
+   "group": "features"
+  },
+  {
+   "id": "fire-pit",
+   "label": "Fire pit",
+   "icon": "firepit",
+   "group": "features"
+  },
+  {
+   "id": "outdoor-shower",
+   "label": "Outdoor shower",
+   "icon": "shower",
+   "group": "features"
+  },
+  {
+   "id": "tv",
+   "label": "TV",
+   "icon": "tv",
+   "group": "features"
+  },
+  {
+   "id": "elevator",
+   "label": "Elevator",
+   "icon": "elevator",
+   "group": "features"
+  },
+  {
+   "id": "gym",
+   "label": "Gym",
+   "icon": "gym",
+   "group": "features"
+  },
+  {
+   "id": "smoke-alarm",
+   "label": "Smoke alarm",
+   "icon": "smoke",
+   "group": "safety"
+  },
+  {
+   "id": "co-alarm",
+   "label": "Carbon monoxide alarm",
+   "icon": "co",
+   "group": "safety"
+  },
+  {
+   "id": "first-aid",
+   "label": "First aid kit",
+   "icon": "aid",
+   "group": "safety"
+  }
+ ],
+ "faqs": [
+  {
+   "q": "What is StayNest?",
+   "a": "StayNest is a marketplace for vacation rentals across the United States. We list houses, apartments, cabins, villas and beach houses, and handle the booking from search through confirmation."
+  },
+  {
+   "q": "How much does it cost to book?",
+   "a": "You pay the nightly rate for each night of your stay, a one-off cleaning fee set by the host, and our platform fee. Any applicable tax is included in the total shown before you pay."
+  },
+  {
+   "q": "When do I get the exact address?",
+   "a": "The exact address and check-in instructions are released once a booking is confirmed. Until then, listings show an approximate location and a map of the surrounding area."
+  },
+  {
+   "q": "Can I change or cancel a booking?",
+   "a": "Cancellation terms are set per stay and shown on the listing before you book. Free cancellation is available on most stays up to a set number of days before check-in."
+  },
+  {
+   "q": "What if something is wrong when I arrive?",
+   "a": "Contact the host first through your booking, since most issues are solved fastest that way. If that does not resolve it, our support team will step in and help."
+  },
+  {
+   "q": "Is this a real booking platform yet?",
+   "a": "Not yet. This is a demonstration build: checkout and payment are simulated, and the listings are fictional demo content created for the project. No payment is taken and no booking is real."
+  }
+ ],
+ "testimonials": [
+  {
+   "name": "Nadia R.",
+   "location": "Chicago, IL",
+   "text": "We booked a cabin outside Asheville on a Thursday and were in it by Saturday. The price it showed was the price we paid.",
+   "rating": 5
+  },
+  {
+   "name": "Tom & Priya",
+   "location": "Austin, TX",
+   "text": "Third stay through StayNest this year. The houses are described honestly, which sounds like a low bar until you use other sites.",
+   "rating": 5
+  },
+  {
+   "name": "Ellis M.",
+   "location": "Brooklyn, NY",
+   "text": "Filtering by real things like bedrooms and a workspace made the shortlist obvious. No surprises at checkout.",
+   "rating": 5
+  },
+  {
+   "name": "Marco D.",
+   "location": "Seattle, WA",
+   "text": "Asked the host a question at 9pm and had an answer in twenty minutes. The place was even better than the photos.",
+   "rating": 5
+  }
+ ],
+ "dashboard": {
+  "accounts": [
+   {
+    "id": "acc_ada",
+    "name": "Ada Lovelace",
+    "email": "guest@staynest.demo",
+    "phone": "+1 (415) 555-0142",
+    "initials": "AL",
+    "avatarTone": "coral",
+    "verified": true,
+    "joined": "2024-03-11",
+    "mode": "traveling",
+    "host": {
+     "status": "approved",
+     "submittedAt": "2026-07-12T10:15:00.000Z",
+     "decidedAt": "2026-07-19T10:15:00.000Z",
+     "rejectionReason": null,
+     "reviewedBy": "StayNest host review"
+    },
+    "hostProfile": {
+     "displayName": "Ada",
+     "about": "Weekend farmer, slow traveller, and a host who leaves good coffee in the kitchen.",
+     "contactEmail": "ada.hosting@staynest.demo",
+     "phone": "+1 (415) 555-0142",
+     "businessName": "Lovelace Cottages",
+     "businessType": "individual",
+     "address": {
+      "line1": "18 Orchard Lane",
+      "city": "Hudson",
+      "state": "New York",
+      "zip": "12534"
+     },
+     "payout": {
+      "status": "connected",
+      "method": "Bank transfer",
+      "holder": "Ada Lovelace",
+      "last4": "4417",
+      "schedule": "Weekly, Fridays"
+     },
+     "rulesAccepted": true
+    },
+    "notifications": {
+     "emailBookings": true,
+     "emailMessages": true,
+     "emailMarketing": false,
+     "pushBookings": true,
+     "pushMessages": true
+    }
+   },
+   {
+    "id": "acc_marisol",
+    "name": "Marisol Vega",
+    "email": "host@staynest.demo",
+    "phone": "+1 (805) 555-0199",
+    "initials": "MV",
+    "avatarTone": "sage",
+    "verified": true,
+    "joined": "2023-07-02",
+    "mode": "hosting",
+    "host": {
+     "status": "approved",
+     "submittedAt": "2025-11-04T10:15:00.000Z",
+     "decidedAt": "2025-11-09T10:15:00.000Z",
+     "rejectionReason": null,
+     "reviewedBy": "StayNest host review"
+    },
+    "hostProfile": {
+     "displayName": "Marisol",
+     "about": "Coastal cabins and desert villas, run by our family since 2019.",
+     "contactEmail": "marisol@staynest.demo",
+     "phone": "+1 (805) 555-0199",
+     "businessName": "Vega Stays LLC",
+     "businessType": "company",
+     "address": {
+      "line1": "900 Cliff Road",
+      "city": "Big Sur",
+      "state": "California",
+      "zip": "93920"
+     },
+     "payout": {
+      "status": "connected",
+      "method": "Bank transfer",
+      "holder": "Vega Stays LLC",
+      "last4": "9082",
+      "schedule": "Weekly, Fridays"
+     },
+     "rulesAccepted": true
+    },
+    "notifications": {
+     "emailBookings": true,
+     "emailMessages": true,
+     "emailMarketing": true,
+     "pushBookings": false,
+     "pushMessages": true
+    }
+   }
+  ],
+  "listings": [
+   {
+    "id": "lst_hudson-valley-farmhouse",
+    "hostId": "acc_ada",
+    "slug": "hudson-valley-farmhouse",
+    "title": "Hudson Valley Farmhouse",
+    "type": "house",
+    "description": "Four bedrooms upstairs, all with window seats, and a kitchen that was extended in 2019 with a long table for eight.\n\nApple trees in the orchard, a rowboat on the pond, and a fire pit with a stack of seasoned wood.\n\nTen minutes to Rhinebeck for dinner, twenty to the train if you are coming up from the city.",
+    "city": "Rhinebeck",
+    "state": "New York",
+    "stateCode": "NY",
+    "addressLine": "48 Orchard Lane",
+    "zip": "00000",
+    "lat": 41.9268,
+    "lng": -73.9126,
+    "guests": 8,
+    "bedrooms": 4,
+    "beds": 5,
+    "baths": 3,
+    "amenities": [
+     "wifi",
+     "kitchen",
+     "heating",
+     "workspace",
+     "smoke-alarm",
+     "co-alarm",
+     "first-aid",
+     "fireplace",
+     "free-parking",
+     "bbq",
+     "washers"
+    ],
+    "houseRules": [
+     "Check-in after 4:00 PM, check-out by 11:00 AM",
+     "No parties or events",
+     "No smoking indoors",
+     "Pets welcome on request for select stays",
+     "Quiet hours 10:00 PM to 8:00 AM"
+    ],
+    "photos": [
+     "https://picsum.photos/seed/staynest-hudson-valley-farmhouse-a/1500/1100",
+     "https://picsum.photos/seed/staynest-hudson-valley-farmhouse-b/1500/1100",
+     "https://picsum.photos/seed/staynest-hudson-valley-farmhouse-c/1500/1100",
+     "https://picsum.photos/seed/staynest-hudson-valley-farmhouse-d/1500/1100",
+     "https://picsum.photos/seed/staynest-hudson-valley-farmhouse-e/1500/1100"
+    ],
+    "coverIndex": 0,
+    "pricePerNight": 275,
+    "cleaningFee": 135,
+    "minStay": 2,
+    "policy": "moderate",
+    "blocked": [
+     "2026-12-19",
+     "2026-12-20",
+     "2026-12-21",
+     "2026-12-22",
+     "2026-12-23",
+     "2027-01-26",
+     "2027-01-27",
+     "2027-01-28"
+    ],
+    "status": "published",
+    "rejectionReason": null,
+    "submittedAt": null,
+    "publishedAt": "2026-07-22T10:15:00.000Z",
+    "updatedAt": "2026-07-22T10:15:00.000Z"
+   },
+   {
+    "id": "lst_boulder-creek-house",
+    "hostId": "acc_ada",
+    "slug": "boulder-creek-house",
+    "title": "Boulder Creek House",
+    "type": "house",
+    "description": "The creek runs along the back of the property and you can hear it from every bedroom with the windows open.\n\nThere is a real workshop in the garage: stand pump, tools, and a hose for washing bikes after the trails.\n\nDowntown is a twenty minute walk along the path, or four minutes on a bike.",
+    "city": "Boulder",
+    "state": "Colorado",
+    "stateCode": "CO",
+    "addressLine": "48 Orchard Lane",
+    "zip": "00000",
+    "lat": 40.015,
+    "lng": -105.2705,
+    "guests": 6,
+    "bedrooms": 3,
+    "beds": 4,
+    "baths": 2,
+    "amenities": [
+     "wifi",
+     "kitchen",
+     "heating",
+     "workspace",
+     "smoke-alarm",
+     "co-alarm",
+     "first-aid",
+     "fireplace",
+     "free-parking",
+     "bbq",
+     "washers"
+    ],
+    "houseRules": [
+     "Check-in after 4:00 PM, check-out by 11:00 AM",
+     "No parties or events",
+     "No smoking indoors",
+     "Pets welcome on request for select stays",
+     "Quiet hours 10:00 PM to 8:00 AM"
+    ],
+    "photos": [
+     "https://picsum.photos/seed/staynest-boulder-creek-house-a/1500/1100",
+     "https://picsum.photos/seed/staynest-boulder-creek-house-b/1500/1100",
+     "https://picsum.photos/seed/staynest-boulder-creek-house-c/1500/1100",
+     "https://picsum.photos/seed/staynest-boulder-creek-house-d/1500/1100",
+     "https://picsum.photos/seed/staynest-boulder-creek-house-e/1500/1100"
+    ],
+    "coverIndex": 0,
+    "pricePerNight": 310,
+    "cleaningFee": 150,
+    "minStay": 2,
+    "policy": "moderate",
+    "blocked": [
+     "2026-12-19",
+     "2026-12-20",
+     "2026-12-21",
+     "2027-01-06",
+     "2027-01-07",
+     "2027-01-08",
+     "2027-02-18",
+     "2027-02-19",
+     "2027-02-20",
+     "2027-02-21"
+    ],
+    "status": "published",
+    "rejectionReason": null,
+    "submittedAt": null,
+    "publishedAt": "2026-09-05T10:15:00.000Z",
+    "updatedAt": "2026-09-05T10:15:00.000Z"
+   },
+   {
+    "id": "lst_tahoe-ridge-cabin",
+    "hostId": "acc_ada",
+    "slug": "tahoe-ridge-cabin",
+    "title": "Tahoe Ridge Cabin",
+    "type": "cabin",
+    "description": "Built in 1974 and renovated in 2021, so it has the bones of an old ski cabin and none of the draft.\n\nUpstairs is one open room with a wood stove and a wall of windows. The bunk room sleeps four and is genuinely popular with kids.\n\nHot tub on the lower deck, cleared after every snowfall.",
+    "city": "South Lake Tahoe",
+    "state": "California",
+    "stateCode": "CA",
+    "addressLine": "48 Orchard Lane",
+    "zip": "00000",
+    "lat": 38.9399,
+    "lng": -119.9772,
+    "guests": 6,
+    "bedrooms": 3,
+    "beds": 4,
+    "baths": 2,
+    "amenities": [
+     "wifi",
+     "kitchen",
+     "heating",
+     "workspace",
+     "smoke-alarm",
+     "co-alarm",
+     "first-aid",
+     "fireplace",
+     "free-parking",
+     "mountain-view",
+     "washers"
+    ],
+    "houseRules": [
+     "Check-in after 4:00 PM, check-out by 11:00 AM",
+     "No parties or events",
+     "No smoking indoors",
+     "Pets welcome on request for select stays",
+     "Quiet hours 10:00 PM to 8:00 AM"
+    ],
+    "photos": [
+     "https://picsum.photos/seed/staynest-tahoe-ridge-cabin-a/1500/1100",
+     "https://picsum.photos/seed/staynest-tahoe-ridge-cabin-b/1500/1100",
+     "https://picsum.photos/seed/staynest-tahoe-ridge-cabin-c/1500/1100",
+     "https://picsum.photos/seed/staynest-tahoe-ridge-cabin-d/1500/1100",
+     "https://picsum.photos/seed/staynest-tahoe-ridge-cabin-e/1500/1100"
+    ],
+    "coverIndex": 0,
+    "pricePerNight": 290,
+    "cleaningFee": 140,
+    "minStay": 2,
+    "policy": "moderate",
+    "blocked": [
+     "2027-02-21",
+     "2027-02-22",
+     "2027-02-23",
+     "2027-02-24"
+    ],
+    "status": "pending",
+    "rejectionReason": null,
+    "submittedAt": "2026-12-07T10:15:00.000Z",
+    "publishedAt": null,
+    "updatedAt": "2026-12-07T10:15:00.000Z"
+   },
+   {
+    "id": "lst_charleston-piazza-flat",
+    "hostId": "acc_ada",
+    "slug": "charleston-piazza-flat",
+    "title": "Piazza Flat",
+    "type": "apartment",
+    "description": "The piazza is yours alone and faces east, so it is the coolest spot on the street by four in the afternoon.\n\nWalk to the market in four minutes, to the water in fifteen. Most guests leave the car parked all week.\n\nKitchen is small but well equipped, with a proper coffee ritual supplied.",
+    "city": "Charleston",
+    "state": "South Carolina",
+    "stateCode": "SC",
+    "addressLine": "48 Orchard Lane",
+    "zip": "00000",
+    "lat": 32.7765,
+    "lng": -79.9311,
+    "guests": 4,
+    "bedrooms": 2,
+    "beds": 2,
+    "baths": 1,
+    "amenities": [
+     "wifi",
+     "kitchen",
+     "heating",
+     "workspace",
+     "smoke-alarm",
+     "co-alarm",
+     "first-aid",
+     "elevator",
+     "air-conditioning",
+     "tv",
+     "gym"
+    ],
+    "houseRules": [
+     "Check-in after 4:00 PM, check-out by 11:00 AM",
+     "No parties or events",
+     "No smoking",
+     "Pets welcome on request for select stays",
+     "Quiet hours 10:00 PM to 8:00 AM"
+    ],
+    "photos": [
+     "https://picsum.photos/seed/staynest-charleston-piazza-flat-a/1500/1100",
+     "https://picsum.photos/seed/staynest-charleston-piazza-flat-b/1500/1100",
+     "https://picsum.photos/seed/staynest-charleston-piazza-flat-c/1500/1100",
+     "https://picsum.photos/seed/staynest-charleston-piazza-flat-d/1500/1100",
+     "https://picsum.photos/seed/staynest-charleston-piazza-flat-e/1500/1100"
+    ],
+    "coverIndex": 0,
+    "pricePerNight": 250,
+    "cleaningFee": 110,
+    "minStay": 2,
+    "policy": "moderate",
+    "blocked": [
+     "2026-12-21",
+     "2026-12-22",
+     "2026-12-23",
+     "2026-12-24",
+     "2026-12-25",
+     "2027-02-19",
+     "2027-02-20",
+     "2027-02-21",
+     "2027-02-22",
+     "2027-02-23",
+     "2027-03-14",
+     "2027-03-15",
+     "2027-03-16",
+     "2027-03-17"
+    ],
+    "status": "draft",
+    "rejectionReason": null,
+    "submittedAt": null,
+    "publishedAt": null,
+    "updatedAt": "2026-12-06T10:15:00.000Z"
+   },
+   {
+    "id": "lst_marfa-desert-studio",
+    "hostId": "acc_ada",
+    "slug": "marfa-desert-studio",
+    "title": "Marfa Light Studio",
+    "type": "villa",
+    "description": "One big studio room with a sleeping end and a sitting end, plus a small second bedroom off the courtyard.\n\nThe deck faces east for sunrise and is far enough from town that the sky is genuinely dark.\n\nRecords, books, and a very slow coffee routine are provided. Ask about the light watch nights.",
+    "city": "Marfa",
+    "state": "Texas",
+    "stateCode": "TX",
+    "addressLine": "48 Orchard Lane",
+    "zip": "00000",
+    "lat": 30.3095,
+    "lng": -104.0207,
+    "guests": 3,
+    "bedrooms": 2,
+    "beds": 2,
+    "baths": 1,
+    "amenities": [
+     "wifi",
+     "kitchen",
+     "heating",
+     "workspace",
+     "smoke-alarm",
+     "co-alarm",
+     "first-aid",
+     "air-conditioning",
+     "outdoor-shower",
+     "fire-pit"
+    ],
+    "houseRules": [
+     "Check-in after 4:00 PM, check-out by 11:00 AM",
+     "No parties or events",
+     "No smoking",
+     "Pets welcome on request for select stays",
+     "Quiet hours 10:00 PM to 8:00 AM"
+    ],
+    "photos": [
+     "https://picsum.photos/seed/staynest-marfa-desert-studio-a/1500/1100",
+     "https://picsum.photos/seed/staynest-marfa-desert-studio-b/1500/1100",
+     "https://picsum.photos/seed/staynest-marfa-desert-studio-c/1500/1100",
+     "https://picsum.photos/seed/staynest-marfa-desert-studio-d/1500/1100",
+     "https://picsum.photos/seed/staynest-marfa-desert-studio-e/1500/1100"
+    ],
+    "coverIndex": 0,
+    "pricePerNight": 265,
+    "cleaningFee": 120,
+    "minStay": 2,
+    "policy": "moderate",
+    "blocked": [
+     "2026-12-18",
+     "2026-12-19",
+     "2027-01-29",
+     "2027-01-30",
+     "2027-01-31"
+    ],
+    "status": "rejected",
+    "rejectionReason": "Photos are too dark to judge the space, and the description does not mention that the studio shares a driveway with the main house.",
+    "submittedAt": "2026-11-23T10:15:00.000Z",
+    "publishedAt": null,
+    "updatedAt": "2026-11-23T10:15:00.000Z"
+   }
+  ],
+  "reservations": [
+   {
+    "code": "SN-CABIN18",
+    "listingId": "lst_cypress-point-cabin",
+    "propertySlug": "cypress-point-cabin",
+    "propertyTitle": "Cypress Point Cabin",
+    "propertyPhoto": "https://picsum.photos/seed/staynest-cypress-point-cabin-a/1500/1100",
+    "city": "Big Sur",
+    "state": "California",
+    "addressLine": "128 Big Sur Ridge Road",
+    "checkIn": "2026-12-27",
+    "checkOut": "2026-12-31",
+    "guests": 2,
+    "guestId": "acc_ada",
+    "guestName": "Ada Lovelace",
+    "guestEmail": "guest@staynest.demo",
+    "hostId": "acc_marisol",
+    "hostName": "Marisol Vega",
+    "breakdown": {
+     "nights": 4,
+     "nightly": 1680,
+     "cleaning": 180,
+     "platform": 151,
+     "tax": 171,
+     "total": 2182
+    },
+    "payout": {
+     "gross": 1860,
+     "platformFee": 151,
+     "net": 1709
+    },
+    "status": "upcoming",
+    "paymentStatus": "paid",
+    "policy": "moderate",
+    "createdAt": "2026-12-15T14:15:00.000Z",
+    "reference": "SN-CABIN18"
+   },
+   {
+    "code": "SN-DESRT42",
+    "listingId": "lst_joshua-tree-desert-villa",
+    "propertySlug": "joshua-tree-desert-villa",
+    "propertyTitle": "Joshua Tree Desert Villa",
+    "propertyPhoto": "https://picsum.photos/seed/staynest-joshua-tree-desert-villa-a/1500/1100",
+    "city": "Joshua Tree",
+    "state": "California",
+    "addressLine": "128 Joshua Tree Ridge Road",
+    "checkIn": "2027-01-24",
+    "checkOut": "2027-01-27",
+    "guests": 4,
+    "guestId": "acc_ada",
+    "guestName": "Ada Lovelace",
+    "guestEmail": "guest@staynest.demo",
+    "hostId": "acc_marisol",
+    "hostName": "Marisol Vega",
+    "breakdown": {
+     "nights": 3,
+     "nightly": 1440,
+     "cleaning": 200,
+     "platform": 130,
+     "tax": 150,
+     "total": 1920
+    },
+    "payout": {
+     "gross": 1640,
+     "platformFee": 130,
+     "net": 1510
+    },
+    "status": "upcoming",
+    "paymentStatus": "paid",
+    "policy": "moderate",
+    "createdAt": "2027-01-12T14:15:00.000Z",
+    "reference": "SN-DESRT42"
+   },
+   {
+    "code": "SN-SAVAN3",
+    "listingId": "lst_savannah-forsyth-flat",
+    "propertySlug": "savannah-forsyth-flat",
+    "propertyTitle": "Forsyth Flat",
+    "propertyPhoto": "https://picsum.photos/seed/staynest-savannah-forsyth-flat-a/1500/1100",
+    "city": "Savannah",
+    "state": "Georgia",
+    "addressLine": "128 Savannah Ridge Road",
+    "checkIn": "2026-11-01",
+    "checkOut": "2026-11-04",
+    "guests": 2,
+    "guestId": "acc_ada",
+    "guestName": "Ada Lovelace",
+    "guestEmail": "guest@staynest.demo",
+    "hostId": "acc_marisol",
+    "hostName": "Marisol Vega",
+    "breakdown": {
+     "nights": 3,
+     "nightly": 705,
+     "cleaning": 105,
+     "platform": 63,
+     "tax": 74,
+     "total": 947
+    },
+    "payout": {
+     "gross": 810,
+     "platformFee": 63,
+     "net": 747
+    },
+    "status": "completed",
+    "paymentStatus": "paid",
+    "policy": "moderate",
+    "createdAt": "2026-10-20T14:15:00.000Z",
+    "reviewId": "rev_SN-SAVAN3",
+    "reference": "SN-SAVAN3"
+   },
+   {
+    "code": "SN-BLURDG7",
+    "listingId": "lst_asheville-blue-ridge-cabin",
+    "propertySlug": "asheville-blue-ridge-cabin",
+    "propertyTitle": "Blue Ridge Frame",
+    "propertyPhoto": "https://picsum.photos/seed/staynest-asheville-blue-ridge-cabin-a/1500/1100",
+    "city": "Asheville",
+    "state": "North Carolina",
+    "addressLine": "128 Asheville Ridge Road",
+    "checkIn": "2026-09-22",
+    "checkOut": "2026-09-27",
+    "guests": 3,
+    "guestId": "acc_ada",
+    "guestName": "Ada Lovelace",
+    "guestEmail": "guest@staynest.demo",
+    "hostId": "acc_marisol",
+    "hostName": "Marisol Vega",
+    "breakdown": {
+     "nights": 5,
+     "nightly": 1300,
+     "cleaning": 125,
+     "platform": 117,
+     "tax": 131,
+     "total": 1673
+    },
+    "payout": {
+     "gross": 1425,
+     "platformFee": 117,
+     "net": 1308
+    },
+    "status": "completed",
+    "paymentStatus": "paid",
+    "policy": "moderate",
+    "createdAt": "2026-09-10T14:15:00.000Z",
+    "reference": "SN-BLURDG7"
+   },
+   {
+    "code": "SN-MAPLE5",
+    "listingId": "lst_stowe-maple-cabin",
+    "propertySlug": "stowe-maple-cabin",
+    "propertyTitle": "Maple Run Cabin",
+    "propertyPhoto": "https://picsum.photos/seed/staynest-stowe-maple-cabin-a/1500/1100",
+    "city": "Stowe",
+    "state": "Vermont",
+    "addressLine": "128 Stowe Ridge Road",
+    "checkIn": "2026-11-28",
+    "checkOut": "2026-12-02",
+    "guests": 2,
+    "guestId": "acc_ada",
+    "guestName": "Ada Lovelace",
+    "guestEmail": "guest@staynest.demo",
+    "hostId": "acc_marisol",
+    "hostName": "Marisol Vega",
+    "breakdown": {
+     "nights": 4,
+     "nightly": 920,
+     "cleaning": 115,
+     "platform": 83,
+     "tax": 95,
+     "total": 1213
+    },
+    "payout": {
+     "gross": 1035,
+     "platformFee": 83,
+     "net": 952
+    },
+    "status": "canceled",
+    "paymentStatus": "refunded",
+    "policy": "moderate",
+    "createdAt": "2026-11-16T14:15:00.000Z",
+    "canceledAt": "2026-11-25T09:15:00.000Z",
+    "refundAmount": 410,
+    "reference": "SN-MAPLE5"
+   },
+   {
+    "code": "SN-HOST11",
+    "listingId": "lst_hudson-valley-farmhouse",
+    "propertySlug": "hudson-valley-farmhouse",
+    "propertyTitle": "Hudson Valley Farmhouse",
+    "propertyPhoto": "https://picsum.photos/seed/staynest-hudson-valley-farmhouse-a/1500/1100",
+    "city": "Rhinebeck",
+    "state": "New York",
+    "addressLine": "128 Rhinebeck Ridge Road",
+    "checkIn": "2026-12-15",
+    "checkOut": "2026-12-18",
+    "guests": 4,
+    "guestId": "acc_elena",
+    "guestName": "Elena Ruiz",
+    "guestEmail": "elena@example.com",
+    "hostId": "acc_ada",
+    "hostName": "Ada Lovelace",
+    "breakdown": {
+     "nights": 3,
+     "nightly": 825,
+     "cleaning": 135,
+     "platform": 74,
+     "tax": 88,
+     "total": 1122
+    },
+    "payout": {
+     "gross": 960,
+     "platformFee": 74,
+     "net": 886
+    },
+    "status": "upcoming",
+    "paymentStatus": "paid",
+    "policy": "moderate",
+    "createdAt": "2026-12-03T14:15:00.000Z",
+    "reference": "SN-HOST11"
+   },
+   {
+    "code": "SN-HOST12",
+    "listingId": "lst_boulder-creek-house",
+    "propertySlug": "boulder-creek-house",
+    "propertyTitle": "Boulder Creek House",
+    "propertyPhoto": "https://picsum.photos/seed/staynest-boulder-creek-house-a/1500/1100",
+    "city": "Boulder",
+    "state": "Colorado",
+    "addressLine": "128 Boulder Ridge Road",
+    "checkIn": "2026-12-30",
+    "checkOut": "2027-01-01",
+    "guests": 2,
+    "guestId": "acc_tom",
+    "guestName": "Tom Becker",
+    "guestEmail": "tom@example.com",
+    "hostId": "acc_ada",
+    "hostName": "Ada Lovelace",
+    "breakdown": {
+     "nights": 2,
+     "nightly": 620,
+     "cleaning": 150,
+     "platform": 56,
+     "tax": 70,
+     "total": 896
+    },
+    "payout": {
+     "gross": 770,
+     "platformFee": 56,
+     "net": 714
+    },
+    "status": "upcoming",
+    "paymentStatus": "paid",
+    "policy": "moderate",
+    "createdAt": "2026-12-18T14:15:00.000Z",
+    "reference": "SN-HOST12"
+   },
+   {
+    "code": "SN-HOST09",
+    "listingId": "lst_hudson-valley-farmhouse",
+    "propertySlug": "hudson-valley-farmhouse",
+    "propertyTitle": "Hudson Valley Farmhouse",
+    "propertyPhoto": "https://picsum.photos/seed/staynest-hudson-valley-farmhouse-a/1500/1100",
+    "city": "Rhinebeck",
+    "state": "New York",
+    "addressLine": "128 Rhinebeck Ridge Road",
+    "checkIn": "2026-11-15",
+    "checkOut": "2026-11-19",
+    "guests": 2,
+    "guestId": "acc_priya",
+    "guestName": "Priya Nair",
+    "guestEmail": "priya@example.com",
+    "hostId": "acc_ada",
+    "hostName": "Ada Lovelace",
+    "breakdown": {
+     "nights": 4,
+     "nightly": 1100,
+     "cleaning": 135,
+     "platform": 99,
+     "tax": 113,
+     "total": 1447
+    },
+    "payout": {
+     "gross": 1235,
+     "platformFee": 99,
+     "net": 1136
+    },
+    "status": "completed",
+    "paymentStatus": "paid",
+    "policy": "moderate",
+    "createdAt": "2026-11-03T14:15:00.000Z",
+    "reference": "SN-HOST09"
+   },
+   {
+    "code": "SN-HOST06",
+    "listingId": "lst_boulder-creek-house",
+    "propertySlug": "boulder-creek-house",
+    "propertyTitle": "Boulder Creek House",
+    "propertyPhoto": "https://picsum.photos/seed/staynest-boulder-creek-house-a/1500/1100",
+    "city": "Boulder",
+    "state": "Colorado",
+    "addressLine": "128 Boulder Ridge Road",
+    "checkIn": "2026-10-09",
+    "checkOut": "2026-10-12",
+    "guests": 4,
+    "guestId": "acc_elena",
+    "guestName": "Elena Ruiz",
+    "guestEmail": "elena@example.com",
+    "hostId": "acc_ada",
+    "hostName": "Ada Lovelace",
+    "breakdown": {
+     "nights": 3,
+     "nightly": 930,
+     "cleaning": 150,
+     "platform": 84,
+     "tax": 99,
+     "total": 1263
+    },
+    "payout": {
+     "gross": 1080,
+     "platformFee": 84,
+     "net": 996
+    },
+    "status": "completed",
+    "paymentStatus": "paid",
+    "policy": "moderate",
+    "createdAt": "2026-09-27T14:15:00.000Z",
+    "reference": "SN-HOST06"
+   }
+  ],
+  "conversations": [
+   {
+    "id": "cnv_cabin",
+    "reservationCode": "SN-CABIN18",
+    "listingId": "lst_cypress-point-cabin",
+    "propertyTitle": "Cypress Point Cabin",
+    "propertyPhoto": "https://picsum.photos/seed/staynest-cypress-point-cabin-a/1500/1100",
+    "guestId": "acc_ada",
+    "guestName": "Ada Lovelace",
+    "hostId": "acc_marisol",
+    "hostName": "Marisol Vega",
+    "messages": [
+     {
+      "id": "m1",
+      "from": "guest",
+      "authorName": "Ada Lovelace",
+      "body": "Hi Marisol, we are driving down from San Francisco and will probably land around 7pm. Is late check-in alright?",
+      "at": "2026-12-07T16:15:00.000Z",
+      "readByHost": true,
+      "readByGuest": true
+     },
+     {
+      "id": "m2",
+      "from": "host",
+      "authorName": "Marisol Vega",
+      "body": "Absolutely. The keypad code is sent the morning of arrival, and the porch light stays on until 10pm. There is a torch in the hall cupboard too.",
+      "at": "2026-12-07T17:15:00.000Z",
+      "readByHost": true,
+      "readByGuest": true
+     },
+     {
+      "id": "m3",
+      "from": "guest",
+      "authorName": "Ada Lovelace",
+      "body": "Perfect. One more thing, is the coffee grinder still there? I remember it from the listing photos.",
+      "at": "2026-12-08T09:15:00.000Z",
+      "readByHost": false,
+      "readByGuest": true
+     }
+    ]
+   },
+   {
+    "id": "cnv_desert",
+    "reservationCode": "SN-DESRT42",
+    "listingId": "lst_joshua-tree-desert-villa",
+    "propertyTitle": "Joshua Tree Desert Villa",
+    "propertyPhoto": "https://picsum.photos/seed/staynest-joshua-tree-desert-villa-a/1500/1100",
+    "guestId": "acc_ada",
+    "guestName": "Ada Lovelace",
+    "hostId": "acc_marisol",
+    "hostName": "Marisol Vega",
+    "messages": [
+     {
+      "id": "m1",
+      "from": "host",
+      "authorName": "Marisol Vega",
+      "body": "Your dates are confirmed. I will send the gate code a week before, and the water is delivered on Tuesdays.",
+      "at": "2026-11-30T12:15:00.000Z",
+      "readByHost": true,
+      "readByGuest": true
+     },
+     {
+      "id": "m2",
+      "from": "guest",
+      "authorName": "Ada Lovelace",
+      "body": "Thanks! Do you have a favourite trail for sunrise?",
+      "at": "2026-12-01T19:15:00.000Z",
+      "readByHost": true,
+      "readByGuest": true
+     }
+    ]
+   },
+   {
+    "id": "cnv_host11",
+    "reservationCode": "SN-HOST11",
+    "listingId": "lst_hudson-valley-farmhouse",
+    "propertyTitle": "Hudson Valley Farmhouse",
+    "propertyPhoto": "https://picsum.photos/seed/staynest-hudson-valley-farmhouse-a/1500/1100",
+    "guestId": "acc_elena",
+    "guestName": "Elena Ruiz",
+    "hostId": "acc_ada",
+    "hostName": "Ada Lovelace",
+    "messages": [
+     {
+      "id": "m1",
+      "from": "guest",
+      "authorName": "Elena Ruiz",
+      "body": "Hello! We are four adults and one toddler. Is there a travel cot, or should we bring ours?",
+      "at": "2026-12-08T20:15:00.000Z",
+      "readByHost": false,
+      "readByGuest": true
+     },
+     {
+      "id": "m2",
+      "from": "guest",
+      "authorName": "Elena Ruiz",
+      "body": "Also, we would love a late checkout on the Sunday if the calendar allows it.",
+      "at": "2026-12-09T08:15:00.000Z",
+      "readByHost": false,
+      "readByGuest": true
+     }
+    ]
+   },
+   {
+    "id": "cnv_host09",
+    "reservationCode": "SN-HOST09",
+    "listingId": "lst_hudson-valley-farmhouse",
+    "propertyTitle": "Hudson Valley Farmhouse",
+    "propertyPhoto": "https://picsum.photos/seed/staynest-hudson-valley-farmhouse-a/1500/1100",
+    "guestId": "acc_priya",
+    "guestName": "Priya Nair",
+    "hostId": "acc_ada",
+    "hostName": "Ada Lovelace",
+    "messages": [
+     {
+      "id": "m1",
+      "from": "guest",
+      "authorName": "Priya Nair",
+      "body": "We left the keys in the lockbox and stripped the beds. Thank you for a lovely week.",
+      "at": "2026-11-19T10:15:00.000Z",
+      "readByHost": true,
+      "readByGuest": true
+     },
+     {
+      "id": "m2",
+      "from": "host",
+      "authorName": "Ada Lovelace",
+      "body": "Thank you Priya, left you a review. Safe travels home.",
+      "at": "2026-11-19T11:15:00.000Z",
+      "readByHost": true,
+      "readByGuest": true
+     }
+    ]
+   }
+  ],
+  "reviews": [
+   {
+    "id": "rev_SN-SAVAN3",
+    "reservationCode": "SN-SAVAN3",
+    "listingId": "lst_savannah-forsyth-flat",
+    "propertySlug": "savannah-forsyth-flat",
+    "propertyTitle": "Forsyth Flat",
+    "guestId": "acc_ada",
+    "guestName": "Ada Lovelace",
+    "rating": 5,
+    "text": "Shaded courtyard, thick walls and a host who leaves you alone but answers in minutes. The flat is a five minute walk from Forsyth Park and you can hear the fountain at night.",
+    "at": "2026-11-06T18:15:00.000Z",
+    "hostReply": "Thank you Ada, come back any time the azaleas are out.",
+    "hostRepliedAt": "2026-11-07T08:15:00.000Z"
+   },
+   {
+    "id": "rev_SN-HOST09",
+    "reservationCode": "SN-HOST09",
+    "listingId": "lst_hudson-valley-farmhouse",
+    "propertySlug": "hudson-valley-farmhouse",
+    "propertyTitle": "Hudson Valley Farmhouse",
+    "guestId": "acc_priya",
+    "guestName": "Priya Nair",
+    "rating": 5,
+    "text": "Quiet, warm and genuinely comfortable. The kitchen is properly stocked, which is rare. We cooked every night.",
+    "at": "2026-11-20T11:15:00.000Z",
+    "hostReply": null,
+    "hostRepliedAt": null
+   },
+   {
+    "id": "rev_SN-HOST06",
+    "reservationCode": "SN-HOST06",
+    "listingId": "lst_boulder-creek-house",
+    "propertySlug": "boulder-creek-house",
+    "propertyTitle": "Boulder Creek House",
+    "guestId": "acc_elena",
+    "guestName": "Elena Ruiz",
+    "rating": 4,
+    "text": "Great base for the trails and the creek is lovely. Only note is street parking gets tight after six.",
+    "at": "2026-10-14T09:15:00.000Z",
+    "hostReply": "Fair point about parking, I now send the driveway code before arrival.",
+    "hostRepliedAt": "2026-10-15T12:15:00.000Z"
+   }
+  ],
+  "payouts": [
+   {
+    "id": "pay_1",
+    "reservationCode": "SN-HOST09",
+    "propertyTitle": "Hudson Valley Farmhouse",
+    "date": "2026-11-22",
+    "gross": 1180,
+    "platformFee": 106,
+    "refunds": 0,
+    "net": 1074,
+    "status": "completed",
+    "method": "Bank transfer •••• 4417"
+   },
+   {
+    "id": "pay_2",
+    "reservationCode": "SN-HOST06",
+    "propertyTitle": "Boulder Creek House",
+    "date": "2026-10-16",
+    "gross": 905,
+    "platformFee": 81,
+    "refunds": 0,
+    "net": 824,
+    "status": "completed",
+    "method": "Bank transfer •••• 4417"
+   },
+   {
+    "id": "pay_3",
+    "reservationCode": "SN-HOST12",
+    "propertyTitle": "Boulder Creek House",
+    "date": "2027-01-01",
+    "gross": 610,
+    "platformFee": 55,
+    "refunds": 0,
+    "net": 555,
+    "status": "scheduled",
+    "method": "Bank transfer •••• 4417"
+   },
+   {
+    "id": "pay_4",
+    "reservationCode": "SN-HOST11",
+    "propertyTitle": "Hudson Valley Farmhouse",
+    "date": "2026-12-18",
+    "gross": 1125,
+    "platformFee": 101,
+    "refunds": 0,
+    "net": 1024,
+    "status": "held",
+    "method": "Released 24h after check-in"
+   }
+  ],
+  "notifications": [
+   {
+    "id": "nt1",
+    "kind": "message",
+    "title": "Elena Ruiz sent you 2 messages",
+    "body": "About the travel cot and a late checkout for Hudson Valley Farmhouse.",
+    "at": "2026-12-09T08:15:00.000Z",
+    "read": false,
+    "href": "/dashboard/messages/cnv_host11"
+   },
+   {
+    "id": "nt2",
+    "kind": "booking",
+    "title": "New reservation confirmed",
+    "body": "Tom Becker booked Boulder Creek House for 2 guests.",
+    "at": "2026-12-08T15:15:00.000Z",
+    "read": false,
+    "href": "/dashboard/host/reservations/SN-HOST12"
+   },
+   {
+    "id": "nt3",
+    "kind": "listing",
+    "title": "Tahoe Ridge Cabin is in review",
+    "body": "Submitted 2 days ago. Most listings are reviewed within 24 hours.",
+    "at": "2026-12-07T13:15:00.000Z",
+    "read": true,
+    "href": "/dashboard/host/listings"
+   },
+   {
+    "id": "nt4",
+    "kind": "payout",
+    "title": "Payout of $1,074 sent",
+    "body": "For Hudson Valley Farmhouse, reservation SN-HOST09.",
+    "at": "2026-11-22T09:15:00.000Z",
+    "read": true,
+    "href": "/dashboard/host/earnings"
+   },
+   {
+    "id": "nt5",
+    "kind": "system",
+    "title": "Prototype data notice",
+    "body": "Every figure in this dashboard is simulated for the milestone 2 demo.",
+    "at": "2026-11-19T08:15:00.000Z",
+    "read": true
+   }
+  ],
+  "tickets": [
+   {
+    "id": "tk1",
+    "subject": "Refund timing question",
+    "body": "I cancelled a stay in Stowe and the refund is showing as processing. How long does it usually take?",
+    "status": "answered",
+    "at": "2026-11-28T12:15:00.000Z",
+    "reply": "Refunds to the original card usually land in 5 to 10 business days. Your refund was issued on the cancellation date."
+   },
+   {
+    "id": "tk2",
+    "subject": "Listing photos look cropped",
+    "body": "My cover photo is cut off on mobile search results.",
+    "status": "open",
+    "at": "2026-12-06T17:15:00.000Z",
+    "reply": null
+   }
+  ]
+ }
+}

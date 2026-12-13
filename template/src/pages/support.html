@@ -1,0 +1,114 @@
+<!--meta {"title":"Help and support — StayNest","description":"Guest FAQs and a demo support request form.","page":"dash-support","layout":"dashboard","scripts":["dash-support.js"]}-->
+
+<section>
+  <p class="eyebrow">Support</p>
+  <h1 class="display-2 mt-2">Help and support</h1>
+  <p class="mt-2 max-w-[58ch] text-sm text-muted">Answers about your trips, and a request form that stores your message in this browser.</p>
+</section>
+
+<div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
+  <div>
+    <h2 class="display-3">Common questions</h2>
+    <div class="mt-3 divide-y divide-line border-y border-line">
+      <details class="faq">
+        <summary>Where do I find a booking?<span class="faq-chevron text-muted transition">
+          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg>
+        </span></summary>
+        <p>Every booking made in this browser is listed under <a href="trips.html" class="link">My trips</a>, split into Upcoming, Past and Cancelled. Each one opens a detail page with the reference, price breakdown and host thread.</p>
+      </details>
+      <details class="faq">
+        <summary>How do I cancel a trip?<span class="faq-chevron text-muted transition">
+          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg>
+        </span></summary>
+        <p>Open the trip, choose <strong>Cancel booking</strong>, and confirm. The booking keeps its reference, records the refund the demo policy would have paid, and moves to the Cancelled view. Nothing is charged or refunded for real.</p>
+      </details>
+      <details class="faq">
+        <summary>Can I change my dates?<span class="faq-chevron text-muted transition">
+          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg>
+        </span></summary>
+        <p>Not yet. Changing a confirmed stay needs a re-quote against live availability, which arrives with the API in Phase 3. For now, cancel and rebook.</p>
+      </details>
+      <details class="faq">
+        <summary>Why has my host not replied?<span class="faq-chevron text-muted transition">
+          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg>
+        </span></summary>
+        <p>Hosts here are fictional. A reply is simulated a second after you send a message so the thread feels alive, and it is saved in this browser like your own messages.</p>
+      </details>
+      <details class="faq">
+        <summary>Is a receipt available?<span class="faq-chevron text-muted transition">
+          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg>
+        </span></summary>
+        <p>Yes. Open any trip and choose <strong>Download receipt</strong>. The file is generated in your browser from the booking record, so it always matches the total you were shown.</p>
+      </details>
+      <details class="faq">
+        <summary>How do I clear the demo data?<span class="faq-chevron text-muted transition">
+          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg>
+        </span></summary>
+        <p>In <a href="settings.html" class="link">Profile and settings</a>, choose <strong>Clear demo data</strong>. It removes bookings, conversations, support requests and saved stays, but keeps you signed in.</p>
+      </details>
+      <details class="faq">
+        <summary>Was my card charged?<span class="faq-chevron text-muted transition">
+          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg>
+        </span></summary>
+        <p>No. The checkout never asks for card details and stores none. Every booking, receipt and refund in this template is simulated.</p>
+      </details>
+    </div>
+
+    <div class="mt-8">
+      <h2 class="display-3">Your requests</h2>
+      <div data-requests class="mt-3"></div>
+    </div>
+  </div>
+
+  <aside class="lg:sticky lg:top-24" aria-label="Contact support">
+    <div class="card p-5 sm:p-6">
+      <h2 class="display-3">Send a request</h2>
+      <p class="mt-1 text-sm text-muted">A demo form: it saves your message here and shows a confirmation with a reference.</p>
+
+      <form data-support-form class="mt-4 space-y-4" novalidate>
+        <label class="block">
+          <span class="field-label">Topic</span>
+          <select id="sup-topic" name="topic" class="field mt-1.5 cursor-pointer">
+            <option>Booking</option>
+            <option>Payment or receipt</option>
+            <option>Cancellation</option>
+            <option>Messages</option>
+            <option>Account</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label class="block">
+          <span class="field-label">Subject</span>
+          <input type="text" id="sup-subject" name="subject" class="field mt-1.5" required placeholder="Short summary">
+        </label>
+        <label class="block">
+          <span class="field-label">Message</span>
+          <textarea id="sup-message" name="message" rows="4" class="field mt-1.5 resize-y" required placeholder="What happened, and what would help?"></textarea>
+        </label>
+        <label class="block">
+          <span class="field-label">Reply to</span>
+          <input type="email" id="sup-email" name="email" autocomplete="email" class="field mt-1.5" required>
+        </label>
+        <p data-support-error class="field-error" hidden></p>
+        <button type="submit" class="btn-primary btn-block">Send request</button>
+        <p class="text-center text-[11px] text-muted">No email is sent. Nothing leaves this browser.</p>
+      </form>
+
+      <div data-support-done hidden class="mt-2">
+        <div class="rounded-2xl border border-moss/20 bg-moss/5 p-4">
+          <p class="flex items-center gap-2 font-semibold text-moss">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"></path></svg>
+            Request received
+          </p>
+          <p class="mt-2 text-sm text-muted">Reference <strong class="text-ink" data-support-ref>SUP-000000</strong>. A real support desk would reply by email within one business day.</p>
+        </div>
+        <button type="button" class="btn-ghost btn-block mt-3" data-support-again>Send another request</button>
+      </div>
+    </div>
+
+    <div class="mt-4 rounded-card border border-line bg-sand/40 p-4 text-xs leading-relaxed text-muted">
+      <p class="font-semibold text-ink">Prefer reading?</p>
+      <p class="mt-1">The public <a href="help.html" class="link">help centre</a> covers booking, payments, cancellations and hosting in more detail.</p>
+    </div>
+  </aside>
+</div>

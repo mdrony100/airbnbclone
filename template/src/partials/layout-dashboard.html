@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <meta name="theme-color" content="#FBF8F4">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="{{page}}" class="{{bodyClass}}">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[70] focus:rounded-pill focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper">Skip to content</a>
+  {{header}}
+  <div data-dash-shell hidden class="shell flex gap-6 pb-28 pt-5 sm:gap-8 lg:pb-16 lg:pt-8">
+    {{dashnav}}
+    <main id="main" class="min-w-0 flex-1">
+{{body}}
+      <footer class="mt-12 border-t border-line pt-6 text-xs text-muted">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <span>© <span data-year>2026</span> StayNest demo</span>
+          <a href="terms.html" class="link-plain">Terms</a>
+          <a href="privacy.html" class="link-plain">Privacy</a>
+          <a href="help.html" class="link-plain">Help centre</a>
+          <a href="index.html" class="link-plain">Back to the public site</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+  {{tabbar}}
+  <script type="module" src="assets/js/ui.js"></script>
+  {{scripts}}
+</body>
+</html>
