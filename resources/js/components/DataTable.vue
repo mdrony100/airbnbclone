@@ -26,6 +26,7 @@ const props = withDefaults(
     gridClass?: string
     itemLabel?: string
     card?: boolean
+    viewable?: boolean
   }>(),
   {
     columns: undefined,
@@ -41,11 +42,13 @@ const props = withDefaults(
     gridClass: 'space-y-3',
     itemLabel: 'items',
     card: true,
+    viewable: false,
   },
 )
 
 const emit = defineEmits<{
   'page-change': [page: number]
+  view: [item: T]
 }>()
 
 const localPage = ref(props.page)
@@ -166,6 +169,7 @@ function go(next: number): void {
               >
                 {{ col.label }}
               </th>
+              <th v-if="viewable" class="px-4 py-3 text-right">View</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-line">
@@ -185,6 +189,15 @@ function go(next: number): void {
                       {{ item[col.key] }}
                     </slot>
                   </td>
+                  <td v-if="viewable" class="px-4 py-3 text-right">
+                    <button
+                      type="button"
+                      class="inline-flex items-center gap-1 rounded-pill border border-line bg-white px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-ink/30"
+                      @click="emit('view', item)"
+                    >
+                      View
+                    </button>
+                  </td>
                 </tr>
               </slot>
             </template>
@@ -196,6 +209,15 @@ function go(next: number): void {
       <div v-else :class="gridClass">
         <template v-for="(item, index) in paginatedItems" :key="keyFor(item, index)">
           <slot name="item" :item="item" :index="index" />
+          <div v-if="viewable" class="flex justify-end">
+            <button
+              type="button"
+              class="inline-flex items-center gap-1 rounded-pill border border-line bg-white px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-ink/30"
+              @click="emit('view', item)"
+            >
+              View
+            </button>
+          </div>
         </template>
       </div>
 

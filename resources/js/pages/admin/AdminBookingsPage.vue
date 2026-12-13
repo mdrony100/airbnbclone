@@ -7,6 +7,10 @@ import AdminEmpty from '@/components/admin/AdminEmpty.vue'
 import DataTable, { type DataTableColumn } from '@/components/DataTable.vue'
 import { adminApi, dayRange, usd } from '@/services/adminApi'
 import type { AdminBookingRow } from '@/types/admin'
+import AdminRecordDrawer from '@/components/admin/AdminRecordDrawer.vue'
+
+/** Row opened in the read-only drawer. */
+const viewing = ref<any>(null)
 
 const rows = ref<AdminBookingRow[]>([])
 const meta = ref({ total: 0, page: 1, pages: 1, perPage: 20 })
@@ -102,6 +106,8 @@ onMounted(load)
     <p v-if="notice" class="rounded-xl bg-moss/10 px-4 py-3 text-sm text-moss">{{ notice }}</p>
 
     <DataTable
+      viewable
+      @view="viewing = $event"
       :items="rows"
       :columns="columns"
       row-key="code"
@@ -170,4 +176,5 @@ onMounted(load)
       </template>
     </DataTable>
   </div>
+  <AdminRecordDrawer :record="viewing" @close="viewing = null" />
 </template>
