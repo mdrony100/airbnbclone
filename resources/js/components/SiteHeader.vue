@@ -86,8 +86,12 @@ const isActive = (path: string): boolean => route.path === path
                   <p class="text-sm font-semibold">{{ auth.user.name }}</p>
                   <p class="truncate text-xs text-muted">{{ auth.user.email }}</p>
                 </div>
-                <RouterLink to="/dashboard" class="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium hover:bg-sand" @click="accountOpen = false">
-                  <AppIcon name="compass" :size="16" /> Dashboard
+                <RouterLink
+                  :to="auth.isAdmin ? '/admin' : auth.role === 'host' ? '/dashboard/host' : '/dashboard'"
+                  class="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium hover:bg-sand"
+                  @click="accountOpen = false"
+                >
+                  <AppIcon name="compass" :size="16" /> {{ auth.isAdmin ? 'Admin Dashboard' : auth.role === 'host' ? 'Host Dashboard' : 'Dashboard' }}
                 </RouterLink>
                 <RouterLink to="/dashboard/wishlists" class="flex items-center gap-2.5 px-4 py-2.5 text-sm hover:bg-sand" @click="accountOpen = false">
                   <AppIcon name="heart" :size="16" /> Wishlist ({{ wishlist.count }})

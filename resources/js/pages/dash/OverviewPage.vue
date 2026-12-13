@@ -8,7 +8,7 @@ import ReservationRow from '@/components/dash/ReservationRow.vue'
 import PropertyCard from '@/components/PropertyCard.vue'
 import { useDashboardStore } from '@/stores/dashboard'
 import { useWishlistStore } from '@/stores/wishlist'
-import { properties } from '@/data/properties'
+import { useSavedStays } from '@/composables/useSavedStays'
 import { dateLong, money } from '@/utils/format'
 import { daysBetween } from '@/utils/dates'
 import { todayISO } from '@/utils/dates'
@@ -19,7 +19,7 @@ const wishes = useWishlistStore()
 const next = computed(() => dash.nextTrip)
 const daysAway = computed(() => (next.value ? daysBetween(todayISO(), next.value.checkIn) : 0))
 const recent = computed(() => dash.myGuestReservations.slice().reverse().slice(0, 3))
-const saved = computed(() => wishes.slugs.map((s) => properties.find((p) => p.slug === s)).filter(Boolean).slice(0, 3))
+const { stays: saved } = useSavedStays(3)
 </script>
 
 <template>

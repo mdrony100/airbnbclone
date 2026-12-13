@@ -7,11 +7,13 @@ import StatusPill from '@/components/dash/StatusPill.vue'
 import { useDashboardStore } from '@/stores/dashboard'
 import { useToast } from '@/composables/useToast'
 import { LISTING_TYPES, US_STATES, newListing, stateCodeFor, validateListing, validateStep, type StepError } from '@/utils/listing'
-import { AMENITIES } from '@/data/content'
+import { useAmenities } from '@/composables/useAmenities'
 import { money } from '@/utils/format'
 import { priceHint } from '@/services/dashboardApi'
 import { addDays, todayISO } from '@/utils/dates'
 import type { Listing } from '@/types/dashboard'
+
+const { amenities } = useAmenities()
 
 const dash = useDashboardStore()
 const toast = useToast()
@@ -303,7 +305,7 @@ function removeBlockedDate(d: string): void {
           <div>
             <p class="label">Amenities <span class="text-muted">({{ form.amenities.length }} selected, 3 minimum)</span></p>
             <div class="mt-2 grid gap-2 sm:grid-cols-2">
-              <label v-for="a in AMENITIES" :key="a.id" class="flex cursor-pointer items-center gap-2 rounded-lg border border-line px-3 py-2 text-sm hover:border-ink/25">
+              <label v-for="a in amenities" :key="a.id" class="flex cursor-pointer items-center gap-2 rounded-lg border border-line px-3 py-2 text-sm hover:border-ink/25">
                 <input type="checkbox" class="h-4 w-4 accent-coral" :checked="form.amenities.includes(a.id)" @change="form.amenities = toggleIn(form.amenities, a.id)" />
                 {{ a.label }}
               </label>

@@ -63,13 +63,6 @@ export function refundEstimateFor(reservation: Reservation, cancelOn = todayISO(
 
 /* -------------------------------- client -------------------------------- */
 
-function upsert<T extends { id: string }>(rows: T[], row: T): T[] {
-  const index = rows.findIndex((r) => r.id === row.id)
-  if (index === -1) rows.unshift(row)
-  else rows[index] = row
-  return rows
-}
-
 export const dashboardApi = {
   async load(): Promise<DashboardState> {
     const state = await apiFetch<DashboardState>('/dashboard', { auth: true })
@@ -92,7 +85,6 @@ export const dashboardApi = {
       auth: true,
       body: JSON.stringify(patch),
     })
-    if (cache) upsert(cache.accounts, updated)
     return updated
   },
 
@@ -102,7 +94,6 @@ export const dashboardApi = {
       auth: true,
       body: JSON.stringify(profile ?? {}),
     })
-    if (cache) upsert(cache.accounts, updated)
     return updated
   },
 
@@ -113,7 +104,6 @@ export const dashboardApi = {
       auth: true,
       body: JSON.stringify({ decision, reason }),
     })
-    if (cache) upsert(cache.accounts, updated)
     return updated
   },
 
@@ -155,7 +145,6 @@ export const dashboardApi = {
       auth: true,
       body: JSON.stringify({ reservationCode }),
     })
-    if (cache) upsert(cache.conversations, conv)
     return conv
   },
 
@@ -165,7 +154,6 @@ export const dashboardApi = {
       auth: true,
       body: JSON.stringify({ body, from }),
     })
-    if (cache) upsert(cache.conversations, updated)
     return updated
   },
 
@@ -175,7 +163,6 @@ export const dashboardApi = {
         method: 'POST',
         auth: true,
       })
-      if (cache) upsert(cache.conversations, updated)
       return updated
     } catch {
       return null
@@ -188,7 +175,6 @@ export const dashboardApi = {
       auth: true,
       body: JSON.stringify({ rating: input.rating, text: input.text }),
     })
-    if (cache) upsert(cache.reviews, review)
     return review
   },
 
@@ -198,7 +184,6 @@ export const dashboardApi = {
       auth: true,
       body: JSON.stringify({ reply }),
     })
-    if (cache) upsert(cache.reviews, review)
     return review
   },
 
@@ -216,7 +201,6 @@ export const dashboardApi = {
           auth: true,
           body: JSON.stringify(listing),
         })
-    if (cache) upsert(cache.listings, saved)
     return saved
   },
 
@@ -231,7 +215,6 @@ export const dashboardApi = {
       auth: true,
       body: JSON.stringify({ status, reason }),
     })
-    if (cache) upsert(cache.listings, updated)
     return updated
   },
 
@@ -241,7 +224,6 @@ export const dashboardApi = {
       auth: true,
       body: JSON.stringify({ dates }),
     })
-    if (cache) upsert(cache.listings, updated)
     return updated
   },
 
@@ -259,7 +241,13 @@ export const dashboardApi = {
       auth: true,
       body: JSON.stringify(notification),
     })
-    if (cache) upsert(cache.notifications, saved)
+  },
+
+  /** Latest notifications for the signed-in account, newest first. */
+  async notifications(): Promise<AppNotification[]> {
+    const res = await apiFetch<{ data: AppNotification[]; unread: number }>('/notifications', { auth: true })
+    if (cache) cache.notifications = res.data
+    return res.data
   },
 
   async markNotificationsRead(ids: string[]): Promise<void> {
@@ -273,7 +261,8 @@ export const dashboardApi = {
       auth: true,
       body: JSON.stringify({ subject, body }),
     })
-    if (cache) upsert(cache.tickets, ticket)
+    // The dashboard store inserts the returned ticket; touching the cache here
+    // would add it twice because the store holds the same array.
     return ticket
   },
 }

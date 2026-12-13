@@ -184,6 +184,14 @@ export interface AppNotification {
   href?: string
 }
 
+export interface SupportTicketReply {
+  id: string
+  sender: 'admin' | 'user'
+  authorName: string
+  body: string
+  at: string | null
+}
+
 export interface SupportTicket {
   id: string
   subject: string
@@ -191,6 +199,7 @@ export interface SupportTicket {
   status: 'open' | 'answered' | 'closed'
   at: string
   reply: string | null
+  replies?: SupportTicketReply[]
 }
 
 export interface DashboardState {

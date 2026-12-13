@@ -2,6 +2,7 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
 import AppLogo from '@/components/AppLogo.vue'
+import NotificationBell from '@/components/NotificationBell.vue'
 import { useAuthStore } from '@/stores/auth'
 
 const auth = useAuthStore()
@@ -96,6 +97,7 @@ onUnmounted(() => {
           <RouterLink to="/dashboard" class="hidden rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-ink hover:bg-white sm:inline-flex">
             My dashboard
           </RouterLink>
+          <NotificationBell scope="all" />
           <div ref="profileMenuRef" class="relative">
             <button
               type="button"

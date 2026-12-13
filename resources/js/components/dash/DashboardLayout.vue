@@ -3,6 +3,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
 import AppIcon from '@/components/AppIcon.vue'
 import AppLogo from '@/components/AppLogo.vue'
+import NotificationBell from '@/components/NotificationBell.vue'
 import ModeSwitch from './ModeSwitch.vue'
 import { useAuthStore } from '@/stores/auth'
 import { useDashboardStore } from '@/stores/dashboard'
@@ -16,7 +17,6 @@ const router = useRouter()
 
 const collapsed = ref(localStorage.getItem('staynest.sidebar.collapsed') === '1')
 const mobileOpen = ref(false)
-const noticesOpen = ref(false)
 const userOpen = ref(false)
 
 watch(collapsed, (v) => localStorage.setItem('staynest.sidebar.collapsed', v ? '1' : '0'))
@@ -58,19 +58,9 @@ const nav = computed(() => {
   const base = !isGuestOnly.value && dash.mode === 'hosting' ? hostNav.value : guestNav.value
   return auth.isAdmin ? [...base, { to: '/admin', label: 'Admin panel', icon: 'sliders' }] : base
 })
-const notifications = computed(() => (!isGuestOnly.value && dash.mode === 'hosting' ? dash.hostNotifications : dash.guestNotifications))
 
 function isActive(item: { to: string; exact?: boolean }): boolean {
   return item.exact ? route.path === item.to : route.path.startsWith(item.to)
-}
-
-async function openNotifications(): Promise<void> {
-  noticesOpen.value = !noticesOpen.value
-  userOpen.value = false
-  if (noticesOpen.value) {
-    const unread = notifications.value.filter((n) => !n.read).map((n) => n.id)
-    if (unread.length) await dash.markNotificationsRead(unread)
-  }
 }
 
 function signOut(): void {
@@ -88,10 +78,7 @@ function signOut(): void {
         <AppIcon name="menu" :size="16" />
       </button>
       <RouterLink to="/" class="flex items-center gap-2"><AppLogo compact /></RouterLink>
-      <button class="relative grid h-9 w-9 place-items-center rounded-full border border-line" aria-label="Notifications" @click="openNotifications">
-        <AppIcon name="bell" :size="16" />
-        <span v-if="dash.unreadNotifications" class="absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-coral px-1 text-[10px] font-bold text-white">{{ dash.unreadNotifications }}</span>
-      </button>
+      <NotificationBell :scope="dash.mode === 'hosting' ? 'host' : 'guest'" />
     </div>
 
     <div class="flex">
@@ -163,26 +150,9 @@ function signOut(): void {
             <span class="rounded-full bg-sand px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-ink/60">Demo data</span>
           </div>
           <div class="flex items-center gap-2">
+            <NotificationBell :scope="dash.mode === 'hosting' ? 'host' : 'guest'" />
             <div class="relative">
-              <button class="relative grid h-9 w-9 place-items-center rounded-full border border-line bg-white" aria-label="Notifications" @click="openNotifications">
-                <AppIcon name="bell" :size="16" />
-                <span v-if="dash.unreadNotifications" class="absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-coral px-1 text-[10px] font-bold text-white">{{ dash.unreadNotifications }}</span>
-              </button>
-              <div v-if="noticesOpen" class="absolute right-0 mt-2 w-80 overflow-hidden rounded-2xl border border-line bg-white shadow-lift">
-                <p class="border-b border-line px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-muted">Notifications</p>
-                <ul class="max-h-80 divide-y divide-line overflow-y-auto">
-                  <li v-for="n in notifications" :key="n.id">
-                    <RouterLink :to="n.href ?? '/dashboard'" class="block px-4 py-3 hover:bg-sand/60" @click="noticesOpen = false">
-                      <p class="text-sm font-semibold text-ink">{{ n.title }}</p>
-                      <p class="mt-0.5 text-xs text-muted">{{ n.body }}</p>
-                    </RouterLink>
-                  </li>
-                  <li v-if="!notifications.length" class="px-4 py-6 text-center text-xs text-muted">Nothing new.</li>
-                </ul>
-              </div>
-            </div>
-            <div class="relative">
-              <button class="flex items-center gap-2 rounded-full border border-line bg-white py-1 pl-1 pr-3" @click="userOpen = !userOpen; noticesOpen = false">
+              <button class="flex items-center gap-2 rounded-full border border-line bg-white py-1 pl-1 pr-3" @click="userOpen = !userOpen">
                 <span class="grid h-7 w-7 place-items-center rounded-full bg-coral/15 text-[11px] font-bold text-coral">{{ dash.me?.initials ?? 'SN' }}</span>
                 <span class="text-xs font-semibold text-ink">{{ dash.me?.name?.split(' ')[0] ?? 'Demo' }}</span>
                 <AppIcon name="chevron-down" :size="13" />

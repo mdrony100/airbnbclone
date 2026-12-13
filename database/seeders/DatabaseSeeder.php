@@ -11,5 +11,6 @@ class DatabaseSeeder extends Seeder
         $this->call(StayNestSeeder::class);
         $this->call(DemoAccountsSeeder::class);
         $this->call(ContentSeeder::class);
+        $this->call(AmenitySeeder::class);
     }
 }

@@ -2,13 +2,16 @@
 
 namespace Database\Seeders;
 
+use App\Models\AppNotification;
 use App\Models\Property;
 use App\Models\SiteSetting;
 use App\Models\Ticket;
 use App\Models\User;
 use App\Support\DemoAccounts;
+use App\Support\Presenter;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 /**
  * Creates the three demo logins (admin, host, customer) with known passwords and
@@ -33,8 +36,45 @@ class DemoAccountsSeeder extends Seeder
         Property::whereIn('id', $theirs->pluck('id'))->update(['host_user_id' => $host->id]);
     }
 
+    /** Demo inbox items so the bell in every header has something to show. */
+    private function seedNotifications(): void
+    {
+        $rows = [
+            'admin@staynest.demo' => [
+                ['system', 'New host application', 'Priya Raman applied to host in Hudson Valley.', '/admin/users'],
+                ['payout', 'Payout batch due Friday', 'Scheduled payouts are waiting for approval.', '/admin/payouts'],
+            ],
+            'host@staynest.demo' => [
+                ['booking', 'New reservation', 'A guest booked four nights at your cabin.', '/dashboard/host/reservations'],
+                ['message', 'New guest message', 'A guest asked about a late checkout.', '/dashboard/host/messages'],
+            ],
+        ];
+
+        foreach ($rows as $email => $items) {
+            $user = User::where('email', $email)->first();
+            if (! $user) {
+                continue;
+            }
+            foreach ($items as [$kind, $title, $body, $href]) {
+                AppNotification::firstOrCreate(
+                    ['user_id' => $user->id, 'title' => $title],
+                    [
+                        'id' => 'nt_'.Str::lower(Str::ulid()),
+                        'kind' => $kind,
+                        'body' => $body,
+                        'at' => Presenter::nowIso(),
+                        'read' => false,
+                        'href' => $href,
+                    ],
+                );
+            }
+        }
+    }
+
     public function run(): void
     {
+        $this->seedNotifications();
+
         $admin = User::updateOrCreate(
             ['id' => DemoAccounts::ADMIN['id']],
             [

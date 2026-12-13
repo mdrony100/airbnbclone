@@ -289,6 +289,32 @@ class Presenter
 
     public static function ticket(Ticket $t): array
     {
+        $replies = [];
+        try {
+            $rows = $t->relationLoaded('replies') ? $t->replies : $t->replies()->get();
+            foreach ($rows as $r) {
+                $replies[] = [
+                    'id' => $r->id,
+                    'sender' => $r->sender,
+                    'authorName' => $r->author_name ?? ($r->sender === 'admin' ? 'Support' : 'Guest'),
+                    'body' => $r->body,
+                    'at' => $r->created_at?->toISOString(),
+                ];
+            }
+        } catch (\Throwable) {
+            // Table may not exist before migration runs.
+        }
+
+        if (! $replies && filled($t->reply)) {
+            $replies[] = [
+                'id' => $t->id.'_legacy',
+                'sender' => 'admin',
+                'authorName' => 'Support',
+                'body' => $t->reply,
+                'at' => $t->updated_at?->toISOString(),
+            ];
+        }
+
         return [
             'id' => $t->id,
             'subject' => $t->subject,
@@ -296,6 +322,7 @@ class Presenter
             'status' => $t->status,
             'at' => $t->created_at?->toISOString(),
             'reply' => $t->reply,
+            'replies' => $replies,
         ];
     }
 

@@ -6,12 +6,43 @@ use App\Http\Controllers\Controller;
 use App\Models\SiteSetting;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Crypt;
 
 class SettingController extends Controller
 {
+    private const SECRET_KEYS = [
+        'stripeSecret',
+        'stripeWebhookSecret',
+        'paypalClientSecret',
+        'paypalWebhookId',
+    ];
+
+    private function safeSettings(): array
+    {
+        $all = SiteSetting::all_();
+
+        $all['hasStripeSecret'] = filled($all['stripeSecret'] ?? null) || filled(config('services.stripe.secret'));
+        $all['hasStripeWebhookSecret'] = filled($all['stripeWebhookSecret'] ?? null) || filled(config('services.stripe.webhook_secret'));
+        $all['hasPaypalClientSecret'] = filled($all['paypalClientSecret'] ?? null) || filled(config('services.paypal.client_secret'));
+        $all['hasPaypalWebhookId'] = filled($all['paypalWebhookId'] ?? null) || filled(config('services.paypal.webhook_id'));
+
+        foreach (self::SECRET_KEYS as $secretKey) {
+            $all[$secretKey] = '';
+        }
+
+        // Non-secret defaults from config/services.php if not yet saved in DB
+        $all['stripeKey'] = $all['stripeKey'] ?? (string) config('services.stripe.key', '');
+        $all['stripeCurrency'] = $all['stripeCurrency'] ?? (string) config('services.stripe.currency', 'usd');
+        $all['paypalClientId'] = $all['paypalClientId'] ?? (string) config('services.paypal.client_id', '');
+        $all['paypalMode'] = $all['paypalMode'] ?? (string) config('services.paypal.mode', 'sandbox');
+        $all['paypalCurrency'] = $all['paypalCurrency'] ?? (string) config('services.paypal.currency', 'USD');
+
+        return $all;
+    }
+
     public function show(): JsonResponse
     {
-        return response()->json(['settings' => SiteSetting::all_()]);
+        return response()->json(['settings' => $this->safeSettings()]);
     }
 
     public function update(Request $request): JsonResponse
@@ -24,11 +55,19 @@ class SettingController extends Controller
             'platformFeePercent' => ['sometimes', 'numeric', 'min:0', 'max:50'],
             'payoutMinimum' => ['sometimes', 'numeric', 'min:0', 'max:100000'],
             'stripeEnabled' => ['sometimes', 'boolean'],
-            'stripeAccountEmail' => ['sometimes', 'nullable', 'string', 'max:160'],
             'stripeMode' => ['sometimes', 'string', 'in:sandbox,live'],
+            'stripeKey' => ['sometimes', 'nullable', 'string', 'max:255'],
+            'stripeSecret' => ['sometimes', 'nullable', 'string', 'max:255'],
+            'stripeWebhookSecret' => ['sometimes', 'nullable', 'string', 'max:255'],
+            'stripeCurrency' => ['sometimes', 'nullable', 'string', 'max:10'],
+            'stripeAccountEmail' => ['sometimes', 'nullable', 'string', 'max:160'],
             'paypalEnabled' => ['sometimes', 'boolean'],
-            'paypalAccountEmail' => ['sometimes', 'nullable', 'string', 'max:160'],
             'paypalMode' => ['sometimes', 'string', 'in:sandbox,live'],
+            'paypalClientId' => ['sometimes', 'nullable', 'string', 'max:255'],
+            'paypalClientSecret' => ['sometimes', 'nullable', 'string', 'max:255'],
+            'paypalWebhookId' => ['sometimes', 'nullable', 'string', 'max:255'],
+            'paypalCurrency' => ['sometimes', 'nullable', 'string', 'max:10'],
+            'paypalAccountEmail' => ['sometimes', 'nullable', 'string', 'max:160'],
             'bookingAutoApprove' => ['sometimes', 'boolean'],
             'maintenanceMode' => ['sometimes', 'boolean'],
             'announcement' => ['sometimes', 'string', 'max:300'],
@@ -69,9 +108,16 @@ class SettingController extends Controller
         ]);
 
         foreach ($data as $key => $value) {
+            if (in_array($key, self::SECRET_KEYS, true)) {
+                // Only overwrite secrets when a non-empty value is explicitly supplied.
+                if (is_string($value) && trim($value) !== '') {
+                    SiteSetting::put($key, Crypt::encryptString(trim($value)));
+                }
+                continue;
+            }
             SiteSetting::put($key, $value);
         }
 
-        return response()->json(['settings' => SiteSetting::all_()]);
+        return response()->json(['settings' => $this->safeSettings()]);
     }
 }
