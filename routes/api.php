@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AccountController;
+use App\Http\Controllers\Api\AmenityController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BookingController;
 use App\Http\Controllers\Api\ConversationController;
@@ -17,6 +18,7 @@ use App\Http\Controllers\Api\SiteController;
 use App\Http\Controllers\Api\TicketController;
 use App\Http\Controllers\Api\UploadController;
 use App\Http\Controllers\Api\WishlistController;
+use App\Http\Controllers\Api\Admin\AmenityController as AdminAmenityController;
 use App\Http\Controllers\Api\Admin\BookingController as AdminBookingController;
 use App\Http\Controllers\Api\Admin\DestinationController as AdminDestinationController;
 use App\Http\Controllers\Api\Admin\FaqController as AdminFaqController;
@@ -30,6 +32,7 @@ use App\Http\Controllers\Api\Admin\TicketController as AdminTicketController;
 use App\Http\Controllers\Api\Admin\UserController as AdminUserController;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/amenities', [AmenityController::class, 'index']);
 Route::get('/health', fn () => response()->json(['status' => 'ok', 'time' => now()->toISOString()]));
 
 // Public catalogue
@@ -109,6 +112,11 @@ Route::middleware('auth:sanctum')->group(function () {
 // is `admin` and whose status is `active` (see App\Http\Middleware\EnsureAdmin).
 // ---------------------------------------------------------------------------
 Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function () {
+    Route::get('/amenities', [AdminAmenityController::class, 'index']);
+    Route::post('/amenities', [AdminAmenityController::class, 'store']);
+    Route::patch('/amenities/{id}', [AdminAmenityController::class, 'update']);
+    Route::delete('/amenities/{id}', [AdminAmenityController::class, 'destroy']);
+
     Route::get('/overview', [AdminOverviewController::class, 'index']);
 
     Route::get('/users', [AdminUserController::class, 'index']);

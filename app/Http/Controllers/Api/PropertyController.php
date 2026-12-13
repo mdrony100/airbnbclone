@@ -20,6 +20,9 @@ class PropertyController extends Controller
 
         $query = Property::query()->published();
 
+        if ($slugs = $request->query('slugs')) {
+            $query->whereIn('slug', array_filter(array_map('trim', explode(',', (string) $slugs))));
+        }
         if ($destination = $request->query('destination')) {
             $dest = Destination::where('slug', $destination)->first();
             $needle = $dest ? $dest->name : $destination;

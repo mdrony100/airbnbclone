@@ -191,3 +191,12 @@ export interface AdminTestimonialRow {
   sort: number
   status: ReviewStatus
 }
+
+export interface AdminAmenityRow {
+  id: string
+  label: string
+  icon: string
+  group: string
+  sort: number
+  status: string
+}

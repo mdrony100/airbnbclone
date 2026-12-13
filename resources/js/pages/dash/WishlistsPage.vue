@@ -5,14 +5,14 @@ import AppIcon from '@/components/AppIcon.vue'
 import EmptyState from '@/components/dash/EmptyState.vue'
 import DataTable from '@/components/DataTable.vue'
 import { useWishlistStore } from '@/stores/wishlist'
-import { properties } from '@/data/properties'
+import { useSavedStays } from '@/composables/useSavedStays'
 import { money } from '@/utils/format'
 import { useToast } from '@/composables/useToast'
 
 const wishes = useWishlistStore()
 const toast = useToast()
 
-const saved = computed(() => wishes.slugs.map((s) => properties.find((p) => p.slug === s)).filter((p): p is NonNullable<typeof p> => Boolean(p)))
+const { stays: saved } = useSavedStays()
 
 function remove(slug: string, title: string): void {
   wishes.toggle(slug)

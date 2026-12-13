@@ -1,14 +1,17 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { SearchQuery } from '@/types'
-import { PROPERTY_TYPES, AMENITIES } from '@/data/content'
+import { PROPERTY_TYPES } from '@/data/content'
+import { useAmenities } from '@/composables/useAmenities'
 import { money } from '@/utils/format'
 import AppIcon from './AppIcon.vue'
 
 const props = defineProps<{ query: SearchQuery }>()
 const emit = defineEmits<{ patch: [partial: Partial<SearchQuery>]; clear: [] }>()
 
-const featuredAmenities = computed(() => AMENITIES.filter((a) => ['wifi', 'kitchen', 'pool', 'hot-tub', 'fireplace', 'free-parking', 'air-conditioning', 'beach-access', 'workspace'].includes(a.id)))
+const { amenities } = useAmenities()
+
+const featuredAmenities = computed(() => amenities.value.filter((a) => ['wifi', 'kitchen', 'pool', 'hot-tub', 'fireplace', 'free-parking', 'air-conditioning', 'beach-access', 'workspace'].includes(a.id)))
 const maxPrice = 900
 
 function setType(id: SearchQuery['types'][number]): void {

@@ -1,5 +1,5 @@
 import { apiFetch } from './api'
-import type {
+import type { AdminAmenityRow,
   AccountStatus, AdminDestinationRow, AdminFaqRow, AdminTestimonialRow, AdminBookingRow, AdminOverview, AdminPayoutRow, AdminPropertyRow, AdminReviewRow,
   AdminRole, AdminSettings, AdminTicketRow, AdminUserRow, HostStatus, Paged, PropertyStatus,
   PayoutStatus, ReviewStatus, TicketStatus,
@@ -136,6 +136,22 @@ export const adminApi = {
 
   deleteTestimonial(id: string): Promise<{ deleted: boolean }> {
     return apiFetch<{ deleted: boolean }>(`/admin/testimonials/${encodeURIComponent(id)}`, { ...auth, method: 'DELETE' })
+  },
+
+  amenities(): Promise<{ data: AdminAmenityRow[] }> {
+    return apiFetch<{ data: AdminAmenityRow[] }>('/admin/amenities', auth)
+  },
+
+  createAmenity(payload: { label: string; group: string }): Promise<AdminAmenityRow> {
+    return apiFetch<AdminAmenityRow>('/admin/amenities', { ...auth, method: 'POST', body: JSON.stringify(payload) })
+  },
+
+  updateAmenity(id: string, payload: Partial<Pick<AdminAmenityRow, 'label' | 'group' | 'status'>>): Promise<AdminAmenityRow> {
+    return apiFetch<AdminAmenityRow>(`/admin/amenities/${encodeURIComponent(id)}`, { ...auth, method: 'PATCH', body: JSON.stringify(payload) })
+  },
+
+  deleteAmenity(id: string): Promise<{ deleted: boolean }> {
+    return apiFetch<{ deleted: boolean }>(`/admin/amenities/${encodeURIComponent(id)}`, { ...auth, method: 'DELETE' })
   },
 
   settings(): Promise<{ settings: AdminSettings }> {

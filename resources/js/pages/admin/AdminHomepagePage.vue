@@ -6,11 +6,64 @@ import AdminEmpty from '@/components/admin/AdminEmpty.vue'
 import DataTable from '@/components/DataTable.vue'
 import FileUpload from '@/components/FileUpload.vue'
 import { adminApi } from '@/services/adminApi'
-import type { AdminDestinationRow, AdminFaqRow, AdminSettings, AdminTestimonialRow } from '@/types/admin'
+import type { AdminAmenityRow, AdminDestinationRow, AdminFaqRow, AdminSettings, AdminTestimonialRow } from '@/types/admin'
 
-type Tab = 'copy' | 'destinations' | 'faqs' | 'testimonials'
+type Tab = 'copy' | 'destinations' | 'faqs' | 'testimonials' | 'amenities'
 
 const tab = ref<Tab>('copy')
+const message = (err: unknown): string => (err instanceof Error ? err.message : 'Something went wrong.')
+const amenities = ref<AdminAmenityRow[]>([])
+const newAmenity = reactive({ label: '', group: 'features' })
+const amenityBusy = ref('')
+
+async function loadAmenities(): Promise<void> {
+  try {
+    amenities.value = (await adminApi.amenities()).data
+  } catch (err) {
+    error.value = message(err)
+  }
+}
+
+async function addAmenity(): Promise<void> {
+  if (!newAmenity.label.trim()) return
+  amenityBusy.value = 'new'
+  try {
+    const row = await adminApi.createAmenity({ label: newAmenity.label.trim(), group: newAmenity.group })
+    amenities.value.push(row)
+    newAmenity.label = ''
+    notice.value = 'Amenity added.'
+  } catch (err) {
+    error.value = message(err)
+  } finally {
+    amenityBusy.value = ''
+  }
+}
+
+async function saveAmenity(row: AdminAmenityRow): Promise<void> {
+  amenityBusy.value = row.id
+  try {
+    const saved = await adminApi.updateAmenity(row.id, { label: row.label, group: row.group, status: row.status })
+    Object.assign(row, saved)
+    notice.value = 'Amenity saved.'
+  } catch (err) {
+    error.value = message(err)
+  } finally {
+    amenityBusy.value = ''
+  }
+}
+
+async function removeAmenity(row: AdminAmenityRow): Promise<void> {
+  amenityBusy.value = row.id
+  try {
+    await adminApi.deleteAmenity(row.id)
+    amenities.value = amenities.value.filter((a) => a.id !== row.id)
+    notice.value = 'Amenity removed.'
+  } catch (err) {
+    error.value = message(err)
+  } finally {
+    amenityBusy.value = ''
+  }
+}
 const loading = ref(true)
 const saving = ref(false)
 const busy = ref<string | null>(null)
@@ -31,6 +84,7 @@ const tabs: Array<{ id: Tab; label: string }> = [
   { id: 'destinations', label: 'Destinations' },
   { id: 'faqs', label: 'FAQs' },
   { id: 'testimonials', label: 'Guest stories' },
+  { id: 'amenities', label: 'Amenities' },
 ]
 
 const copyKeys = [
@@ -294,7 +348,10 @@ async function removeTestimonial(row: AdminTestimonialRow): Promise<void> {
   }
 }
 
-onMounted(load)
+onMounted(() => {
+  void load()
+  void loadAmenities()
+})
 </script>
 
 <template>
@@ -468,6 +525,42 @@ onMounted(load)
           </article>
         </template>
       </DataTable>
+    </template>
+    <template v-if="tab === 'amenities'">
+      <section class="rounded-card border border-line bg-white p-5 shadow-soft">
+        <h2 class="font-display text-lg text-ink">Add an amenity</h2>
+        <p class="mt-1 text-sm text-muted">Hosts pick from this list when they describe a stay, and the search filters use it too.</p>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <input v-model="newAmenity.label" placeholder="Label, e.g. Sauna" class="min-w-[220px] flex-1 rounded-xl border border-line px-3 py-2 text-sm outline-none focus:border-coral" />
+          <select v-model="newAmenity.group" class="rounded-xl border border-line px-3 py-2 text-sm outline-none focus:border-coral">
+            <option value="essentials">Essentials</option>
+            <option value="features">Features</option>
+            <option value="safety">Safety</option>
+          </select>
+          <button class="rounded-pill bg-ink px-4 py-2 text-xs font-semibold text-paper disabled:opacity-50" :disabled="amenityBusy === 'new'" @click="addAmenity">Add amenity</button>
+        </div>
+      </section>
+
+      <section class="mt-4 rounded-card border border-line bg-white p-5 shadow-soft">
+        <h2 class="font-display text-lg text-ink">Catalogue</h2>
+        <div class="mt-3 space-y-2">
+          <article v-for="row in amenities" :key="row.id" class="flex flex-wrap items-center gap-2 rounded-xl border border-line px-3 py-2">
+            <input v-model="row.label" class="min-w-[180px] flex-1 rounded-lg border border-line px-2 py-1.5 text-sm outline-none focus:border-coral" />
+            <select v-model="row.group" class="rounded-lg border border-line px-2 py-1.5 text-sm outline-none focus:border-coral">
+              <option value="essentials">Essentials</option>
+              <option value="features">Features</option>
+              <option value="safety">Safety</option>
+            </select>
+            <AdminPill :status="row.status" />
+            <button class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-muted hover:text-ink disabled:opacity-50" :disabled="amenityBusy === row.id" @click="row.status = row.status === 'published' ? 'hidden' : 'published'; saveAmenity(row)">
+              {{ row.status === 'published' ? 'Hide' : 'Publish' }}
+            </button>
+            <button class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-muted hover:text-ink disabled:opacity-50" :disabled="amenityBusy === row.id" @click="saveAmenity(row)">Save</button>
+            <button class="rounded-pill border border-coral/40 px-3 py-1.5 text-xs font-semibold text-coral hover:bg-coral/10 disabled:opacity-50" :disabled="amenityBusy === row.id" @click="removeAmenity(row)">Delete</button>
+          </article>
+          <AdminEmpty v-if="!amenities.length" message="No amenities yet." />
+        </div>
+      </section>
     </template>
   </div>
 </template>

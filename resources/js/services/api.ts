@@ -1,9 +1,10 @@
 import type {
   SiteContent,
-  Booking, BookingStatus, Destination, GuestDetails, PaymentConfig, PaymentMethod, PriceBreakdown, Property, SearchQuery, SessionUser,
+  Amenity, Booking, BookingStatus, Destination, GuestDetails, PaymentConfig, PaymentMethod, PriceBreakdown, Property, SearchQuery, SessionUser,
 } from '@/types'
 import { properties, setCatalogue } from '@/data/properties'
 import { destinations, setDestinations } from '@/data/destinations'
+import { AMENITIES } from '@/data/content'
 import { nightsBetween } from '@/utils/dates'
 
 /**
@@ -262,6 +263,29 @@ const toBooking = (row: Record<string, unknown>): Booking => ({
 /* --------------------------------- api --------------------------------- */
 
 export const api = {
+  /** Resolve saved slugs from the API, so the wishlist never reads the bundled catalogue. */
+  async bySlugs(slugs: string[]): Promise<Property[]> {
+    const unique = Array.from(new Set(slugs.filter(Boolean)))
+    if (!unique.length) return []
+    try {
+      const res = await apiFetch<{ items?: Property[] }>(
+        `/properties?slugs=${encodeURIComponent(unique.join(','))}&perPage=${unique.length}`,
+      )
+      return res.items ?? []
+    } catch {
+      return properties.filter((p) => unique.includes(p.slug))
+    }
+  },
+
+  /** Amenity catalogue, maintained in the admin panel. */
+  async amenities(): Promise<Amenity[]> {
+    try {
+      return await apiFetch<Amenity[]>('/amenities')
+    } catch {
+      return AMENITIES
+    }
+  },
+
   async site(): Promise<SiteContent> {
     return apiFetch<SiteContent>('/site')
   },
