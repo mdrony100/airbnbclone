@@ -3,8 +3,15 @@ import { computed, ref } from 'vue'
 import { useDashboardStore } from '@/stores/dashboard'
 import StatCard from '@/components/dash/StatCard.vue'
 import StatusPill from '@/components/dash/StatusPill.vue'
+import DataTable, { type DataTableColumn } from '@/components/DataTable.vue'
 import { useToast } from '@/composables/useToast'
 import { money } from '@/utils/format'
+
+const payoutColumns: DataTableColumn[] = [
+  { key: 'date', label: 'Date' },
+  { key: 'reservation', label: 'Reservation' },
+  { key: 'net', label: 'Net', align: 'right' },
+]
 
 const dash = useDashboardStore()
 const toast = useToast()
@@ -38,26 +45,30 @@ async function connect(): Promise<void> {
     </div>
 
     <div class="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
-      <section class="card overflow-hidden">
-        <div class="flex items-center justify-between border-b border-line/70 px-5 py-4">
+      <section class="space-y-3">
+        <div class="flex items-center justify-between px-1">
           <p class="font-display text-lg">Payout history</p>
           <span class="text-xs text-muted">{{ dash.myPayouts.length }} entries</span>
         </div>
-        <div class="hidden grid-cols-[1fr_1fr_.8fr] gap-4 border-b border-line/70 px-5 py-2.5 text-[11px] font-semibold uppercase text-muted sm:grid">
-          <span>Date</span><span>Reservation</span><span class="text-right">Net</span>
-        </div>
-        <div v-for="p in dash.myPayouts" :key="p.id" class="grid gap-2 border-b border-line/60 px-5 py-3.5 text-sm last:border-0 sm:grid-cols-[1fr_1fr_.8fr] sm:items-center">
-          <p class="text-muted">{{ p.date }}</p>
-          <div>
-            <p class="font-medium">{{ p.reservationCode }}</p>
+        <DataTable
+          :items="dash.myPayouts"
+          :columns="payoutColumns"
+          :per-page="8"
+          empty-message="No payouts yet."
+          item-label="payouts"
+        >
+          <template #cell-date="{ item: p }">
+            <span class="text-muted">{{ p.date }}</span>
+          </template>
+          <template #cell-reservation="{ item: p }">
+            <p class="font-medium text-ink">{{ p.reservationCode }}</p>
             <p class="text-xs text-muted">{{ p.method }}</p>
-          </div>
-          <div class="sm:text-right">
-            <p class="font-semibold">{{ money(p.net) }}</p>
+          </template>
+          <template #cell-net="{ item: p }">
+            <p class="font-semibold text-ink">{{ money(p.net) }}</p>
             <StatusPill :status="p.status" class="mt-1" />
-          </div>
-        </div>
-        <p v-if="!dash.myPayouts.length" class="px-5 py-10 text-center text-sm text-muted">No payouts yet.</p>
+          </template>
+        </DataTable>
       </section>
 
       <aside class="space-y-4">

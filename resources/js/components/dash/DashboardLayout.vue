@@ -22,10 +22,14 @@ const userOpen = ref(false)
 watch(collapsed, (v) => localStorage.setItem('staynest.sidebar.collapsed', v ? '1' : '0'))
 watch(() => route.fullPath, () => { mobileOpen.value = false })
 
+const isGuestOnly = computed(() => (auth.user?.role ?? 'customer') === 'customer')
+
 onMounted(async () => {
   if (!dash.accounts.length) await dash.load(auth.accountId)
   else dash.setAccount(auth.accountId)
-  if (dash.mode === 'hosting' && dash.hostStatus !== 'approved') await dash.switchMode('traveling')
+  if (dash.mode === 'hosting' && (isGuestOnly.value || dash.hostStatus !== 'approved')) {
+    await dash.switchMode('traveling')
+  }
 })
 
 type NavItem = { to: string; label: string; icon: string; exact?: boolean; badge?: number }
@@ -35,7 +39,6 @@ const guestNav = computed<NavItem[]>(() => [
   { to: '/dashboard/trips', label: 'My trips', icon: 'ticket' },
   { to: '/dashboard/wishlists', label: 'Wishlists', icon: 'heart', badge: wishes.count },
   { to: '/dashboard/messages', label: 'Messages', icon: 'chat', badge: dash.unreadForGuest },
-  { to: '/dashboard/reviews', label: 'Reviews', icon: 'star' },
   { to: '/dashboard/account', label: 'Account', icon: 'user' },
 ])
 
@@ -50,10 +53,10 @@ const hostNav = computed<NavItem[]>(() => [
 ])
 
 const nav = computed(() => {
-  const base = dash.mode === 'hosting' ? hostNav.value : guestNav.value
+  const base = !isGuestOnly.value && dash.mode === 'hosting' ? hostNav.value : guestNav.value
   return auth.isAdmin ? [...base, { to: '/admin', label: 'Admin panel', icon: 'sliders' }] : base
 })
-const notifications = computed(() => (dash.mode === 'hosting' ? dash.hostNotifications : dash.guestNotifications))
+const notifications = computed(() => (!isGuestOnly.value && dash.mode === 'hosting' ? dash.hostNotifications : dash.guestNotifications))
 
 function isActive(item: { to: string; exact?: boolean }): boolean {
   return item.exact ? route.path === item.to : route.path.startsWith(item.to)
@@ -104,7 +107,7 @@ function signOut(): void {
           </button>
         </div>
 
-        <div class="px-3 pb-3" :class="collapsed ? 'lg:hidden' : ''">
+        <div v-if="!isGuestOnly" class="px-3 pb-3" :class="collapsed ? 'lg:hidden' : ''">
           <ModeSwitch class="w-full justify-center" />
         </div>
 

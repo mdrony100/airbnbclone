@@ -59,7 +59,7 @@ const fee = Math.round(example.nightly * example.nights * 0.09)
     </div>
 
     <section class="shell mt-16 grid gap-5 sm:grid-cols-2">
-      <article v-for="b in HOST_BENEFITS" :key="b.title" class="reveal rounded-card border border-line bg-white p-6">
+      <article v-for="b in HOST_BENEFITS" :key="b.title" class="rounded-card border border-line bg-white p-6 shadow-soft">
         <h3 class="font-display text-lg font-semibold">{{ b.title }}</h3>
         <p class="mt-2 text-sm leading-relaxed text-muted">{{ b.body }}</p>
       </article>

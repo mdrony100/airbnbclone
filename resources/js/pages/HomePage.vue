@@ -226,7 +226,7 @@ onMounted(async () => {
     </section>
 
     <!-- How it works -->
-    <section id="how-it-works" class="shell mt-20 scroll-mt-24 sm:mt-28">
+    <section id="how-it-works" class="shell mt-16 scroll-mt-24 sm:mt-20">
       <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
         <div>
           <p class="label">{{ copy.homeHowSubtitle }}</p>
@@ -240,7 +240,7 @@ onMounted(async () => {
           </div>
         </div>
         <ol class="space-y-4">
-          <li v-for="s in steps" :key="s.step" class="reveal flex gap-5 rounded-card border border-line bg-white p-6 shadow-soft">
+          <li v-for="s in steps" :key="s.step" class="flex gap-5 rounded-card border border-line bg-white p-6 shadow-soft">
             <span class="font-display text-2xl font-semibold text-coral">{{ s.step }}</span>
             <div>
               <h3 class="font-display text-lg font-semibold">{{ s.title }}</h3>
@@ -252,11 +252,11 @@ onMounted(async () => {
     </section>
 
     <!-- Testimonials -->
-    <section class="shell mt-20 sm:mt-28">
+    <section class="shell mt-16 sm:mt-20">
       <p class="label">{{ copy.homeTestimonialsSubtitle }}</p>
       <h2 class="section-title mt-2">{{ copy.homeTestimonialsTitle }}</h2>
       <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        <figure v-for="t in testimonials" :key="t.name" class="reveal flex flex-col rounded-card border border-line bg-white p-6 shadow-soft">
+        <figure v-for="t in testimonials" :key="t.name" class="flex flex-col rounded-card border border-line bg-white p-6 shadow-soft">
           <StarRating :value="t.rating" :size="13" />
           <blockquote class="mt-3 flex-1 text-sm leading-relaxed text-muted">“{{ t.text }}”</blockquote>
           <figcaption class="mt-5 text-sm">
@@ -269,7 +269,7 @@ onMounted(async () => {
     </section>
 
     <!-- Host CTA -->
-    <section class="shell mt-20 sm:mt-28">
+    <section class="shell mt-16 sm:mt-20">
       <div class="relative overflow-hidden rounded-[32px] bg-ink px-6 py-14 text-white sm:px-14">
         <div class="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-coral/25 blur-3xl" />
         <div class="relative grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">

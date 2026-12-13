@@ -3,6 +3,7 @@ import { computed, onMounted, reactive, ref } from 'vue'
 import AdminPageHeader from '@/components/admin/AdminPageHeader.vue'
 import AdminPill from '@/components/admin/AdminPill.vue'
 import AdminEmpty from '@/components/admin/AdminEmpty.vue'
+import DataTable from '@/components/DataTable.vue'
 import { adminApi } from '@/services/adminApi'
 import type { AdminDestinationRow, AdminFaqRow, AdminSettings, AdminTestimonialRow } from '@/types/admin'
 
@@ -354,33 +355,37 @@ onMounted(load)
         <button class="mt-3 rounded-pill bg-ink px-4 py-2 text-xs font-semibold text-paper disabled:opacity-50" :disabled="busy === 'new-destination'" @click="addDestination">Add destination</button>
       </section>
 
-      <AdminEmpty v-if="!destinations.length" message="No destinations yet." />
-      <div v-else class="space-y-3">
-        <article v-for="row in destinations" :key="row.slug" class="rounded-card border border-line bg-white p-4 shadow-soft">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-3">
-              <img v-if="row.photo" :src="row.photo" :alt="row.name" class="h-12 w-16 rounded-lg object-cover" />
-              <div>
-                <p class="font-semibold text-ink">{{ row.name }}, {{ row.state }}</p>
-                <p class="text-xs text-muted">{{ row.stayCount }} stays · sort {{ row.sort }}</p>
+      <DataTable :items="destinations" row-key="slug" :per-page="8" item-label="destinations">
+        <template #empty>
+          <AdminEmpty message="No destinations yet." />
+        </template>
+        <template #item="{ item: row }">
+          <article class="rounded-card border border-line bg-white p-4 shadow-soft">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <img v-if="row.photo" :src="row.photo" :alt="row.name" class="h-12 w-16 rounded-lg object-cover" />
+                <div>
+                  <p class="font-semibold text-ink">{{ row.name }}, {{ row.state }}</p>
+                  <p class="text-xs text-muted">{{ row.stayCount }} stays · sort {{ row.sort }}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <AdminPill :status="row.status" />
+                <button class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-ink" @click="toggleDestination(row)">{{ row.status === 'published' ? 'Hide' : 'Publish' }}</button>
+                <button class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-ink disabled:opacity-50" :disabled="busy === row.slug" @click="saveDestination(row)">Save</button>
+                <button class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-coral-dark" @click="removeDestination(row)">Delete</button>
               </div>
             </div>
-            <div class="flex items-center gap-2">
-              <AdminPill :status="row.status" />
-              <button class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-ink" @click="toggleDestination(row)">{{ row.status === 'published' ? 'Hide' : 'Publish' }}</button>
-              <button class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-ink disabled:opacity-50" :disabled="busy === row.slug" @click="saveDestination(row)">Save</button>
-              <button class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-coral-dark" @click="removeDestination(row)">Delete</button>
+            <div class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+              <input v-model="row.name" class="rounded-lg border border-line px-2 py-1.5 text-sm outline-none focus:border-coral" />
+              <input v-model="row.state" class="rounded-lg border border-line px-2 py-1.5 text-sm outline-none focus:border-coral" />
+              <input v-model="row.blurb" class="rounded-lg border border-line px-2 py-1.5 text-sm outline-none focus:border-coral" />
+              <input v-model="row.photo" placeholder="Photo URL" class="rounded-lg border border-line px-2 py-1.5 text-sm outline-none focus:border-coral" />
+              <input v-model.number="row.sort" type="number" min="0" class="rounded-lg border border-line px-2 py-1.5 text-sm outline-none focus:border-coral" />
             </div>
-          </div>
-          <div class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
-            <input v-model="row.name" class="rounded-lg border border-line px-2 py-1.5 text-sm outline-none focus:border-coral" />
-            <input v-model="row.state" class="rounded-lg border border-line px-2 py-1.5 text-sm outline-none focus:border-coral" />
-            <input v-model="row.blurb" class="rounded-lg border border-line px-2 py-1.5 text-sm outline-none focus:border-coral" />
-            <input v-model="row.photo" placeholder="Photo URL" class="rounded-lg border border-line px-2 py-1.5 text-sm outline-none focus:border-coral" />
-            <input v-model.number="row.sort" type="number" min="0" class="rounded-lg border border-line px-2 py-1.5 text-sm outline-none focus:border-coral" />
-          </div>
-        </article>
-      </div>
+          </article>
+        </template>
+      </DataTable>
     </template>
 
     <!-- faqs -->
@@ -392,21 +397,25 @@ onMounted(load)
         <button class="mt-3 rounded-pill bg-ink px-4 py-2 text-xs font-semibold text-paper disabled:opacity-50" :disabled="busy === 'new-faq'" @click="addFaq">Add question</button>
       </section>
 
-      <AdminEmpty v-if="!faqs.length" message="No questions yet." />
-      <div v-else class="space-y-3">
-        <article v-for="row in faqs" :key="row.id" class="rounded-card border border-line bg-white p-4 shadow-soft">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <AdminPill :status="row.status" />
-            <div class="flex gap-2">
-              <button class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-ink disabled:opacity-50" :disabled="busy === row.id" @click="saveFaq(row)">Save</button>
-              <button class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-ink" @click="toggleFaq(row)">{{ row.status === 'published' ? 'Hide' : 'Publish' }}</button>
-              <button class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-coral-dark" @click="removeFaq(row)">Delete</button>
+      <DataTable :items="faqs" :per-page="8" item-label="questions">
+        <template #empty>
+          <AdminEmpty message="No questions yet." />
+        </template>
+        <template #item="{ item: row }">
+          <article class="rounded-card border border-line bg-white p-4 shadow-soft">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <AdminPill :status="row.status" />
+              <div class="flex gap-2">
+                <button class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-ink disabled:opacity-50" :disabled="busy === row.id" @click="saveFaq(row)">Save</button>
+                <button class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-ink" @click="toggleFaq(row)">{{ row.status === 'published' ? 'Hide' : 'Publish' }}</button>
+                <button class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-coral-dark" @click="removeFaq(row)">Delete</button>
+              </div>
             </div>
-          </div>
-          <input v-model="row.q" class="mt-3 w-full rounded-lg border border-line px-2 py-1.5 text-sm font-semibold outline-none focus:border-coral" />
-          <textarea v-model="row.a" rows="2" class="mt-2 w-full rounded-lg border border-line px-2 py-1.5 text-sm outline-none focus:border-coral" />
-        </article>
-      </div>
+            <input v-model="row.q" class="mt-3 w-full rounded-lg border border-line px-2 py-1.5 text-sm font-semibold outline-none focus:border-coral" />
+            <textarea v-model="row.a" rows="2" class="mt-2 w-full rounded-lg border border-line px-2 py-1.5 text-sm outline-none focus:border-coral" />
+          </article>
+        </template>
+      </DataTable>
     </template>
 
     <!-- testimonials -->
@@ -424,28 +433,32 @@ onMounted(load)
         <button class="mt-3 rounded-pill bg-ink px-4 py-2 text-xs font-semibold text-paper disabled:opacity-50" :disabled="busy === 'new-story'" @click="addTestimonial">Add story</button>
       </section>
 
-      <AdminEmpty v-if="!testimonials.length" message="No guest stories yet." />
-      <div v-else class="space-y-3">
-        <article v-for="row in testimonials" :key="row.id" class="rounded-card border border-line bg-white p-4 shadow-soft">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <AdminPill :status="row.status" />
-            <div class="flex gap-2">
-              <button class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-ink disabled:opacity-50" :disabled="busy === row.id" @click="saveTestimonial(row)">Save</button>
-              <button class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-ink" @click="toggleTestimonial(row)">{{ row.status === 'published' ? 'Hide' : 'Publish' }}</button>
-              <button class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-coral-dark" @click="removeTestimonial(row)">Delete</button>
+      <DataTable :items="testimonials" :per-page="8" item-label="stories">
+        <template #empty>
+          <AdminEmpty message="No guest stories yet." />
+        </template>
+        <template #item="{ item: row }">
+          <article class="rounded-card border border-line bg-white p-4 shadow-soft">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <AdminPill :status="row.status" />
+              <div class="flex gap-2">
+                <button class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-ink disabled:opacity-50" :disabled="busy === row.id" @click="saveTestimonial(row)">Save</button>
+                <button class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-ink" @click="toggleTestimonial(row)">{{ row.status === 'published' ? 'Hide' : 'Publish' }}</button>
+                <button class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-coral-dark" @click="removeTestimonial(row)">Delete</button>
+              </div>
             </div>
-          </div>
-          <div class="mt-3 grid gap-2 sm:grid-cols-4">
-            <input v-model="row.name" class="rounded-lg border border-line px-2 py-1.5 text-sm font-semibold outline-none focus:border-coral" />
-            <input v-model="row.location" class="rounded-lg border border-line px-2 py-1.5 text-sm outline-none focus:border-coral" />
-            <select v-model.number="row.rating" class="rounded-lg border border-line px-2 py-1.5 text-sm outline-none focus:border-coral">
-              <option v-for="n in 5" :key="n" :value="n">{{ n }} stars</option>
-            </select>
-            <input v-model.number="row.sort" type="number" min="0" class="rounded-lg border border-line px-2 py-1.5 text-sm outline-none focus:border-coral" />
-          </div>
-          <textarea v-model="row.text" rows="2" class="mt-2 w-full rounded-lg border border-line px-2 py-1.5 text-sm outline-none focus:border-coral" />
-        </article>
-      </div>
+            <div class="mt-3 grid gap-2 sm:grid-cols-4">
+              <input v-model="row.name" class="rounded-lg border border-line px-2 py-1.5 text-sm font-semibold outline-none focus:border-coral" />
+              <input v-model="row.location" class="rounded-lg border border-line px-2 py-1.5 text-sm outline-none focus:border-coral" />
+              <select v-model.number="row.rating" class="rounded-lg border border-line px-2 py-1.5 text-sm outline-none focus:border-coral">
+                <option v-for="n in 5" :key="n" :value="n">{{ n }} stars</option>
+              </select>
+              <input v-model.number="row.sort" type="number" min="0" class="rounded-lg border border-line px-2 py-1.5 text-sm outline-none focus:border-coral" />
+            </div>
+            <textarea v-model="row.text" rows="2" class="mt-2 w-full rounded-lg border border-line px-2 py-1.5 text-sm outline-none focus:border-coral" />
+          </article>
+        </template>
+      </DataTable>
     </template>
   </div>
 </template>

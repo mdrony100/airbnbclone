@@ -14,7 +14,8 @@ class Booking extends Model
     protected $fillable = [
         'id', 'code', 'property_id', 'guest_user_id', 'host_user_id', 'check_in', 'check_out', 'guests',
         'first_name', 'last_name', 'email', 'phone', 'message', 'nights', 'nightly', 'cleaning',
-        'platform', 'tax', 'total', 'status', 'payment_status', 'policy', 'failure_reason',
+        'platform', 'tax', 'total', 'status', 'payment_status', 'payment_method', 'payment_provider_id',
+        'payment_transaction_id', 'paid_at', 'policy', 'failure_reason',
         'canceled_at', 'refund_amount', 'reservation_code',
     ];
 
@@ -24,6 +25,7 @@ class Booking extends Model
             'check_in' => 'date',
             'check_out' => 'date',
             'canceled_at' => 'datetime',
+            'paid_at' => 'datetime',
             'nights' => 'integer',
             'nightly' => 'integer',
             'cleaning' => 'integer',

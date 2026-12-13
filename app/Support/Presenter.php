@@ -148,6 +148,10 @@ class Presenter
                 'total' => (int) $b->total,
             ],
             'status' => $b->status,
+            'paymentStatus' => $b->payment_status,
+            'paymentMethod' => $b->payment_method,
+            'paymentTransactionId' => $b->payment_transaction_id,
+            'paidAt' => $b->paid_at?->toISOString(),
             'createdAt' => $b->created_at?->toISOString(),
             'failureReason' => $b->failure_reason,
         ];

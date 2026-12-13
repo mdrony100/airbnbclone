@@ -1,13 +1,32 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import ReservationRow from '@/components/dash/ReservationRow.vue'
+import { computed, onMounted, ref } from 'vue'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
+import StatusPill from '@/components/dash/StatusPill.vue'
 import EmptyState from '@/components/dash/EmptyState.vue'
+import DataTable, { type DataTableColumn } from '@/components/DataTable.vue'
+import { useAuthStore } from '@/stores/auth'
 import { useDashboardStore } from '@/stores/dashboard'
+import { dateShort, money } from '@/utils/format'
 
+const columns: DataTableColumn[] = [
+  { key: 'property', label: 'Property' },
+  { key: 'dates', label: 'Dates' },
+  { key: 'host', label: 'Host' },
+  { key: 'total', label: 'Total', align: 'right' },
+  { key: 'status', label: 'Status' },
+  { key: 'actions', label: '', align: 'right' },
+]
+
+const auth = useAuthStore()
 const dash = useDashboardStore()
 const route = useRoute()
 const router = useRouter()
+
+onMounted(() => {
+  if (auth.accountId && dash.accounts.length) {
+    dash.refresh().catch(() => {})
+  }
+})
 
 type Tab = 'upcoming' | 'completed' | 'canceled'
 const tab = ref<Tab>((route.query.tab as Tab) ?? 'upcoming')
@@ -52,16 +71,43 @@ function select(next: Tab): void {
       </button>
     </div>
 
-    <div v-if="list.length" class="space-y-3">
-      <ReservationRow v-for="r in list" :key="r.code" :reservation="r" role="guest" />
-    </div>
-    <EmptyState
-      v-else
-      :title="tab === 'upcoming' ? 'No upcoming trips' : tab === 'completed' ? 'No completed stays yet' : 'Nothing cancelled'"
-      body="Search the catalogue and book a demo stay to see it appear here."
-      icon="ticket"
-      action="Find a stay"
-      @action="router.push('/search')"
-    />
+    <DataTable :items="list" :columns="columns" row-key="code" :per-page="10" item-label="trips">
+      <template #empty>
+        <EmptyState
+          :title="tab === 'upcoming' ? 'No upcoming trips' : tab === 'completed' ? 'No completed stays yet' : 'Nothing cancelled'"
+          body="Search the catalogue and book a demo stay to see it appear here."
+          icon="ticket"
+          action="Find a stay"
+          @action="router.push('/search')"
+        />
+      </template>
+      <template #cell-property="{ item: r }">
+        <div class="flex items-center gap-3">
+          <img :src="r.propertyPhoto" :alt="r.propertyTitle" class="h-12 w-16 shrink-0 rounded-lg object-cover" loading="lazy" />
+          <div class="min-w-0">
+            <p class="font-semibold text-ink">{{ r.propertyTitle }}</p>
+            <p class="font-mono text-[11px] text-muted">{{ r.reference }}</p>
+          </div>
+        </div>
+      </template>
+      <template #cell-dates="{ item: r }">
+        <p class="text-xs text-ink">{{ dateShort(r.checkIn) }} – {{ dateShort(r.checkOut) }}</p>
+        <p class="text-[11px] text-muted">{{ r.guests }} guest{{ r.guests > 1 ? 's' : '' }}</p>
+      </template>
+      <template #cell-host="{ item: r }">
+        <span class="text-xs text-muted">{{ r.hostName }}</span>
+      </template>
+      <template #cell-total="{ item: r }">
+        <span class="font-semibold text-ink">{{ money(r.breakdown.total) }}</span>
+      </template>
+      <template #cell-status="{ item: r }">
+        <StatusPill :status="r.status" />
+      </template>
+      <template #cell-actions="{ item: r }">
+        <RouterLink :to="`/dashboard/trips/${r.code}`" class="text-xs font-semibold text-coral hover:underline">
+          View
+        </RouterLink>
+      </template>
+    </DataTable>
   </div>
 </template>

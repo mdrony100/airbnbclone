@@ -2,10 +2,12 @@
 import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
+import { useDashboardStore } from '@/stores/dashboard'
 import { useToast } from '@/composables/useToast'
 import AuthCard from '@/components/AuthCard.vue'
 
 const auth = useAuthStore()
+const dash = useDashboardStore()
 const router = useRouter()
 const route = useRoute()
 const busy = ref('')
@@ -18,8 +20,13 @@ async function submit(): Promise<void> {
   error.value = ''
   try {
     await auth.login(email.value, password.value)
+    await dash.load(auth.accountId).catch(() => {})
     push('Signed in')
-    router.push((route.query.next as string) || '/dashboard')
+    const next = route.query.next as string | undefined
+    if (next) await router.push(next)
+    else if (auth.role === 'admin') await router.push('/admin')
+    else if (auth.role === 'host') await router.push('/dashboard/host')
+    else await router.push('/dashboard')
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Could not sign in.'
   }

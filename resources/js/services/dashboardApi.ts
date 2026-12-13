@@ -143,6 +143,22 @@ export const dashboardApi = {
     return updated
   },
 
+  async listConversations(): Promise<Conversation[]> {
+    const rows = await apiFetch<Conversation[]>('/conversations', { auth: true })
+    if (cache) cache.conversations = rows
+    return rows
+  },
+
+  async openConversation(reservationCode: string): Promise<Conversation> {
+    const conv = await apiFetch<Conversation>('/conversations', {
+      method: 'POST',
+      auth: true,
+      body: JSON.stringify({ reservationCode }),
+    })
+    if (cache) upsert(cache.conversations, conv)
+    return conv
+  },
+
   async sendMessage(conversationId: string, from: 'guest' | 'host', _authorName: string, body: string): Promise<Conversation> {
     const updated = await apiFetch<Conversation>(`/conversations/${encodeURIComponent(conversationId)}/messages`, {
       method: 'POST',

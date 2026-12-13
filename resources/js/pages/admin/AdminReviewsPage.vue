@@ -4,6 +4,7 @@ import AdminPageHeader from '@/components/admin/AdminPageHeader.vue'
 import AdminStatCard from '@/components/admin/AdminStatCard.vue'
 import AdminPill from '@/components/admin/AdminPill.vue'
 import AdminEmpty from '@/components/admin/AdminEmpty.vue'
+import DataTable from '@/components/DataTable.vue'
 import { adminApi, shortDate } from '@/services/adminApi'
 import type { AdminReviewRow, ReviewStatus } from '@/types/admin'
 
@@ -73,51 +74,60 @@ onMounted(load)
     <p v-if="error" class="rounded-xl bg-coral-soft px-4 py-3 text-sm text-coral-dark">{{ error }}</p>
     <p v-if="notice" class="rounded-xl bg-moss/10 px-4 py-3 text-sm text-moss">{{ notice }}</p>
 
-    <div class="flex flex-wrap items-center gap-3 rounded-card border border-line bg-white p-3 shadow-soft">
-      <select v-model="status" class="rounded-xl border border-line px-3 py-2 text-sm capitalize outline-none focus:border-coral">
-        <option value="all">All reviews</option>
-        <option value="published">Published</option>
-        <option value="hidden">Hidden</option>
-      </select>
-      <select v-model.number="rating" class="rounded-xl border border-line px-3 py-2 text-sm outline-none focus:border-coral">
-        <option :value="0">Any rating</option>
-        <option v-for="n in 5" :key="n" :value="n">{{ n }} stars</option>
-      </select>
-      <span class="text-xs text-muted">{{ meta.total }} reviews</span>
-    </div>
-
-    <div v-if="loading" class="text-sm text-muted">Loading reviews…</div>
-    <AdminEmpty v-else-if="!rows.length" message="No reviews match these filters." />
-    <div v-else class="space-y-3">
-      <article v-for="row in rows" :key="row.id" class="rounded-card border border-line bg-white p-4 shadow-soft">
-        <div class="flex flex-wrap items-start justify-between gap-3">
-          <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-sm font-semibold text-ink">{{ row.guestName }}</span>
-              <span class="text-xs text-coral-dark">{{ '★'.repeat(row.rating) }}</span>
-              <AdminPill :status="row.status" />
-            </div>
-            <p class="mt-1 text-xs text-muted">{{ row.propertyTitle }} · host {{ row.hostName }} · {{ shortDate(row.at) }}</p>
-            <p class="mt-2 max-w-3xl text-sm text-ink">{{ row.text }}</p>
-            <p v-if="row.hostReply" class="mt-2 max-w-3xl rounded-xl bg-sand/50 px-3 py-2 text-xs text-muted">Host replied: {{ row.hostReply }}</p>
-          </div>
-          <button
-            class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold"
-            :class="row.status === 'hidden' ? 'bg-ink text-paper' : 'text-coral-dark hover:bg-coral-soft'"
-            @click="moderate(row, row.status === 'hidden' ? 'published' : 'hidden')"
-          >
-            {{ row.status === 'hidden' ? 'Publish' : 'Hide' }}
-          </button>
+    <DataTable
+      :items="rows"
+      :loading="loading"
+      loading-text="Loading reviews…"
+      :server-side="true"
+      :page="meta.page"
+      :total="meta.total"
+      :total-pages="meta.pages"
+      :per-page="meta.perPage"
+      item-label="reviews"
+      @page-change="go"
+    >
+      <template #toolbar>
+        <div class="flex flex-wrap items-center gap-3 rounded-card border border-line bg-white p-3 shadow-soft">
+          <select v-model="status" class="rounded-xl border border-line px-3 py-2 text-sm capitalize outline-none focus:border-coral">
+            <option value="all">All reviews</option>
+            <option value="published">Published</option>
+            <option value="hidden">Hidden</option>
+          </select>
+          <select v-model.number="rating" class="rounded-xl border border-line px-3 py-2 text-sm outline-none focus:border-coral">
+            <option :value="0">Any rating</option>
+            <option v-for="n in 5" :key="n" :value="n">{{ n }} stars</option>
+          </select>
+          <span class="text-xs text-muted">{{ meta.total }} reviews</span>
         </div>
-      </article>
-    </div>
+      </template>
 
-    <div class="flex items-center justify-between text-xs text-muted">
-      <span>Page {{ meta.page }} of {{ Math.max(1, meta.pages) }}</span>
-      <div class="flex gap-2">
-        <button class="rounded-pill border border-line px-3 py-1.5 font-semibold text-ink disabled:opacity-40" :disabled="meta.page <= 1" @click="go(meta.page - 1)">Previous</button>
-        <button class="rounded-pill border border-line px-3 py-1.5 font-semibold text-ink disabled:opacity-40" :disabled="meta.page >= meta.pages" @click="go(meta.page + 1)">Next</button>
-      </div>
-    </div>
+      <template #empty>
+        <AdminEmpty message="No reviews match these filters." />
+      </template>
+
+      <template #item="{ item: row }">
+        <article class="rounded-card border border-line bg-white p-4 shadow-soft">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-semibold text-ink">{{ row.guestName }}</span>
+                <span class="text-xs text-coral-dark">{{ '★'.repeat(row.rating) }}</span>
+                <AdminPill :status="row.status" />
+              </div>
+              <p class="mt-1 text-xs text-muted">{{ row.propertyTitle }} · host {{ row.hostName }} · {{ shortDate(row.at) }}</p>
+              <p class="mt-2 max-w-3xl text-sm text-ink">{{ row.text }}</p>
+              <p v-if="row.hostReply" class="mt-2 max-w-3xl rounded-xl bg-sand/50 px-3 py-2 text-xs text-muted">Host replied: {{ row.hostReply }}</p>
+            </div>
+            <button
+              class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold"
+              :class="row.status === 'hidden' ? 'bg-ink text-paper' : 'text-coral-dark hover:bg-coral-soft'"
+              @click="moderate(row, row.status === 'hidden' ? 'published' : 'hidden')"
+            >
+              {{ row.status === 'hidden' ? 'Publish' : 'Hide' }}
+            </button>
+          </div>
+        </article>
+      </template>
+    </DataTable>
   </div>
 </template>

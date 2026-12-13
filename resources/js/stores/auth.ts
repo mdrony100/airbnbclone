@@ -50,7 +50,7 @@ export const useAuthStore = defineStore('auth', () => {
     try {
       user.value = await api.login(email, password)
       role.value = user.value?.role ?? 'customer'
-      rememberAccount(accountIdForEmail(email) ?? DEMO_ACCOUNTS.guest.id)
+      rememberAccount(user.value?.id ?? accountIdForEmail(email) ?? DEMO_ACCOUNTS.guest.id)
     } finally {
       loading.value = false
     }
@@ -61,19 +61,21 @@ export const useAuthStore = defineStore('auth', () => {
     try {
       user.value = await api.register(name, email, password)
       role.value = user.value?.role ?? 'customer'
-      rememberAccount(accountIdForEmail(email) ?? DEMO_ACCOUNTS.guest.id)
+      rememberAccount(user.value?.id ?? accountIdForEmail(email) ?? DEMO_ACCOUNTS.guest.id)
     } finally {
       loading.value = false
     }
   }
 
   /** Demo-only shortcut so reviewers can enter either side of the marketplace. */
-  function demoSignIn(role: 'guest' | 'host'): string {
-    const account = DEMO_ACCOUNTS[role]
+  function demoSignIn(nextRole: 'guest' | 'host'): string {
+    const account = DEMO_ACCOUNTS[nextRole]
+    role.value = nextRole === 'host' ? 'host' : 'customer'
     user.value = {
-      name: role === 'guest' ? 'Ada Lovelace' : 'Marisol Vega',
+      name: nextRole === 'guest' ? 'Ada Lovelace' : 'Marisol Vega',
       email: account.email,
       verified: true,
+      role: role.value,
     }
     rememberAccount(account.id)
     return account.id
@@ -86,6 +88,7 @@ export const useAuthStore = defineStore('auth', () => {
   function logout(): void {
     api.logout()
     user.value = null
+    role.value = 'customer'
     rememberAccount(null)
   }
 

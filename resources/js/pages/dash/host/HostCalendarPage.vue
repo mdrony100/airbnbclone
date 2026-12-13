@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { addDays, monthMatrix, todayISO } from '@/utils/dates'
 import { useDashboardStore } from '@/stores/dashboard'
@@ -12,7 +12,17 @@ const route = useRoute()
 const toast = useToast()
 
 const listingId = ref<string>(String(route.query.listing ?? dash.publishedListings[0]?.id ?? dash.myListings[0]?.id ?? ''))
+watch(
+  () => dash.myListings,
+  (list) => {
+    if (!listingId.value && list.length) {
+      listingId.value = dash.publishedListings[0]?.id ?? list[0].id
+    }
+  },
+  { immediate: true },
+)
 const listing = computed(() => dash.listing(listingId.value))
+const savingDates = ref<Set<string>>(new Set())
 const cursor = computed(() => {
   const d = new Date()
   return { y: d.getFullYear(), m: d.getMonth() }
@@ -47,16 +57,32 @@ function stateOf(iso: string): 'past' | 'booked' | 'blocked' | 'free' {
   return listing.value?.blocked.includes(iso) ? 'blocked' : 'free'
 }
 
+let saveQueue: Promise<void> = Promise.resolve()
+
 async function toggle(iso: string): Promise<void> {
   if (!listing.value) return
   const s = stateOf(iso)
   if (s === 'past') return toast.push('Past dates cannot be changed.', 'error')
   if (s === 'booked') return toast.push('That night belongs to a confirmed reservation.', 'error')
+  const id = listing.value.id
   const next = s === 'blocked'
     ? listing.value.blocked.filter((d) => d !== iso)
     : [...listing.value.blocked, iso].sort()
-  await dash.setBlockedDates(listing.value.id, next)
-  toast.push(s === 'blocked' ? 'Night reopened for bookings.' : 'Night blocked.', 'success')
+
+  savingDates.value.add(iso)
+  saveQueue = saveQueue
+    .catch(() => {})
+    .then(async () => {
+      try {
+        await dash.setBlockedDates(id, next)
+        toast.push(s === 'blocked' ? 'Night reopened for bookings.' : 'Night blocked.', 'success')
+      } catch (e) {
+        toast.push(e instanceof Error ? e.message : 'Could not update calendar date.', 'error')
+      } finally {
+        savingDates.value.delete(iso)
+      }
+    })
+  await saveQueue
 }
 
 const blockedCount = computed(() => listing.value?.blocked.length ?? 0)

@@ -4,7 +4,17 @@ import { RouterLink } from 'vue-router'
 import { useDashboardStore } from '@/stores/dashboard'
 import StatusPill from '@/components/dash/StatusPill.vue'
 import EmptyState from '@/components/dash/EmptyState.vue'
+import DataTable, { type DataTableColumn } from '@/components/DataTable.vue'
 import { money } from '@/utils/format'
+
+const columns: DataTableColumn[] = [
+  { key: 'guest', label: 'Guest and stay' },
+  { key: 'dates', label: 'Dates' },
+  { key: 'property', label: 'Property' },
+  { key: 'total', label: 'Total' },
+  { key: 'status', label: 'Status' },
+  { key: 'actions', label: '', align: 'right' },
+]
 
 const dash = useDashboardStore()
 const status = ref('all')
@@ -56,23 +66,29 @@ const clear = (): void => { status.value = 'all'; listingId.value = 'all'; from.
       </div>
     </section>
 
-    <EmptyState v-if="!rows.length" icon="calendar" title="No reservations match" body="Try a different status, property or date." />
-
-    <div v-else class="card overflow-hidden">
-      <div class="hidden grid-cols-[1.6fr_1fr_1fr_.9fr_.8fr_.5fr] gap-4 border-b border-line/70 px-5 py-3 text-[11px] font-semibold uppercase tracking-wide text-muted md:grid">
-        <span>Guest and stay</span><span>Dates</span><span>Property</span><span>Total</span><span>Status</span><span />
-      </div>
-      <div v-for="r in rows" :key="r.code" class="grid gap-3 border-b border-line/60 px-5 py-4 text-sm last:border-0 md:grid-cols-[1.6fr_1fr_1fr_.9fr_.8fr_.5fr] md:items-center">
-        <div>
-          <p class="font-medium">{{ r.guestName }}</p>
-          <p class="text-xs text-muted">{{ r.guests }} guests · {{ r.code }}</p>
-        </div>
-        <p class="text-xs text-muted">{{ r.checkIn }} → {{ r.checkOut }}</p>
-        <p class="text-xs">{{ r.propertyTitle }}</p>
-        <p class="font-medium">{{ money(r.breakdown.total) }}</p>
+    <DataTable :items="rows" :columns="columns" row-key="code" :per-page="10" item-label="reservations">
+      <template #empty>
+        <EmptyState icon="calendar" title="No reservations match" body="Try a different status, property or date." />
+      </template>
+      <template #cell-guest="{ item: r }">
+        <p class="font-medium text-ink">{{ r.guestName }}</p>
+        <p class="text-xs text-muted">{{ r.guests }} guests · {{ r.code }}</p>
+      </template>
+      <template #cell-dates="{ item: r }">
+        <span class="text-xs text-muted">{{ r.checkIn }} → {{ r.checkOut }}</span>
+      </template>
+      <template #cell-property="{ item: r }">
+        <span class="text-xs text-ink">{{ r.propertyTitle }}</span>
+      </template>
+      <template #cell-total="{ item: r }">
+        <span class="font-medium text-ink">{{ money(r.breakdown.total) }}</span>
+      </template>
+      <template #cell-status="{ item: r }">
         <StatusPill :status="r.status" />
+      </template>
+      <template #cell-actions="{ item: r }">
         <RouterLink :to="`/dashboard/host/reservations/${r.code}`" class="text-xs font-semibold text-coral hover:underline">Open</RouterLink>
-      </div>
-    </div>
+      </template>
+    </DataTable>
   </div>
 </template>

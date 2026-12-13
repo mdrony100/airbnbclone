@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import type { Property } from '@/types'
+import type { PaymentConfig, PaymentMethod, Property } from '@/types'
 import { api, isRangeAvailable, priceBreakdown } from '@/services/api'
 import { dateLong, money } from '@/utils/format'
 import { nightsBetween } from '@/utils/dates'
@@ -19,6 +19,8 @@ const loading = ref(true)
 const submitting = ref(false)
 const error = ref('')
 const accepted = ref(false)
+const paymentMethod = ref<PaymentMethod>('stripe')
+const paymentConfig = ref<PaymentConfig | null>(null)
 const cardNumber = ref('4242 4242 4242 4242')
 const expiry = ref('12 / 30')
 const cvc = ref('123')
@@ -31,7 +33,12 @@ const nights = computed(() => nightsBetween(checkIn.value, checkOut.value))
 const totals = computed(() => (property.value && nights.value ? priceBreakdown(property.value, checkIn.value, checkOut.value) : null))
 
 onMounted(async () => {
-  property.value = await api.property(String(route.params.slug))
+  const [prop, cfg] = await Promise.all([
+    api.property(String(route.params.slug)),
+    api.paymentConfig().catch(() => null),
+  ])
+  property.value = prop
+  paymentConfig.value = cfg
   loading.value = false
   if (!property.value) return
   if (!nights.value || !isRangeAvailable(property.value, checkIn.value, checkOut.value)) {
@@ -52,7 +59,9 @@ function validate(): boolean {
   if (!g.lastName.trim()) e.lastName = 'Last name is required.'
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(g.email)) e.email = 'Enter a valid email address.'
   if (g.phone.replace(/\D/g, '').length < 7) e.phone = 'Enter a contact number for the host.'
-  if (cardNumber.value.replace(/\s/g, '').length < 15) e.card = 'Enter a card number (demo).'
+  if (paymentMethod.value === 'card_demo' && cardNumber.value.replace(/\s/g, '').length < 15) {
+    e.card = 'Enter a card number (demo).'
+  }
   if (!accepted.value) e.accepted = 'Please accept the house rules and cancellation policy.'
   errors.value = e
   return Object.keys(e).length === 0
@@ -73,9 +82,37 @@ async function submit(): Promise<void> {
       checkOut: checkOut.value,
       guests: guests.value,
       guest: { ...booking.guest },
+      paymentMethod: paymentMethod.value,
     })
     booking.current = created
     booking.setDraft({ propertySlug: property.value.slug, checkIn: checkIn.value, checkOut: checkOut.value, guests: guests.value })
+
+    if (paymentMethod.value === 'stripe') {
+      const session = await api.createStripeCheckout(created.code)
+      if (session.mode === 'live') {
+        window.location.href = session.url
+        return
+      }
+      router.push({
+        name: 'booking-processing',
+        query: { code: created.code, provider: 'stripe', session_id: session.sessionId, mode: 'sandbox' },
+      })
+      return
+    }
+
+    if (paymentMethod.value === 'paypal') {
+      const order = await api.createPayPalOrder(created.code)
+      if (order.mode === 'live') {
+        window.location.href = order.approveUrl
+        return
+      }
+      router.push({
+        name: 'booking-processing',
+        query: { code: created.code, provider: 'paypal', token: order.orderId, mode: 'sandbox' },
+      })
+      return
+    }
+
     router.push({ name: 'booking-processing', query: { code: created.code, card: cardNumber.value.replace(/\s/g, '') } })
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Something went wrong creating the booking.'
@@ -99,7 +136,7 @@ async function submit(): Promise<void> {
     <div v-else-if="property" class="mt-4 grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-start">
       <div>
         <h1 class="font-display text-3xl sm:text-4xl">Confirm and pay</h1>
-        <p class="mt-2 text-sm text-muted">Demo checkout. No card is charged and no reservation is really made.</p>
+        <p class="mt-2 text-sm text-muted">Choose Stripe, PayPal, or the demo card simulation to complete your reservation.</p>
 
         <div v-if="error" class="mt-5 flex items-start gap-2 rounded-2xl border border-coral/30 bg-coral-soft p-4 text-sm text-coral-dark">
           <AppIcon name="alert" :size="17" class="mt-0.5 shrink-0" /> {{ error }}
@@ -141,14 +178,75 @@ async function submit(): Promise<void> {
           </div>
         </section>
 
-        <!-- demo payment -->
+        <!-- payment method -->
         <section class="mt-8">
           <div class="flex items-center justify-between">
-            <h2 class="font-display text-xl">Payment</h2>
-            <span class="rounded-pill bg-coral-soft px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-coral-dark">Simulation</span>
+            <h2 class="font-display text-xl">Pay with</h2>
+            <span class="flex items-center gap-1.5 text-xs text-muted">
+              <AppIcon name="lock" :size="13" /> Encrypted checkout
+            </span>
           </div>
-          <p class="mt-1.5 text-sm text-muted">This is a demo payment step. Do not enter a real card. Use 4242 4242 4242 4242 to succeed, or a number ending 0002 to see the failure screen.</p>
-          <div class="mt-4 rounded-2xl border border-line bg-white p-4" :data-error="!!errors.card">
+
+          <div class="mt-4 space-y-3">
+            <!-- Stripe -->
+            <label
+              class="flex cursor-pointer items-start gap-3 rounded-2xl border bg-white p-4 transition"
+              :class="paymentMethod === 'stripe' ? 'border-coral ring-1 ring-coral/30' : 'border-line hover:border-ink/30'"
+            >
+              <input v-model="paymentMethod" type="radio" value="stripe" class="mt-1 h-4 w-4 accent-coral" />
+              <div class="flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-semibold text-ink">Credit or debit card (Stripe)</span>
+                  <span class="rounded-pill px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide"
+                        :class="paymentConfig?.stripe.enabled ? 'bg-moss/10 text-moss' : 'bg-sand text-muted'">
+                    {{ paymentConfig?.stripe.enabled ? 'Live' : 'Sandbox' }}
+                  </span>
+                </div>
+                <p class="mt-1 text-xs text-muted">
+                  Pay securely with Visa, Mastercard, or American Express via Stripe Checkout.
+                </p>
+              </div>
+            </label>
+
+            <!-- PayPal -->
+            <label
+              class="flex cursor-pointer items-start gap-3 rounded-2xl border bg-white p-4 transition"
+              :class="paymentMethod === 'paypal' ? 'border-coral ring-1 ring-coral/30' : 'border-line hover:border-ink/30'"
+            >
+              <input v-model="paymentMethod" type="radio" value="paypal" class="mt-1 h-4 w-4 accent-coral" />
+              <div class="flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-semibold text-ink">PayPal</span>
+                  <span class="rounded-pill px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide"
+                        :class="paymentConfig?.paypal.enabled ? 'bg-moss/10 text-moss' : 'bg-sand text-muted'">
+                    {{ paymentConfig?.paypal.enabled ? paymentConfig.paypal.mode : 'Sandbox' }}
+                  </span>
+                </div>
+                <p class="mt-1 text-xs text-muted">
+                  You will be redirected to PayPal to authorize and complete your payment.
+                </p>
+              </div>
+            </label>
+
+            <!-- Demo Card Simulation -->
+            <label
+              class="flex cursor-pointer items-start gap-3 rounded-2xl border bg-white p-4 transition"
+              :class="paymentMethod === 'card_demo' ? 'border-coral ring-1 ring-coral/30' : 'border-line hover:border-ink/30'"
+            >
+              <input v-model="paymentMethod" type="radio" value="card_demo" class="mt-1 h-4 w-4 accent-coral" />
+              <div class="flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-semibold text-ink">Demo card simulation</span>
+                  <span class="rounded-pill bg-coral-soft px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-coral-dark">Simulation</span>
+                </div>
+                <p class="mt-1 text-xs text-muted">
+                  Test success (4242 4242 4242 4242) or decline (ending 0002) without external redirects.
+                </p>
+              </div>
+            </label>
+          </div>
+
+          <div v-if="paymentMethod === 'card_demo'" class="mt-4 rounded-2xl border border-line bg-white p-4" :data-error="!!errors.card">
             <label>
               <span class="label mb-2 block">Card number</span>
               <input v-model="cardNumber" inputmode="numeric" class="field font-mono tracking-wider" :class="errors.card ? '!border-coral' : ''" />
@@ -182,7 +280,9 @@ async function submit(): Promise<void> {
         </section>
 
         <button class="mt-7 w-full btn-primary sm:w-auto sm:min-w-[16rem]" :disabled="submitting || (!!error && !totals)" @click="submit">
-          <span v-if="submitting" class="flex items-center gap-2"><span class="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" /> Creating booking…</span>
+          <span v-if="submitting" class="flex items-center gap-2"><span class="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" /> Redirecting to payment…</span>
+          <span v-else-if="paymentMethod === 'stripe'">Pay with Stripe{{ totals ? ` · ${money(totals.total)}` : '' }}</span>
+          <span v-else-if="paymentMethod === 'paypal'">Pay with PayPal{{ totals ? ` · ${money(totals.total)}` : '' }}</span>
           <span v-else>Confirm demo booking{{ totals ? ` · ${money(totals.total)}` : '' }}</span>
         </button>
       </div>

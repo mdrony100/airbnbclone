@@ -11,12 +11,27 @@ const stage = ref('Contacting the payment provider…')
 
 onMounted(async () => {
   const code = String(route.query.code ?? '')
+  const provider = String(route.query.provider ?? '')
+  const sessionId = route.query.session_id ? String(route.query.session_id) : undefined
+  const paypalToken = route.query.token ? String(route.query.token) : undefined
   const card = String(route.query.card ?? '4242424242424242')
   if (!code) { router.replace('/search'); return }
+
   window.setTimeout(() => { stage.value = 'Confirming your reservation…' }, 700)
   window.setTimeout(() => { stage.value = 'Almost there…' }, 1200)
+
   try {
-    const result = await api.confirmBooking(code, card)
+    let result
+    if (provider === 'stripe') {
+      stage.value = 'Verifying Stripe payment…'
+      result = await api.verifyStripeCheckout(code, sessionId)
+    } else if (provider === 'paypal') {
+      stage.value = 'Capturing PayPal payment…'
+      result = await api.capturePayPalOrder(code, paypalToken)
+    } else {
+      result = await api.confirmBooking(code, card)
+    }
+
     booking.current = result
     router.replace(result.status === 'confirmed' ? { name: 'booking-success', params: { code } } : { name: 'booking-failed', params: { code } })
   } catch {
@@ -36,7 +51,7 @@ onMounted(async () => {
     <h1 class="mt-8 font-display text-3xl">Processing your booking</h1>
     <p class="mt-2 text-sm text-muted">{{ stage }}</p>
     <p class="mt-8 max-w-sm text-xs leading-relaxed text-muted">
-      This is the demo payment simulation. It holds for a couple of seconds so you can see the processing state, then resolves.
+      Please do not close this tab while we finalize your payment and reservation.
     </p>
   </div>
 </template>

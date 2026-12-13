@@ -178,6 +178,19 @@ export const useDashboardStore = defineStore('dashboard', () => {
     await refresh()
   }
 
+  async function refreshConversations(): Promise<void> {
+    const rows = await dashboardApi.listConversations()
+    conversations.value = rows
+  }
+
+  async function openConversation(reservationCode: string): Promise<string> {
+    const conv = await dashboardApi.openConversation(reservationCode)
+    const idx = conversations.value.findIndex((c) => c.id === conv.id)
+    if (idx >= 0) conversations.value[idx] = conv
+    else conversations.value.unshift(conv)
+    return conv.id
+  }
+
   async function sendMessage(conversationId: string, body: string): Promise<void> {
     const account = me.value
     if (!account) return
@@ -222,9 +235,22 @@ export const useDashboardStore = defineStore('dashboard', () => {
   }
 
   async function setBlockedDates(id: string, dates: string[]): Promise<void> {
-    const updated = await dashboardApi.setBlockedDates(id, dates)
     const idx = listings.value.findIndex((l) => l.id === id)
-    if (idx >= 0) listings.value[idx] = updated
+    const previous = idx >= 0 ? [...listings.value[idx].blocked] : null
+    if (idx >= 0) {
+      listings.value[idx] = { ...listings.value[idx], blocked: [...dates] }
+    }
+    try {
+      const updated = await dashboardApi.setBlockedDates(id, dates)
+      const currentIdx = listings.value.findIndex((l) => l.id === id)
+      if (currentIdx >= 0) listings.value[currentIdx] = updated
+    } catch (e) {
+      const currentIdx = listings.value.findIndex((l) => l.id === id)
+      if (currentIdx >= 0 && previous !== null) {
+        listings.value[currentIdx] = { ...listings.value[currentIdx], blocked: previous }
+      }
+      throw e
+    }
   }
 
   async function submitTicket(subject: string, body: string): Promise<void> {
@@ -261,7 +287,7 @@ export const useDashboardStore = defineStore('dashboard', () => {
     updateHostProfile, setPayoutStatus,
     load, refresh, setAccount, switchMode, updateProfile,
     reservation, conversation, conversationForReservation, listing, refundEstimate,
-    cancelReservation, sendMessage, markConversationRead, addReview, replyToReview,
+    cancelReservation, refreshConversations, openConversation, sendMessage, markConversationRead, addReview, replyToReview,
     saveListing, setListingStatus, setBlockedDates, submitTicket, submitApplication, simulateDecision,
     markNotificationsRead,
   }

@@ -20,10 +20,22 @@ class DashboardController extends Controller
     {
         $user = $request->user();
 
+        Booking::whereNull('guest_user_id')
+            ->where('email', $user->email)
+            ->update(['guest_user_id' => $user->id]);
+
+        $linkedCodes = Booking::where('guest_user_id', $user->id)->pluck('code')->all();
+        if ($linkedCodes) {
+            Conversation::whereNull('guest_id')
+                ->whereIn('reservation_code', $linkedCodes)
+                ->update(['guest_id' => $user->id]);
+        }
+
         $listings = Property::where('host_user_id', $user->id)->orderByDesc('updated_at')->get();
         $listingIds = $listings->pluck('id')->all();
 
         $reservations = Booking::with('property')
+            ->where('status', '!=', 'failed')
             ->where(function ($q) use ($user) {
                 $q->where('guest_user_id', $user->id)->orWhere('host_user_id', $user->id);
             })

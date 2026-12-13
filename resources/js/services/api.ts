@@ -1,6 +1,6 @@
 import type {
   SiteContent,
-  Booking, BookingStatus, Destination, GuestDetails, PriceBreakdown, Property, SearchQuery, SessionUser,
+  Booking, BookingStatus, Destination, GuestDetails, PaymentConfig, PaymentMethod, PriceBreakdown, Property, SearchQuery, SessionUser,
 } from '@/types'
 import { properties, setCatalogue } from '@/data/properties'
 import { destinations, setDestinations } from '@/data/destinations'
@@ -214,6 +214,10 @@ const toBooking = (row: Record<string, unknown>): Booking => ({
   guest: (row.guest as GuestDetails) ?? { firstName: '', lastName: '', email: '', phone: '', message: '' },
   breakdown: row.breakdown as PriceBreakdown,
   status: (row.status as BookingStatus) ?? 'processing',
+  paymentStatus: row.paymentStatus ? String(row.paymentStatus) : undefined,
+  paymentMethod: row.paymentMethod ? String(row.paymentMethod) : undefined,
+  paymentTransactionId: row.paymentTransactionId ? String(row.paymentTransactionId) : undefined,
+  paidAt: row.paidAt ? String(row.paidAt) : undefined,
   createdAt: String(row.createdAt ?? new Date().toISOString()),
   failureReason: row.failureReason ? String(row.failureReason) : undefined,
 })
@@ -262,8 +266,24 @@ export const api = {
     return apiFetch<Property[]>(`/properties/${encodeURIComponent(slug)}/related?limit=${limit}`)
   },
 
+  async propertyReviews(slug: string): Promise<Array<{ id: string; guestId?: string | null; guestName: string; rating: number; text: string; at: string; hostReply?: string | null }>> {
+    return apiFetch(`/properties/${encodeURIComponent(slug)}/reviews`)
+  },
+
+  async submitPropertyReview(slug: string, payload: { rating: number; text: string }): Promise<{ id: string; guestId?: string | null; guestName: string; rating: number; text: string; at: string; hostReply?: string | null }> {
+    return apiFetch(`/properties/${encodeURIComponent(slug)}/reviews`, {
+      method: 'POST',
+      auth: true,
+      body: JSON.stringify(payload),
+    })
+  },
+
   async availability(slug: string): Promise<{ blocked: string[] }> {
     return apiFetch<{ blocked: string[] }>(`/properties/${encodeURIComponent(slug)}/availability`)
+  },
+
+  async paymentConfig(): Promise<PaymentConfig> {
+    return apiFetch<PaymentConfig>('/payments/config')
   },
 
   async createBooking(input: {
@@ -272,6 +292,7 @@ export const api = {
     checkOut: string
     guests: number
     guest: GuestDetails
+    paymentMethod?: PaymentMethod
   }): Promise<Booking> {
     const booking = await apiFetch<Record<string, unknown>>('/bookings', {
       method: 'POST',
@@ -280,6 +301,52 @@ export const api = {
     })
     const parsed = toBooking(booking)
     write(KEY.bookings, [parsed, ...read<Booking[]>(KEY.bookings, []).filter((b) => b.code !== parsed.code)])
+    return parsed
+  },
+
+  async createStripeCheckout(code: string): Promise<{ mode: 'live' | 'sandbox'; sessionId: string; url: string }> {
+    return apiFetch<{ mode: 'live' | 'sandbox'; sessionId: string; url: string }>(
+      `/bookings/${encodeURIComponent(code)}/stripe/checkout`,
+      {
+        method: 'POST',
+        body: JSON.stringify({ origin: window.location.origin }),
+      },
+    )
+  },
+
+  async verifyStripeCheckout(code: string, sessionId?: string, outcome?: 'success' | 'declined'): Promise<Booking> {
+    const booking = await apiFetch<Record<string, unknown>>(
+      `/bookings/${encodeURIComponent(code)}/stripe/verify`,
+      {
+        method: 'POST',
+        body: JSON.stringify({ sessionId, outcome }),
+      },
+    )
+    const parsed = toBooking(booking)
+    write(KEY.bookings, read<Booking[]>(KEY.bookings, []).map((b) => (b.code === parsed.code ? parsed : b)))
+    return parsed
+  },
+
+  async createPayPalOrder(code: string): Promise<{ mode: 'live' | 'sandbox'; orderId: string; approveUrl: string }> {
+    return apiFetch<{ mode: 'live' | 'sandbox'; orderId: string; approveUrl: string }>(
+      `/bookings/${encodeURIComponent(code)}/paypal/order`,
+      {
+        method: 'POST',
+        body: JSON.stringify({ origin: window.location.origin }),
+      },
+    )
+  },
+
+  async capturePayPalOrder(code: string, orderId?: string, outcome?: 'success' | 'declined'): Promise<Booking> {
+    const booking = await apiFetch<Record<string, unknown>>(
+      `/bookings/${encodeURIComponent(code)}/paypal/capture`,
+      {
+        method: 'POST',
+        body: JSON.stringify({ orderId, outcome }),
+      },
+    )
+    const parsed = toBooking(booking)
+    write(KEY.bookings, read<Booking[]>(KEY.bookings, []).map((b) => (b.code === parsed.code ? parsed : b)))
     return parsed
   },
 

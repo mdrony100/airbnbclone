@@ -4,6 +4,7 @@ import { RouterLink, useRouter } from 'vue-router'
 import AppIcon from '@/components/AppIcon.vue'
 import StatusPill from '@/components/dash/StatusPill.vue'
 import EmptyState from '@/components/dash/EmptyState.vue'
+import DataTable from '@/components/DataTable.vue'
 import { useDashboardStore } from '@/stores/dashboard'
 import { useToast } from '@/composables/useToast'
 import { money } from '@/utils/format'
@@ -82,52 +83,54 @@ async function togglePause(id: string, paused: boolean): Promise<void> {
       </div>
     </div>
 
-    <div v-if="rows.length" class="space-y-3">
-      <article v-for="l in rows" :key="l.id" class="card overflow-hidden">
-        <div class="flex flex-col gap-4 p-4 sm:flex-row">
-          <img :src="l.photos[0] ?? l.photos[l.coverIndex]" :alt="l.title" class="h-32 w-full rounded-xl object-cover sm:h-24 sm:w-32" loading="lazy" />
-          <div class="min-w-0 flex-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <p class="truncate font-semibold text-ink">{{ l.title || 'Untitled draft' }}</p>
-              <StatusPill :status="l.status" />
-            </div>
-            <p class="mt-1 text-xs text-muted">{{ l.city || 'No city yet' }}{{ l.state ? ', ' + l.state : '' }} · {{ l.guests }} guests · {{ l.bedrooms }} bedrooms · {{ money(l.pricePerNight) }} / night</p>
-            <p v-if="l.status === 'rejected' && l.rejectionReason" class="mt-2 rounded-lg bg-rose-50 p-2 text-xs text-rose-700">
-              <span class="font-semibold">Review feedback:</span> {{ l.rejectionReason }}
-            </p>
-            <div class="mt-3 flex flex-wrap gap-2">
-              <RouterLink :to="`/dashboard/host/listings/${l.id}/edit`" class="btn-ghost !px-3 !py-1.5 text-xs"><AppIcon name="edit" :size="13" /> Edit</RouterLink>
-              <RouterLink
-                v-if="l.status === 'published'"
-                :to="`/stays/${l.slug}`"
-                class="btn-ghost !px-3 !py-1.5 text-xs"
-              ><AppIcon name="eye" :size="13" /> Preview</RouterLink>
-              <button
-                v-if="l.status === 'draft' || l.status === 'rejected'"
-                class="btn-primary !px-3 !py-1.5 text-xs"
-                :disabled="busy === l.id"
-                @click="submit(l)"
-              >{{ busy === l.id ? 'Submitting…' : 'Submit for review' }}</button>
-              <button
-                v-if="l.status === 'published' || l.status === 'paused'"
-                class="btn-ghost !px-3 !py-1.5 text-xs"
-                :disabled="busy === l.id"
-                @click="togglePause(l.id, l.status === 'published')"
-              >{{ l.status === 'published' ? 'Pause' : 'Resume' }}</button>
-              <RouterLink :to="`/dashboard/host/calendar?listing=${l.id}`" class="btn-ghost !px-3 !py-1.5 text-xs"><AppIcon name="calendar" :size="13" /> Calendar</RouterLink>
+    <DataTable :items="rows" :per-page="8" item-label="listings">
+      <template #empty>
+        <EmptyState
+          :title="search ? 'No listings match that search' : 'No properties yet'"
+          body="Create your first listing, save it as a draft, then submit it for review."
+          icon="home"
+          action="Create a listing"
+          @action="router.push('/dashboard/host/listings/new')"
+        />
+      </template>
+      <template #item="{ item: l }">
+        <article class="card overflow-hidden">
+          <div class="flex flex-col gap-4 p-4 sm:flex-row">
+            <img :src="l.photos[0] ?? l.photos[l.coverIndex]" :alt="l.title" class="h-32 w-full rounded-xl object-cover sm:h-24 sm:w-32" loading="lazy" />
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <p class="truncate font-semibold text-ink">{{ l.title || 'Untitled draft' }}</p>
+                <StatusPill :status="l.status" />
+              </div>
+              <p class="mt-1 text-xs text-muted">{{ l.city || 'No city yet' }}{{ l.state ? ', ' + l.state : '' }} · {{ l.guests }} guests · {{ l.bedrooms }} bedrooms · {{ money(l.pricePerNight) }} / night</p>
+              <p v-if="l.status === 'rejected' && l.rejectionReason" class="mt-2 rounded-lg bg-rose-50 p-2 text-xs text-rose-700">
+                <span class="font-semibold">Review feedback:</span> {{ l.rejectionReason }}
+              </p>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <RouterLink :to="`/dashboard/host/listings/${l.id}/edit`" class="btn-ghost !px-3 !py-1.5 text-xs"><AppIcon name="edit" :size="13" /> Edit</RouterLink>
+                <RouterLink
+                  v-if="l.status === 'published'"
+                  :to="`/stays/${l.slug}`"
+                  class="btn-ghost !px-3 !py-1.5 text-xs"
+                ><AppIcon name="eye" :size="13" /> Preview</RouterLink>
+                <button
+                  v-if="l.status === 'draft' || l.status === 'rejected'"
+                  class="btn-primary !px-3 !py-1.5 text-xs"
+                  :disabled="busy === l.id"
+                  @click="submit(l)"
+                >{{ busy === l.id ? 'Submitting…' : 'Submit for review' }}</button>
+                <button
+                  v-if="l.status === 'published' || l.status === 'paused'"
+                  class="btn-ghost !px-3 !py-1.5 text-xs"
+                  :disabled="busy === l.id"
+                  @click="togglePause(l.id, l.status === 'published')"
+                >{{ l.status === 'published' ? 'Pause' : 'Resume' }}</button>
+                <RouterLink :to="`/dashboard/host/calendar?listing=${l.id}`" class="btn-ghost !px-3 !py-1.5 text-xs"><AppIcon name="calendar" :size="13" /> Calendar</RouterLink>
+              </div>
             </div>
           </div>
-        </div>
-      </article>
-    </div>
-
-    <EmptyState
-      v-else
-      :title="search ? 'No listings match that search' : 'No properties yet'"
-      body="Create your first listing, save it as a draft, then submit it for review."
-      icon="home"
-      action="Create a listing"
-      @action="router.push('/dashboard/host/listings/new')"
-    />
+        </article>
+      </template>
+    </DataTable>
   </div>
 </template>

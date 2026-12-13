@@ -95,6 +95,15 @@ router.beforeEach(async (to) => {
     useSearchStore().hydrate(to.query as Record<string, unknown>)
   }
 
+  if ((to.name === 'login' || to.name === 'register') && !to.query.admin) {
+    const auth = useAuthStore()
+    if (auth.user && auth.accountId) {
+      if (auth.role === 'admin') return { path: '/admin' }
+      if (auth.role === 'host') return { path: '/dashboard/host' }
+      return { path: '/dashboard' }
+    }
+  }
+
   if (to.matched.some((r) => r.meta.requiresAdmin)) {
     const auth = useAuthStore()
     await auth.syncRole()
@@ -109,9 +118,11 @@ router.beforeEach(async (to) => {
     if (!auth.accountId) {
       return { path: '/login', query: { next: to.fullPath } }
     }
-    if (!dash.accounts.length) await dash.load(auth.accountId)
-    if (to.matched.some((r) => r.meta.requiresHost) && dash.hostStatus !== 'approved') {
-      return { path: '/dashboard/host/apply' }
+    if (!dash.accounts.length || dash.activeAccountId !== auth.accountId) {
+      await dash.load(auth.accountId)
+    }
+    if (to.matched.some((r) => r.meta.requiresHost) && (auth.role === 'customer' || dash.hostStatus !== 'approved')) {
+      return { path: auth.role === 'customer' ? '/dashboard' : '/dashboard/host/apply' }
     }
   }
 })

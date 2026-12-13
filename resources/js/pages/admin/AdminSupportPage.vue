@@ -3,6 +3,7 @@ import { onMounted, ref, watch } from 'vue'
 import AdminPageHeader from '@/components/admin/AdminPageHeader.vue'
 import AdminPill from '@/components/admin/AdminPill.vue'
 import AdminEmpty from '@/components/admin/AdminEmpty.vue'
+import DataTable from '@/components/DataTable.vue'
 import { adminApi, shortDate } from '@/services/adminApi'
 import type { AdminTicketRow, TicketStatus } from '@/types/admin'
 
@@ -75,51 +76,60 @@ onMounted(load)
     <p v-if="error" class="rounded-xl bg-coral-soft px-4 py-3 text-sm text-coral-dark">{{ error }}</p>
     <p v-if="notice" class="rounded-xl bg-moss/10 px-4 py-3 text-sm text-moss">{{ notice }}</p>
 
-    <div class="flex flex-wrap items-center gap-3 rounded-card border border-line bg-white p-3 shadow-soft">
-      <select v-model="status" class="rounded-xl border border-line px-3 py-2 text-sm capitalize outline-none focus:border-coral">
-        <option value="all">All tickets</option>
-        <option value="open">Open</option>
-        <option value="answered">Answered</option>
-        <option value="closed">Closed</option>
-      </select>
-      <span class="text-xs text-muted">{{ meta.total }} tickets</span>
-    </div>
+    <DataTable
+      :items="rows"
+      :loading="loading"
+      loading-text="Loading tickets…"
+      :server-side="true"
+      :page="meta.page"
+      :total="meta.total"
+      :total-pages="meta.pages"
+      :per-page="meta.perPage"
+      item-label="tickets"
+      @page-change="go"
+    >
+      <template #toolbar>
+        <div class="flex flex-wrap items-center gap-3 rounded-card border border-line bg-white p-3 shadow-soft">
+          <select v-model="status" class="rounded-xl border border-line px-3 py-2 text-sm capitalize outline-none focus:border-coral">
+            <option value="all">All tickets</option>
+            <option value="open">Open</option>
+            <option value="answered">Answered</option>
+            <option value="closed">Closed</option>
+          </select>
+          <span class="text-xs text-muted">{{ meta.total }} tickets</span>
+        </div>
+      </template>
 
-    <div v-if="loading" class="text-sm text-muted">Loading tickets…</div>
-    <AdminEmpty v-else-if="!rows.length" message="No tickets in this view." />
-    <div v-else class="space-y-3">
-      <article v-for="row in rows" :key="row.id" class="rounded-card border border-line bg-white p-4 shadow-soft">
-        <div class="flex flex-wrap items-start justify-between gap-3">
-          <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-2">
-              <h2 class="font-semibold text-ink">{{ row.subject }}</h2>
-              <AdminPill :status="row.status" />
+      <template #empty>
+        <AdminEmpty message="No tickets in this view." />
+      </template>
+
+      <template #item="{ item: row }">
+        <article class="rounded-card border border-line bg-white p-4 shadow-soft">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="font-semibold text-ink">{{ row.subject }}</h2>
+                <AdminPill :status="row.status" />
+              </div>
+              <p class="mt-1 text-xs text-muted">{{ row.userName }} ({{ row.userEmail }}) · {{ shortDate(row.at) }}</p>
+              <p class="mt-2 max-w-3xl text-sm text-ink">{{ row.body }}</p>
+              <p v-if="row.reply" class="mt-2 max-w-3xl rounded-xl bg-moss/10 px-3 py-2 text-xs text-moss">Reply: {{ row.reply }}</p>
             </div>
-            <p class="mt-1 text-xs text-muted">{{ row.userName }} ({{ row.userEmail }}) · {{ shortDate(row.at) }}</p>
-            <p class="mt-2 max-w-3xl text-sm text-ink">{{ row.body }}</p>
-            <p v-if="row.reply" class="mt-2 max-w-3xl rounded-xl bg-moss/10 px-3 py-2 text-xs text-moss">Reply: {{ row.reply }}</p>
+            <button class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-ink hover:bg-sand/60" @click="open(row)">
+              {{ openId === row.id ? 'Close' : row.reply ? 'Reply again' : 'Reply' }}
+            </button>
           </div>
-          <button class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-ink hover:bg-sand/60" @click="open(row)">
-            {{ openId === row.id ? 'Close' : row.reply ? 'Reply again' : 'Reply' }}
-          </button>
-        </div>
 
-        <div v-if="openId === row.id" class="mt-3 space-y-2">
-          <textarea v-model="draft" rows="3" placeholder="Write the reply the guest will see" class="w-full rounded-xl border border-line px-3 py-2 text-sm outline-none focus:border-coral" />
-          <div class="flex flex-wrap gap-2">
-            <button class="rounded-pill bg-ink px-4 py-2 text-xs font-semibold text-paper" @click="send(row, 'answered')">Send reply</button>
-            <button class="rounded-pill border border-line px-4 py-2 text-xs font-semibold text-ink" @click="send(row, 'closed')">Reply and close</button>
+          <div v-if="openId === row.id" class="mt-3 space-y-2">
+            <textarea v-model="draft" rows="3" placeholder="Write the reply the guest will see" class="w-full rounded-xl border border-line px-3 py-2 text-sm outline-none focus:border-coral" />
+            <div class="flex flex-wrap gap-2">
+              <button class="rounded-pill bg-ink px-4 py-2 text-xs font-semibold text-paper" @click="send(row, 'answered')">Send reply</button>
+              <button class="rounded-pill border border-line px-4 py-2 text-xs font-semibold text-ink" @click="send(row, 'closed')">Reply and close</button>
+            </div>
           </div>
-        </div>
-      </article>
-    </div>
-
-    <div class="flex items-center justify-between text-xs text-muted">
-      <span>Page {{ meta.page }} of {{ Math.max(1, meta.pages) }}</span>
-      <div class="flex gap-2">
-        <button class="rounded-pill border border-line px-3 py-1.5 font-semibold text-ink disabled:opacity-40" :disabled="meta.page <= 1" @click="go(meta.page - 1)">Previous</button>
-        <button class="rounded-pill border border-line px-3 py-1.5 font-semibold text-ink disabled:opacity-40" :disabled="meta.page >= meta.pages" @click="go(meta.page + 1)">Next</button>
-      </div>
-    </div>
+        </article>
+      </template>
+    </DataTable>
   </div>
 </template>

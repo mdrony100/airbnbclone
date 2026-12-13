@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { useDashboardStore } from '@/stores/dashboard'
 import StarRating from '@/components/StarRating.vue'
 import EmptyState from '@/components/dash/EmptyState.vue'
+import DataTable from '@/components/DataTable.vue'
 import { useToast } from '@/composables/useToast'
 import { timeAgo } from '@/utils/format'
 
@@ -42,34 +43,37 @@ async function send(id: string): Promise<void> {
       </div>
     </header>
 
-    <EmptyState v-if="!reviews.length" icon="star" title="No reviews yet" body="Reviews appear here after guests complete a stay at one of your properties." />
-
-    <div v-else class="space-y-4">
-      <article v-for="r in reviews" :key="r.id" class="card p-5">
-        <div class="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <p class="font-medium">{{ r.guestName }}</p>
-            <p class="text-xs text-muted">{{ r.propertyTitle }} · {{ timeAgo(r.at) }}</p>
+    <DataTable :items="reviews" :per-page="6" grid-class="space-y-4" item-label="reviews">
+      <template #empty>
+        <EmptyState icon="star" title="No reviews yet" body="Reviews appear here after guests complete a stay at one of your properties." />
+      </template>
+      <template #item="{ item: r }">
+        <article class="card p-5">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <p class="font-medium">{{ r.guestName }}</p>
+              <p class="text-xs text-muted">{{ r.propertyTitle }} · {{ timeAgo(r.at) }}</p>
+            </div>
+            <StarRating :value="r.rating" :size="14" />
           </div>
-          <StarRating :value="r.rating" :size="14" />
-        </div>
-        <p class="mt-3 text-sm leading-relaxed text-ink/85">{{ r.text }}</p>
+          <p class="mt-3 text-sm leading-relaxed text-ink/85">{{ r.text }}</p>
 
-        <div v-if="r.hostReply" class="mt-4 rounded-2xl bg-sand/60 p-4">
-          <p class="label">Your reply</p>
-          <p class="mt-1 text-sm">{{ r.hostReply }}</p>
-        </div>
-        <div v-else class="mt-4">
-          <button v-if="open !== r.id" class="text-sm font-semibold text-coral hover:underline" @click="open = r.id">Reply publicly</button>
-          <div v-else class="space-y-2">
-            <textarea v-model="drafts[r.id]" rows="3" class="field" placeholder="Thank the guest and mention anything future guests should know…" />
-            <div class="flex gap-2">
-              <button class="btn-primary" @click="send(r.id)">Publish reply</button>
-              <button class="btn-ghost" @click="open = null">Cancel</button>
+          <div v-if="r.hostReply" class="mt-4 rounded-2xl bg-sand/60 p-4">
+            <p class="label">Your reply</p>
+            <p class="mt-1 text-sm">{{ r.hostReply }}</p>
+          </div>
+          <div v-else class="mt-4">
+            <button v-if="open !== r.id" class="text-sm font-semibold text-coral hover:underline" @click="open = r.id">Reply publicly</button>
+            <div v-else class="space-y-2">
+              <textarea v-model="drafts[r.id]" rows="3" class="field" placeholder="Thank the guest and mention anything future guests should know…" />
+              <div class="flex gap-2">
+                <button class="btn-primary" @click="send(r.id)">Publish reply</button>
+                <button class="btn-ghost" @click="open = null">Cancel</button>
+              </div>
             </div>
           </div>
-        </div>
-      </article>
-    </div>
+        </article>
+      </template>
+    </DataTable>
   </div>
 </template>

@@ -4,6 +4,7 @@ import { RouterLink } from 'vue-router'
 import { useDashboardStore } from '@/stores/dashboard'
 import { useToast } from '@/composables/useToast'
 import AppIcon from '@/components/AppIcon.vue'
+import DataTable from '@/components/DataTable.vue'
 
 const dash = useDashboardStore()
 const toast = useToast()
@@ -121,15 +122,21 @@ async function createTicket(): Promise<void> {
 
         <div class="card p-5">
           <p class="font-display text-lg">Support</p>
-          <div class="mt-3 space-y-3">
-            <div v-for="t in dash.tickets" :key="t.id" class="rounded-2xl border border-line/70 p-4">
-              <div class="flex items-center justify-between gap-3">
-                <p class="text-sm font-medium">{{ t.subject }}</p>
-                <span class="text-xs text-muted">{{ t.status }}</span>
-              </div>
-              <p class="mt-1 text-xs text-muted">{{ t.at }}</p>
-            </div>
-            <p v-if="!dash.tickets.length" class="text-sm text-muted">No tickets yet.</p>
+          <div class="mt-3">
+            <DataTable :items="dash.tickets" :per-page="5" item-label="tickets">
+              <template #empty>
+                <p class="text-sm text-muted">No tickets yet.</p>
+              </template>
+              <template #item="{ item: t }">
+                <div class="rounded-2xl border border-line/70 p-4">
+                  <div class="flex items-center justify-between gap-3">
+                    <p class="text-sm font-medium">{{ t.subject }}</p>
+                    <span class="text-xs text-muted">{{ t.status }}</span>
+                  </div>
+                  <p class="mt-1 text-xs text-muted">{{ t.at }}</p>
+                </div>
+              </template>
+            </DataTable>
           </div>
           <div class="mt-4 space-y-2 border-t border-line/70 pt-4">
             <input v-model="ticket.subject" class="field" placeholder="Subject" />

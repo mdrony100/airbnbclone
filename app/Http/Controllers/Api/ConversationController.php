@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Booking;
 use App\Models\Conversation;
 use App\Models\Message;
 use App\Support\Presenter;
@@ -34,6 +35,38 @@ class ConversationController extends Controller
             })->orderByDesc('updated_at')->get();
 
         return response()->json($rows->map(fn (Conversation $c) => Presenter::conversation($c))->values());
+    }
+
+    public function store(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'reservationCode' => ['required', 'string'],
+        ]);
+
+        $user = $request->user();
+        $booking = Booking::with('property')->where('code', $data['reservationCode'])->firstOrFail();
+
+        abort_unless(
+            $booking->guest_user_id === $user->id || $booking->host_user_id === $user->id,
+            403,
+            'You do not have access to this reservation.'
+        );
+
+        $property = $booking->property;
+        $conversation = Conversation::with('messages')->firstOrCreate(
+            ['reservation_code' => $booking->code],
+            [
+                'id' => 'cnv_'.Str::lower(Str::ulid()),
+                'listing_id' => $booking->property_id,
+                'property_id' => $booking->property_id,
+                'guest_id' => $booking->guest_user_id,
+                'host_id' => $booking->host_user_id,
+                'guest_name' => trim($booking->first_name.' '.$booking->last_name),
+                'host_name' => $property?->host['name'] ?? 'Host',
+            ]
+        );
+
+        return response()->json(Presenter::conversation($conversation->load('messages')), 201);
     }
 
     public function show(Request $request, string $id): JsonResponse

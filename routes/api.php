@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\DestinationController;
 use App\Http\Controllers\Api\ListingController;
 use App\Http\Controllers\Api\NotificationController;
+use App\Http\Controllers\Api\PaymentController;
 use App\Http\Controllers\Api\PayoutController;
 use App\Http\Controllers\Api\PropertyController;
 use App\Http\Controllers\Api\ReservationController;
@@ -34,15 +35,25 @@ Route::get('/health', fn () => response()->json(['status' => 'ok', 'time' => now
 Route::get('/properties', [PropertyController::class, 'index']);
 Route::get('/properties/{slug}', [PropertyController::class, 'show']);
 Route::get('/properties/{slug}/related', [PropertyController::class, 'related']);
+Route::get('/properties/{slug}/reviews', [ReviewController::class, 'forProperty']);
 Route::get('/properties/{slug}/availability', [PropertyController::class, 'availability']);
 Route::get('/destinations', [DestinationController::class, 'index']);
 Route::get('/site', [SiteController::class, 'index']);
 
-// Booking + demo payment
+// Booking + payments (Stripe, PayPal, & demo)
+Route::get('/payments/config', [PaymentController::class, 'config']);
 Route::post('/bookings', [BookingController::class, 'store']);
 Route::get('/bookings/{code}', [BookingController::class, 'show']);
 Route::post('/bookings/{code}/confirm', [BookingController::class, 'confirm']);
 Route::post('/bookings/{code}/pay', [BookingController::class, 'pay']);
+Route::post('/bookings/{code}/stripe/checkout', [PaymentController::class, 'createStripeCheckout']);
+Route::post('/bookings/{code}/stripe/verify', [PaymentController::class, 'verifyStripeCheckout']);
+Route::post('/bookings/{code}/paypal/order', [PaymentController::class, 'createPayPalOrder']);
+Route::post('/bookings/{code}/paypal/capture', [PaymentController::class, 'capturePayPalOrder']);
+
+// Payment provider webhooks
+Route::post('/webhooks/stripe', [PaymentController::class, 'stripeWebhook']);
+Route::post('/webhooks/paypal', [PaymentController::class, 'paypalWebhook']);
 
 // Auth
 Route::post('/auth/register', [AuthController::class, 'register']);
@@ -74,10 +85,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/reservations/{code}', [ReservationController::class, 'show']);
     Route::post('/reservations/{code}/cancel', [ReservationController::class, 'cancel']);
     Route::post('/reservations/{code}/review', [ReservationController::class, 'review']);
+    Route::post('/properties/{slug}/reviews', [ReviewController::class, 'storeForProperty']);
     Route::post('/reviews/{id}/reply', [ReviewController::class, 'reply']);
     Route::post('/reviews/{id}/respond-as-guest', [ReviewController::class, 'respondAsGuest']);
 
     Route::get('/conversations', [ConversationController::class, 'index']);
+    Route::post('/conversations', [ConversationController::class, 'store']);
     Route::get('/conversations/{id}', [ConversationController::class, 'show']);
     Route::post('/conversations/{id}/messages', [ConversationController::class, 'storeMessage']);
     Route::post('/conversations/{id}/read', [ConversationController::class, 'markRead']);

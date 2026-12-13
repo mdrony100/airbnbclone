@@ -56,6 +56,8 @@ export interface Property {
   collections: string[]
   /** ISO dates that are already booked, used by the demo availability calendar */
   blocked: string[]
+  minStay?: number
+  policy?: 'flexible' | 'moderate' | 'strict' | string
 }
 
 export interface Destination {
@@ -102,6 +104,20 @@ export interface GuestDetails {
 }
 
 export type BookingStatus = 'processing' | 'confirmed' | 'failed'
+export type PaymentMethod = 'stripe' | 'paypal' | 'card_demo'
+
+export interface PaymentConfig {
+  stripe: {
+    enabled: boolean
+    publishableKey: string | null
+    currency: string
+  }
+  paypal: {
+    enabled: boolean
+    mode: 'sandbox' | 'live'
+    currency: string
+  }
+}
 
 export interface Booking {
   code: string
@@ -116,6 +132,10 @@ export interface Booking {
   guest: GuestDetails
   breakdown: PriceBreakdown
   status: BookingStatus
+  paymentStatus?: string
+  paymentMethod?: PaymentMethod | string
+  paymentTransactionId?: string
+  paidAt?: string
   createdAt: string
   failureReason?: string
 }
@@ -141,6 +161,7 @@ export interface SiteContent {
 }
 
 export interface SessionUser {
+  id?: string
   name: string
   email: string
   verified: boolean

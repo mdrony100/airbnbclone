@@ -13,11 +13,13 @@ import PropertyCard from '@/components/PropertyCard.vue'
 import BookingPanel from '@/components/BookingPanel.vue'
 import AvailabilityCalendar from '@/components/AvailabilityCalendar.vue'
 import { useToast } from '@/composables/useToast'
+import { useAuthStore } from '@/stores/auth'
 import { updateMeta } from '@/utils/seo'
 
 const route = useRoute()
 const router = useRouter()
 const { push } = useToast()
+const auth = useAuthStore()
 
 const property = ref<Property | null>(null)
 const related = ref<Property[]>([])
@@ -29,8 +31,95 @@ const lightbox = ref(false)
 const photoIndex = ref(0)
 const calendarOpen = ref(false)
 const reviews = ref<Review[]>([])
+const liveReviews = ref<Array<{ id: string; guestId?: string | null; guestName: string; rating: number; text: string; at: string; hostReply?: string | null }>>([])
 const breakdown = ref<{ label: string; value: number }[]>([])
 const dateError = ref('')
+const reviewRating = ref(0)
+const reviewText = ref('')
+const reviewError = ref('')
+const reviewSaving = ref(false)
+
+const minStayText = computed(() => {
+  const n = property.value?.minStay ?? 1
+  return `Minimum stay ${n} night${n > 1 ? 's' : ''}.`
+})
+
+const cancellationSummary = computed(() => {
+  const policy = property.value?.policy ?? 'moderate'
+  if (policy === 'flexible') {
+    return 'Flexible policy: full refund up to 24 hours before check-in.'
+  }
+  if (policy === 'strict') {
+    return 'Strict policy: 50% refund up to 7 days before check-in. No refund within 7 days.'
+  }
+  return 'Moderate policy: full refund up to 5 days before check-in, and 50% refund between 5 days and 24 hours.'
+})
+
+const displayReviewCount = computed(() => {
+  if (!property.value) return 0
+  return Math.max(property.value.reviewCount, liveReviews.value.length)
+})
+
+const displayRating = computed(() => {
+  if (!property.value) return 0
+  if (!liveReviews.value.length) return property.value.rating
+  const avg = liveReviews.value.reduce((sum, r) => sum + r.rating, 0) / liveReviews.value.length
+  return Number(avg.toFixed(2))
+})
+
+const displayedReviews = computed(() => {
+  const real = liveReviews.value.map((r) => ({
+    id: r.id,
+    guest: r.guestName,
+    initials: r.guestName.split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join('').toUpperCase() || 'G',
+    rating: r.rating,
+    date: r.at,
+    text: r.text,
+    hostReply: r.hostReply ?? null,
+    isLive: true,
+  }))
+  const demo = reviews.value.slice(0, Math.max(0, 4 - real.length)).map((r) => ({
+    id: r.id,
+    guest: r.guest,
+    initials: r.initials,
+    rating: r.rating,
+    date: r.date,
+    text: r.text,
+    hostReply: null as string | null,
+    isLive: false,
+  }))
+  return [...real, ...demo]
+})
+
+async function submitReview(): Promise<void> {
+  if (!property.value) return
+  reviewError.value = ''
+  if (!reviewRating.value) {
+    reviewError.value = 'Please select a star rating (1–5).'
+    return
+  }
+  if (reviewText.value.trim().length < 10) {
+    reviewError.value = 'Please write at least 10 characters.'
+    return
+  }
+  reviewSaving.value = true
+  try {
+    const saved = await api.submitPropertyReview(property.value.slug, {
+      rating: reviewRating.value,
+      text: reviewText.value.trim(),
+    })
+    const idx = liveReviews.value.findIndex((r) => r.id === saved.id || (saved.guestId && r.guestId === saved.guestId))
+    if (idx >= 0) liveReviews.value[idx] = saved
+    else liveReviews.value.unshift(saved)
+    reviewRating.value = 0
+    reviewText.value = ''
+    push('Your review has been published.')
+  } catch (e) {
+    reviewError.value = e instanceof Error ? e.message : 'Could not save your review.'
+  } finally {
+    reviewSaving.value = false
+  }
+}
 
 const amenitiesDetailed = computed(() => {
   if (!property.value) return []
@@ -40,10 +129,16 @@ const nights = computed(() => nightsBetween(checkIn.value, checkOut.value))
 
 async function load(slug: string): Promise<void> {
   loading.value = true
-  const [p, rel] = await Promise.all([api.property(slug), api.related(slug)])
+  const [p, rel, dbReviews] = await Promise.all([
+    api.property(slug),
+    api.related(slug),
+    api.propertyReviews(slug).catch(() => []),
+  ])
   property.value = p
   related.value = rel
+  liveReviews.value = dbReviews
   if (p) {
+    guests.value = Math.min(Math.max(1, guests.value), p.guests)
     reviews.value = reviewsFor(p)
     breakdown.value = ratingBreakdown(p)
   }
@@ -99,7 +194,12 @@ onBeforeUnmount(() => { document.removeEventListener('keydown', onKey); document
 
 function reserve(): void {
   if (!property.value) return
-  if (nights.value < 1) { calendarOpen.value = true; push('Choose your dates first'); return }
+  if (nights.value < 1) {
+    calendarOpen.value = true
+    document.getElementById('availability')?.scrollIntoView({ behavior: 'smooth' })
+    push('Choose your dates first')
+    return
+  }
   router.push({ path: `/checkout/${property.value.slug}`, query: { checkIn: checkIn.value, checkOut: checkOut.value, guests: String(guests.value) } })
 }
 const mapLink = computed(() => {
@@ -203,7 +303,7 @@ const mapLink = computed(() => {
           </section>
 
           <!-- calendar -->
-          <section class="mt-10 border-t border-line pt-8">
+          <section id="availability" class="mt-10 border-t border-line pt-8">
             <div class="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h2 class="font-display text-2xl">Availability</h2>
@@ -214,13 +314,13 @@ const mapLink = computed(() => {
             <div class="mt-5">
               <AvailabilityCalendar v-model:checkIn="checkIn" v-model:checkOut="checkOut" :blocked="property.blocked" />
             </div>
-            <p class="mt-3 text-xs text-muted">Minimum stay 1 night. Free cancellation up to 7 days before check-in.</p>
+            <p class="mt-3 text-xs text-muted">{{ minStayText }} {{ cancellationSummary }}</p>
           </section>
 
           <!-- reviews -->
           <section class="mt-10 border-t border-line pt-8">
             <div class="flex flex-wrap items-center justify-between gap-3">
-              <h2 class="font-display text-2xl flex items-center gap-2"><AppIcon name="star" :size="20" class="text-coral" /> {{ property.rating }} · {{ property.reviewCount }} reviews</h2>
+              <h2 class="font-display text-2xl flex items-center gap-2"><AppIcon name="star" :size="20" class="text-coral" /> {{ displayRating }} · {{ displayReviewCount }} review{{ displayReviewCount === 1 ? '' : 's' }}</h2>
             </div>
             <ul class="mt-5 grid gap-3 sm:grid-cols-2">
               <li v-for="b in breakdown" :key="b.label" class="flex items-center justify-between gap-4 text-sm">
@@ -232,18 +332,63 @@ const mapLink = computed(() => {
               </li>
             </ul>
             <div class="mt-7 grid gap-6 sm:grid-cols-2">
-              <article v-for="r in reviews.slice(0, 4)" :key="r.id">
+              <article v-for="r in displayedReviews" :key="r.id">
                 <div class="flex items-center gap-3">
                   <span class="grid h-9 w-9 place-items-center rounded-full bg-sand text-xs font-semibold">{{ r.initials }}</span>
                   <div>
-                    <p class="text-sm font-semibold">{{ r.guest }}</p>
+                    <p class="text-sm font-semibold">{{ r.guest }} <span class="ml-1 text-xs font-normal text-coral">★ {{ r.rating }}</span></p>
                     <p class="text-xs text-muted">{{ r.date }}</p>
                   </div>
                 </div>
                 <p class="mt-2.5 text-sm leading-relaxed text-muted">{{ r.text }}</p>
+                <p v-if="r.hostReply" class="mt-2 rounded-xl bg-sand/60 px-3 py-2 text-xs text-ink"><span class="font-semibold">Host reply:</span> {{ r.hostReply }}</p>
               </article>
             </div>
-            <p class="mt-5 text-xs text-muted">Reviews are fictional demo content created for this build.</p>
+
+            <div class="mt-8 rounded-2xl border border-line bg-white p-5 shadow-soft">
+              <h3 class="font-display text-lg text-ink">Write a review</h3>
+              <p v-if="!auth.accountId" class="mt-2 text-sm text-muted">
+                Please
+                <RouterLink :to="`/login?next=${encodeURIComponent(route.fullPath)}`" class="font-semibold text-coral underline">log in</RouterLink>
+                to share your review for this stay.
+              </p>
+              <form v-else class="mt-3 space-y-3" @submit.prevent="submitReview">
+                <div>
+                  <p class="label">Your rating</p>
+                  <div class="mt-1 flex gap-1.5">
+                    <button
+                      v-for="n in 5"
+                      :key="n"
+                      type="button"
+                      class="grid h-9 w-9 place-items-center rounded-full border transition"
+                      :class="reviewRating >= n ? 'border-coral bg-coral/10 text-coral' : 'border-line text-muted hover:border-ink/25'"
+                      :aria-label="`${n} star${n > 1 ? 's' : ''}`"
+                      @click="reviewRating = n"
+                    >
+                      <AppIcon name="star" :size="16" />
+                    </button>
+                  </div>
+                </div>
+                <div>
+                  <label class="label" for="property-review-text">Your experience</label>
+                  <textarea
+                    id="property-review-text"
+                    v-model="reviewText"
+                    rows="3"
+                    class="field mt-1"
+                    placeholder="Share what you liked or what future guests should know…"
+                  />
+                  <p class="mt-1 text-[11px] text-muted">{{ reviewText.trim().length }} / 10 characters minimum</p>
+                </div>
+                <p v-if="reviewError" class="text-xs font-medium text-coral">{{ reviewError }}</p>
+                <button type="submit" class="btn-primary" :disabled="reviewSaving">
+                  {{ reviewSaving ? 'Publishing…' : 'Submit review' }}
+                </button>
+              </form>
+            </div>
+            <p class="mt-5 text-xs text-muted">
+              {{ liveReviews.length ? `Showing ${liveReviews.length} guest review${liveReviews.length === 1 ? '' : 's'} submitted for ${property.title}.` : 'Be the first logged-in guest to leave a live review for this stay.' }}
+            </p>
           </section>
 
           <!-- house rules + location -->
@@ -254,7 +399,7 @@ const mapLink = computed(() => {
                 <li v-for="rule in property.houseRules" :key="rule" class="flex gap-2"><AppIcon name="check" :size="15" class="mt-0.5 shrink-0 text-moss" /> {{ rule }}</li>
               </ul>
               <h3 class="mt-6 font-display text-lg">Cancellation</h3>
-              <p class="mt-2 text-sm leading-relaxed text-muted">Free cancellation for 7 days before check-in. After that, the first night is refunded but the remainder is not. <RouterLink to="/cancellation-policy" class="link-underline">Full policy</RouterLink>.</p>
+              <p class="mt-2 text-sm leading-relaxed text-muted">{{ cancellationSummary }} <RouterLink to="/cancellation-policy" class="link-underline">Full policy</RouterLink>.</p>
             </div>
             <div>
               <h2 class="font-display text-xl">Where you'll be</h2>
@@ -270,7 +415,7 @@ const mapLink = computed(() => {
                   Open approximate area map
                 </a>
               </div>
-              <p class="mt-2 text-xs text-muted">Approximate location only. A dedicated map provider key is required for an embedded interactive map.</p>
+              <p class="mt-2 text-xs text-muted">Approximate area shown for {{ property.city }}, {{ property.state }}. Exact address is provided after confirmation.</p>
             </div>
           </section>
         </div>
@@ -280,7 +425,7 @@ const mapLink = computed(() => {
           <div class="sticky top-24">
             <BookingPanel v-model:checkIn="checkIn" v-model:checkOut="checkOut" :guests="guests" :property="property"
                           @update:guests="guests = $event" @open-calendar="calendarOpen = !calendarOpen" />
-            <p class="mt-3 text-center text-xs text-muted">Demo checkout · no card is charged</p>
+            <p class="mt-3 text-center text-xs text-muted">Instant confirmation · no charge until you confirm</p>
           </div>
         </aside>
       </div>

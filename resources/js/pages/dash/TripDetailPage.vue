@@ -5,7 +5,7 @@ import AppIcon from '@/components/AppIcon.vue'
 import StatusPill from '@/components/dash/StatusPill.vue'
 import { useDashboardStore } from '@/stores/dashboard'
 import { dateLong, money, moneyExact } from '@/utils/format'
-import { downloadReceipt } from '@/utils/receipt'
+import { printInvoice } from '@/utils/receipt'
 
 const dash = useDashboardStore()
 const route = useRoute()
@@ -14,6 +14,21 @@ const router = useRouter()
 const code = computed(() => String(route.params.code))
 const trip = computed(() => dash.reservation(code.value))
 const conversation = computed(() => (trip.value ? dash.conversationForReservation(trip.value.code) : null))
+const openingChat = ref(false)
+async function messageHost(): Promise<void> {
+  if (!trip.value) return
+  if (conversation.value) {
+    router.push(`/dashboard/messages/${conversation.value.id}`)
+    return
+  }
+  openingChat.value = true
+  try {
+    const id = await dash.openConversation(trip.value.code)
+    router.push(`/dashboard/messages/${id}`)
+  } finally {
+    openingChat.value = false
+  }
+}
 const estimate = computed(() => (trip.value && trip.value.status === 'upcoming' ? dash.refundEstimate(trip.value.code) : null))
 const cancelling = ref(false)
 const confirming = ref(false)
@@ -61,9 +76,9 @@ async function cancel(): Promise<void> {
             <AppIcon name="tag" :size="13" /> {{ trip.reference }}
           </p>
           <div class="mt-4 flex flex-wrap gap-2">
-            <RouterLink v-if="conversation" :to="`/dashboard/messages/${conversation.id}`" class="btn-ghost"><AppIcon name="chat" :size="15" /> Message host</RouterLink>
+            <button class="btn-ghost" :disabled="openingChat" @click="messageHost"><AppIcon name="chat" :size="15" /> {{ openingChat ? 'Opening…' : 'Message host' }}</button>
             <RouterLink to="/stays/cypress-point-cabin" class="btn-ghost" @click.prevent="router.push(`/stays/${trip.propertySlug}`)">View listing</RouterLink>
-            <button class="btn-ghost" @click="downloadReceipt(trip)"><AppIcon name="download" :size="15" /> Receipt</button>
+            <button class="btn-ghost" @click="printInvoice(trip)"><AppIcon name="download" :size="15" /> Invoice</button>
           </div>
         </div>
       </div>
@@ -91,8 +106,8 @@ async function cancel(): Promise<void> {
             <div class="flex justify-between border-t border-line pt-2 font-semibold"><dt>Total</dt><dd>{{ money(trip.breakdown.total) }}</dd></div>
             <div v-if="trip.refundAmount !== undefined" class="flex justify-between text-emerald-700"><dt>Refunded</dt><dd>−{{ money(trip.refundAmount) }}</dd></div>
           </dl>
-          <button class="btn-ghost mt-4 w-full sm:w-auto" @click="downloadReceipt(trip)">
-            <AppIcon name="download" :size="15" /> Download demo receipt (.txt)
+          <button class="btn-primary mt-4 w-full sm:w-auto" @click="printInvoice(trip)">
+            Print / Save PDF Invoice
           </button>
         </section>
       </div>

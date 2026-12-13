@@ -3,11 +3,9 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\AppNotification;
 use App\Models\Booking;
-use App\Models\Conversation;
-use App\Models\Payout;
 use App\Models\Property;
+use App\Services\Payments\BookingSettlementService;
 use App\Support\Pricing;
 use App\Support\Presenter;
 use Carbon\Carbon;
@@ -17,6 +15,8 @@ use Illuminate\Support\Str;
 
 class BookingController extends Controller
 {
+    public function __construct(private readonly BookingSettlementService $settlement) {}
+
     public function store(Request $request): JsonResponse
     {
         $data = $request->validate([
@@ -29,6 +29,7 @@ class BookingController extends Controller
             'guest.email' => ['required', 'email', 'max:190'],
             'guest.phone' => ['nullable', 'string', 'max:40'],
             'guest.message' => ['nullable', 'string', 'max:2000'],
+            'paymentMethod' => ['nullable', 'string', 'in:stripe,paypal,card_demo'],
             'acceptedPolicies' => ['accepted'],
         ]);
 
@@ -67,11 +68,13 @@ class BookingController extends Controller
 
         $breakdown = Pricing::breakdown($property, $data['checkIn'], $data['checkOut']);
 
+        $guestUser = $request->user('sanctum') ?? $request->user();
+
         $booking = Booking::create([
             'id' => 'bkg_'.Str::lower(Str::ulid()),
             'code' => 'SN-'.strtoupper(Str::random(6)),
             'property_id' => $property->id,
-            'guest_user_id' => $request->user()?->id,
+            'guest_user_id' => $guestUser?->id,
             'host_user_id' => $property->host_user_id,
             'check_in' => $data['checkIn'],
             'check_out' => $data['checkOut'],
@@ -89,6 +92,7 @@ class BookingController extends Controller
             'total' => $breakdown['total'],
             'status' => 'processing',
             'payment_status' => 'pending',
+            'payment_method' => $data['paymentMethod'] ?? 'card_demo',
             'policy' => $property->policy,
         ]);
 
@@ -135,60 +139,15 @@ class BookingController extends Controller
 
     private function settle(Booking $booking, bool $success): JsonResponse
     {
-        if ($booking->status === 'confirmed' || $booking->status === 'failed') {
-            return response()->json(Presenter::booking($booking));
-        }
+        $settled = $this->settlement->settle(
+            $booking,
+            $success,
+            $booking->payment_method ?: 'card_demo',
+            null,
+            null,
+            $success ? null : 'The card was declined by the issuer (demo).',
+        );
 
-        if (! $success) {
-            $booking->update([
-                'status' => 'failed',
-                'failure_reason' => 'The card was declined by the issuer (demo).',
-            ]);
-
-            return response()->json(Presenter::booking($booking->fresh()));
-        }
-
-        $booking->update(['status' => 'confirmed', 'payment_status' => 'paid', 'reservation_code' => $booking->code]);
-        $property = $booking->property;
-
-        if ($property && $property->host_user_id) {
-            Payout::create([
-                'id' => 'pay_'.Str::lower(Str::ulid()),
-                'user_id' => $property->host_user_id,
-                'reservation_code' => $booking->code,
-                'property_title' => $property->title,
-                'date' => $booking->check_out->toDateString(),
-                'gross' => $booking->nightly + $booking->cleaning,
-                'platform_fee' => $booking->platform,
-                'refunds' => 0,
-                'net' => $booking->nightly + $booking->cleaning - $booking->platform,
-                'status' => 'scheduled',
-                'method' => 'Bank transfer',
-            ]);
-
-            Conversation::create([
-                'id' => 'cnv_'.Str::lower(Str::ulid()),
-                'reservation_code' => $booking->code,
-                'listing_id' => $property->id,
-                'property_id' => $property->id,
-                'guest_id' => $booking->guest_user_id,
-                'host_id' => $property->host_user_id,
-                'guest_name' => trim($booking->first_name.' '.$booking->last_name),
-                'host_name' => $property->host['name'] ?? 'Host',
-            ]);
-
-            AppNotification::create([
-                'id' => 'nt_'.Str::lower(Str::ulid()),
-                'user_id' => $property->host_user_id,
-                'kind' => 'booking',
-                'title' => 'New booking for '.$property->title,
-                'body' => $booking->check_in->toDateString().' to '.$booking->check_out->toDateString(),
-                'at' => Presenter::nowIso(),
-                'read' => false,
-                'href' => '/dashboard/host/reservations',
-            ]);
-        }
-
-        return response()->json(Presenter::booking($booking->fresh()));
+        return response()->json(Presenter::booking($settled));
     }
 }

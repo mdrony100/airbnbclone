@@ -4,6 +4,7 @@ import AdminPageHeader from '@/components/admin/AdminPageHeader.vue'
 import AdminStatCard from '@/components/admin/AdminStatCard.vue'
 import AdminPill from '@/components/admin/AdminPill.vue'
 import AdminEmpty from '@/components/admin/AdminEmpty.vue'
+import DataTable, { type DataTableColumn } from '@/components/DataTable.vue'
 import { adminApi, shortDate, usd } from '@/services/adminApi'
 import type { AdminPayoutRow, PayoutStatus } from '@/types/admin'
 
@@ -56,6 +57,17 @@ function go(next: number): void {
   load()
 }
 
+const columns: DataTableColumn[] = [
+  { key: 'host', label: 'Host' },
+  { key: 'reservation', label: 'Reservation' },
+  { key: 'date', label: 'Date' },
+  { key: 'gross', label: 'Gross' },
+  { key: 'fee', label: 'Fee' },
+  { key: 'net', label: 'Net' },
+  { key: 'status', label: 'Status' },
+  { key: 'actions', label: 'Actions', align: 'right' },
+]
+
 onMounted(load)
 </script>
 
@@ -72,70 +84,70 @@ onMounted(load)
     <p v-if="error" class="rounded-xl bg-coral-soft px-4 py-3 text-sm text-coral-dark">{{ error }}</p>
     <p v-if="notice" class="rounded-xl bg-moss/10 px-4 py-3 text-sm text-moss">{{ notice }}</p>
 
-    <div class="flex flex-wrap items-center gap-3 rounded-card border border-line bg-white p-3 shadow-soft">
-      <select v-model="status" class="rounded-xl border border-line px-3 py-2 text-sm capitalize outline-none focus:border-coral">
-        <option value="all">All payouts</option>
-        <option value="pending">Pending</option>
-        <option value="scheduled">Scheduled</option>
-        <option value="approved">Approved</option>
-        <option value="paid">Paid</option>
-        <option value="completed">Completed</option>
-        <option value="held">Held</option>
-        <option value="rejected">Rejected</option>
-      </select>
-      <span class="text-xs text-muted">{{ meta.total }} payouts</span>
-    </div>
+    <DataTable
+      :items="rows"
+      :columns="columns"
+      :loading="loading"
+      loading-text="Loading payouts…"
+      :server-side="true"
+      :page="meta.page"
+      :total="meta.total"
+      :total-pages="meta.pages"
+      :per-page="meta.perPage"
+      item-label="payouts"
+      @page-change="go"
+    >
+      <template #toolbar>
+        <div class="flex flex-wrap items-center gap-3 rounded-card border border-line bg-white p-3 shadow-soft">
+          <select v-model="status" class="rounded-xl border border-line px-3 py-2 text-sm capitalize outline-none focus:border-coral">
+            <option value="all">All payouts</option>
+            <option value="pending">Pending</option>
+            <option value="scheduled">Scheduled</option>
+            <option value="approved">Approved</option>
+            <option value="paid">Paid</option>
+            <option value="completed">Completed</option>
+            <option value="held">Held</option>
+            <option value="rejected">Rejected</option>
+          </select>
+          <span class="text-xs text-muted">{{ meta.total }} payouts</span>
+        </div>
+      </template>
 
-    <div v-if="loading" class="text-sm text-muted">Loading payouts…</div>
-    <AdminEmpty v-else-if="!rows.length" message="No payouts in this view." />
-    <div v-else class="overflow-x-auto rounded-card border border-line bg-white shadow-soft">
-      <table class="w-full min-w-[900px] text-left text-sm">
-        <thead class="border-b border-line bg-sand/40 text-[11px] uppercase tracking-[0.12em] text-muted">
-          <tr>
-            <th class="px-4 py-3">Host</th>
-            <th class="px-4 py-3">Reservation</th>
-            <th class="px-4 py-3">Date</th>
-            <th class="px-4 py-3">Gross</th>
-            <th class="px-4 py-3">Fee</th>
-            <th class="px-4 py-3">Net</th>
-            <th class="px-4 py-3">Status</th>
-            <th class="px-4 py-3 text-right">Actions</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-line">
-          <tr v-for="row in rows" :key="row.id">
-            <td class="px-4 py-3">
-              <p class="font-semibold text-ink">{{ row.hostName }}</p>
-              <p class="text-xs text-muted">{{ row.hostEmail }}</p>
-            </td>
-            <td class="px-4 py-3">
-              <p class="font-mono text-xs text-muted">{{ row.reservationCode }}</p>
-              <p class="text-xs text-ink">{{ row.propertyTitle }}</p>
-            </td>
-            <td class="px-4 py-3 text-xs text-muted">{{ shortDate(row.date) }}</td>
-            <td class="px-4 py-3 text-xs">{{ usd(row.gross) }}</td>
-            <td class="px-4 py-3 text-xs text-muted">-{{ usd(row.platformFee) }}</td>
-            <td class="px-4 py-3 text-sm font-semibold text-ink">{{ usd(row.net) }}</td>
-            <td class="px-4 py-3"><AdminPill :status="row.status" /></td>
-            <td class="px-4 py-3">
-              <div class="flex flex-wrap justify-end gap-2">
-                <button v-if="['pending', 'scheduled'].includes(row.status)" class="rounded-pill bg-moss px-3 py-1.5 text-xs font-semibold text-white" @click="setStatus(row, 'approved')">Approve</button>
-                <button v-if="['approved', 'pending', 'scheduled'].includes(row.status)" class="rounded-pill bg-ink px-3 py-1.5 text-xs font-semibold text-paper" @click="setStatus(row, 'paid')">Mark paid</button>
-                <button v-if="row.status !== 'held'" class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-ink" @click="setStatus(row, 'held')">Hold</button>
-                <button v-if="row.status !== 'rejected'" class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-coral-dark" @click="setStatus(row, 'rejected')">Reject</button>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+      <template #empty>
+        <AdminEmpty message="No payouts in this view." />
+      </template>
 
-    <div class="flex items-center justify-between text-xs text-muted">
-      <span>Page {{ meta.page }} of {{ Math.max(1, meta.pages) }}</span>
-      <div class="flex gap-2">
-        <button class="rounded-pill border border-line px-3 py-1.5 font-semibold text-ink disabled:opacity-40" :disabled="meta.page <= 1" @click="go(meta.page - 1)">Previous</button>
-        <button class="rounded-pill border border-line px-3 py-1.5 font-semibold text-ink disabled:opacity-40" :disabled="meta.page >= meta.pages" @click="go(meta.page + 1)">Next</button>
-      </div>
-    </div>
+      <template #cell-host="{ item: row }">
+        <p class="font-semibold text-ink">{{ row.hostName }}</p>
+        <p class="text-xs text-muted">{{ row.hostEmail }}</p>
+      </template>
+      <template #cell-reservation="{ item: row }">
+        <p class="font-mono text-xs text-muted">{{ row.reservationCode }}</p>
+        <p class="text-xs text-ink">{{ row.propertyTitle }}</p>
+      </template>
+      <template #cell-date="{ item: row }">
+        <span class="text-xs text-muted">{{ shortDate(row.date) }}</span>
+      </template>
+      <template #cell-gross="{ item: row }">
+        <span class="text-xs">{{ usd(row.gross) }}</span>
+      </template>
+      <template #cell-fee="{ item: row }">
+        <span class="text-xs text-muted">-{{ usd(row.platformFee) }}</span>
+      </template>
+      <template #cell-net="{ item: row }">
+        <span class="text-sm font-semibold text-ink">{{ usd(row.net) }}</span>
+      </template>
+      <template #cell-status="{ item: row }">
+        <AdminPill :status="row.status" />
+      </template>
+      <template #cell-actions="{ item: row }">
+        <div class="flex flex-wrap justify-end gap-2">
+          <button v-if="['pending', 'scheduled'].includes(row.status)" class="rounded-pill bg-moss px-3 py-1.5 text-xs font-semibold text-white" @click="setStatus(row, 'approved')">Approve</button>
+          <button v-if="['approved', 'pending', 'scheduled'].includes(row.status)" class="rounded-pill bg-ink px-3 py-1.5 text-xs font-semibold text-paper" @click="setStatus(row, 'paid')">Mark paid</button>
+          <button v-if="row.status !== 'held'" class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-ink" @click="setStatus(row, 'held')">Hold</button>
+          <button v-if="row.status !== 'rejected'" class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-coral-dark" @click="setStatus(row, 'rejected')">Reject</button>
+        </div>
+      </template>
+    </DataTable>
   </div>
 </template>
