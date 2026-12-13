@@ -21,6 +21,8 @@ export interface PayoutMethod {
   holder: string
   last4: string
   schedule: string
+  accountEmail?: string
+  accountId?: string
 }
 
 export interface HostProfile {

@@ -3,7 +3,6 @@ import { computed, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import AppIcon from '@/components/AppIcon.vue'
 import StatusPill from '@/components/dash/StatusPill.vue'
-import DataTable from '@/components/DataTable.vue'
 import { useDashboardStore } from '@/stores/dashboard'
 import { useToast } from '@/composables/useToast'
 import { dateLong, timeAgo } from '@/utils/format'
@@ -186,39 +185,5 @@ async function submitTicket(): Promise<void> {
       </div>
     </section>
 
-    <section class="card p-5">
-      <h2 class="font-display text-lg text-ink">Support requests</h2>
-      <div class="mt-3">
-        <DataTable :items="dash.tickets" :per-page="5" item-label="tickets">
-          <template #empty>
-            <p class="text-sm text-muted">No tickets yet.</p>
-          </template>
-          <template #item="{ item: t }">
-            <article class="rounded-xl border border-line p-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <p class="text-sm font-semibold text-ink">{{ t.subject }}</p>
-                <StatusPill :status="t.status === 'open' ? 'pending' : t.status === 'answered' ? 'approved' : 'draft'" :label="t.status" />
-              </div>
-              <p class="mt-1 text-xs text-muted">{{ timeAgo(t.at) }}</p>
-              <p class="mt-2 text-sm text-ink/80">{{ t.body }}</p>
-              <p v-if="t.reply" class="mt-2 rounded-lg bg-sand/70 p-2 text-sm"><span class="font-semibold">Support:</span> {{ t.reply }}</p>
-            </article>
-          </template>
-        </DataTable>
-      </div>
-
-      <form class="mt-4 space-y-3 border-t border-line pt-4" @submit.prevent="submitTicket">
-        <div>
-          <label class="label" for="ticket-subject">New request</label>
-          <input id="ticket-subject" v-model="ticketSubject" class="field mt-1" placeholder="What do you need help with?" />
-        </div>
-        <div>
-          <label class="label" for="ticket-body">Details</label>
-          <textarea id="ticket-body" v-model="ticketBody" rows="3" class="field mt-1" placeholder="Add the reservation code or the listing name if relevant." />
-        </div>
-        <p v-if="ticketError" class="text-sm text-coral">{{ ticketError }}</p>
-        <button class="btn-ghost" :disabled="ticketSaving">{{ ticketSaving ? 'Sending…' : 'Send to support' }}</button>
-      </form>
-    </section>
   </div>
 </template>

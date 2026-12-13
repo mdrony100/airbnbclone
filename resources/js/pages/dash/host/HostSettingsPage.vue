@@ -4,11 +4,52 @@ import { RouterLink } from 'vue-router'
 import { useDashboardStore } from '@/stores/dashboard'
 import { useToast } from '@/composables/useToast'
 import AppIcon from '@/components/AppIcon.vue'
-import DataTable from '@/components/DataTable.vue'
 
 const dash = useDashboardStore()
 const toast = useToast()
 const saving = ref(false)
+const payoutSaving = ref(false)
+
+const payoutForm = reactive({
+  method: (dash.me?.hostProfile?.payout?.method === 'PayPal' ? 'PayPal' : 'Stripe') as 'Stripe' | 'PayPal',
+  holder: dash.me?.hostProfile?.payout?.holder ?? dash.me?.name ?? '',
+  accountEmail: dash.me?.hostProfile?.payout?.accountEmail ?? dash.me?.email ?? '',
+  accountId: dash.me?.hostProfile?.payout?.accountId ?? '',
+})
+
+async function savePayoutSettings(): Promise<void> {
+  if (!payoutForm.holder.trim()) {
+    toast.push('Enter the account holder name.', 'error')
+    return
+  }
+  if (payoutForm.method === 'PayPal' && !payoutForm.accountEmail.includes('@')) {
+    toast.push('Enter a valid PayPal email.', 'error')
+    return
+  }
+  if (payoutForm.method === 'Stripe' && !payoutForm.accountEmail.includes('@') && !payoutForm.accountId.trim()) {
+    toast.push('Enter a Stripe email or Connect account ID.', 'error')
+    return
+  }
+  payoutSaving.value = true
+  try {
+    await dash.updateHostProfile({
+      payout: {
+        status: dash.me?.hostProfile?.payout?.status === 'connected' ? 'connected' : 'pending',
+        method: payoutForm.method,
+        holder: payoutForm.holder.trim(),
+        last4: '',
+        schedule: dash.me?.hostProfile?.payout?.schedule || 'Paid 24 hours after check-in',
+        accountEmail: payoutForm.accountEmail.trim(),
+        accountId: payoutForm.method === 'Stripe' ? payoutForm.accountId.trim() : '',
+      },
+    })
+    toast.push(`${payoutForm.method} payout settings saved.`, 'success')
+  } catch (e) {
+    toast.push(e instanceof Error ? e.message : 'Could not save payout settings.', 'error')
+  } finally {
+    payoutSaving.value = false
+  }
+}
 
 const profile = reactive({
   displayName: dash.me?.hostProfile?.displayName ?? '',
@@ -121,29 +162,39 @@ async function createTicket(): Promise<void> {
         </div>
 
         <div class="card p-5">
-          <p class="font-display text-lg">Support</p>
-          <div class="mt-3">
-            <DataTable :items="dash.tickets" :per-page="5" item-label="tickets">
-              <template #empty>
-                <p class="text-sm text-muted">No tickets yet.</p>
-              </template>
-              <template #item="{ item: t }">
-                <div class="rounded-2xl border border-line/70 p-4">
-                  <div class="flex items-center justify-between gap-3">
-                    <p class="text-sm font-medium">{{ t.subject }}</p>
-                    <span class="text-xs text-muted">{{ t.status }}</span>
-                  </div>
-                  <p class="mt-1 text-xs text-muted">{{ t.at }}</p>
-                </div>
-              </template>
-            </DataTable>
+          <p class="font-display text-lg">Payout settings</p>
+          <p class="mt-1 text-xs text-muted">Choose how you receive payouts (Stripe or PayPal).</p>
+          <div class="mt-3 grid grid-cols-2 gap-2 max-w-xs">
+            <button
+              v-for="m in (['Stripe', 'PayPal'] as const)"
+              :key="m"
+              type="button"
+              class="rounded-xl border px-3 py-2 text-xs font-semibold transition"
+              :class="payoutForm.method === m ? 'border-ink bg-ink text-white' : 'border-line bg-white text-ink/70 hover:border-ink/25'"
+              @click="payoutForm.method = m"
+            >
+              {{ m }}
+            </button>
           </div>
-          <div class="mt-4 space-y-2 border-t border-line/70 pt-4">
-            <input v-model="ticket.subject" class="field" placeholder="Subject" />
-            <textarea v-model="ticket.body" rows="3" class="field" placeholder="How can we help?" />
-            <button class="btn-ghost" @click="createTicket"><AppIcon name="mail" :size="16" /> Open ticket</button>
+          <div class="mt-3 grid gap-3 sm:grid-cols-2">
+            <label class="block">
+              <span class="label">Account holder name</span>
+              <input v-model="payoutForm.holder" class="field mt-1" placeholder="Full name" />
+            </label>
+            <label class="block">
+              <span class="label">{{ payoutForm.method === 'PayPal' ? 'PayPal email' : 'Stripe email' }}</span>
+              <input v-model="payoutForm.accountEmail" type="email" class="field mt-1" placeholder="you@example.com" />
+            </label>
+            <label v-if="payoutForm.method === 'Stripe'" class="block sm:col-span-2">
+              <span class="label">Stripe Connect account ID (optional)</span>
+              <input v-model="payoutForm.accountId" class="field mt-1 font-mono text-xs" placeholder="acct_1234..." />
+            </label>
           </div>
+          <button type="button" class="btn-primary mt-4 text-xs" :disabled="payoutSaving" @click="savePayoutSettings">
+            {{ payoutSaving ? 'Saving…' : 'Save payout settings' }}
+          </button>
         </div>
+
       </section>
 
       <aside class="space-y-4">

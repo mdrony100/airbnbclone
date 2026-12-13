@@ -97,6 +97,43 @@ function setToken(token: string | null): void {
   }
 }
 
+export async function uploadFiles(
+  files: File[],
+  folder: 'general' | 'listings' | 'destinations' | 'homepage' = 'general',
+): Promise<string[]> {
+  if (!files.length) return []
+  const form = new FormData()
+  form.append('folder', folder)
+  if (files.length === 1) {
+    form.append('file', files[0])
+  } else {
+    files.forEach((f) => form.append('files[]', f))
+  }
+
+  let token = getToken()
+  if (!token) token = await ensureSession()
+  const headers: Record<string, string> = { Accept: 'application/json' }
+  if (token) headers.Authorization = `Bearer ${token}`
+
+  const res = await fetch(`${BASE}/uploads`, {
+    method: 'POST',
+    headers,
+    body: form,
+  })
+  const text = await res.text()
+  let data: { url?: string; urls?: string[]; message?: string; errors?: Record<string, string[]> } | null = null
+  try {
+    data = text ? JSON.parse(text) : null
+  } catch {
+    data = null
+  }
+  if (!res.ok) {
+    const firstError = data?.errors ? Object.values(data.errors).flat()[0] : null
+    throw new Error(firstError || data?.message || 'Upload failed.')
+  }
+  return data?.urls?.length ? data.urls : data?.url ? [data.url] : []
+}
+
 export async function apiFetch<T>(path: string, options: RequestInit & { auth?: boolean } = {}): Promise<T> {
   const headers: Record<string, string> = { Accept: 'application/json' }
   if (options.body) headers['Content-Type'] = 'application/json'

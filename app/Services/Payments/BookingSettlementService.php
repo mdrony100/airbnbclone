@@ -65,8 +65,7 @@ class BookingSettlementService
             if ($property && $property->host_user_id) {
                 $payoutMethod = match ($locked->payment_method) {
                     'paypal' => 'PayPal payout',
-                    'stripe' => 'Stripe payout',
-                    default => 'Bank transfer',
+                    default => 'Stripe payout',
                 };
 
                 Payout::firstOrCreate(

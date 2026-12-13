@@ -23,7 +23,7 @@ const form = reactive({
   city: hp?.address.city ?? '',
   state: hp?.address.state ?? '',
   zip: hp?.address.zip ?? '',
-  payoutMethod: hp?.payout.method || 'Bank transfer (demo)',
+  payoutMethod: hp?.payout.method === 'PayPal' ? 'PayPal' : 'Stripe',
   payoutHolder: hp?.payout.holder ?? dash.me?.name ?? '',
 })
 
@@ -187,7 +187,8 @@ const steps = ['Profile', 'Business', 'Payout', 'Agreement']
           <label>
             <span class="label mb-1.5 block">Payout method</span>
             <select v-model="form.payoutMethod" class="field">
-              <option>Bank transfer (demo)</option>
+              <option value="Stripe">Stripe</option>
+              <option value="PayPal">PayPal</option>
               <option>Stripe Connect (demo)</option>
             </select>
           </label>

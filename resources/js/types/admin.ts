@@ -147,6 +147,12 @@ export interface AdminSettings {
   seoDescription: string
   socialTwitter: string
   socialInstagram: string
+  stripeEnabled?: boolean
+  stripeAccountEmail?: string
+  stripeMode?: 'sandbox' | 'live'
+  paypalEnabled?: boolean
+  paypalAccountEmail?: string
+  paypalMode?: 'sandbox' | 'live'
 }
 
 export interface AdminOverview {

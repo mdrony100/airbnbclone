@@ -41,6 +41,7 @@ const routes: RouteRecordRaw[] = [
       { path: 'messages', name: 'dash-messages', component: () => import('@/pages/dash/MessagesPage.vue'), meta: { title: 'Messages — StayNest' } },
       { path: 'messages/:id', name: 'dash-message', component: () => import('@/pages/dash/MessagesPage.vue'), meta: { title: 'Messages — StayNest' } },
       { path: 'reviews', name: 'dash-reviews', component: () => import('@/pages/dash/ReviewsPage.vue'), meta: { title: 'Reviews — StayNest' } },
+      { path: 'support', name: 'dash-support', component: () => import('@/pages/dash/SupportPage.vue'), meta: { title: 'Support — StayNest' } },
       { path: 'account', name: 'dash-account', component: () => import('@/pages/dash/AccountPage.vue'), meta: { title: 'Account — StayNest' } },
       { path: 'host', name: 'host-home', component: () => import('@/pages/dash/host/HostOverviewPage.vue'), meta: { title: 'Hosting overview — StayNest' } },
       { path: 'host/apply', name: 'host-apply', component: () => import('@/pages/dash/host/HostApplyPage.vue'), meta: { title: 'Become a host — StayNest' } },

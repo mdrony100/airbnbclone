@@ -4,6 +4,7 @@ import AdminPageHeader from '@/components/admin/AdminPageHeader.vue'
 import AdminPill from '@/components/admin/AdminPill.vue'
 import AdminEmpty from '@/components/admin/AdminEmpty.vue'
 import DataTable from '@/components/DataTable.vue'
+import FileUpload from '@/components/FileUpload.vue'
 import { adminApi } from '@/services/adminApi'
 import type { AdminDestinationRow, AdminFaqRow, AdminSettings, AdminTestimonialRow } from '@/types/admin'
 
@@ -38,7 +39,7 @@ const copyKeys = [
   ['heroSubtitle', 'Hero paragraph', 'textarea'],
   ['heroPrimaryCta', 'Hero primary button', 'input'],
   ['heroSecondaryCta', 'Hero secondary button', 'input'],
-  ['heroImage', 'Hero image URL (optional)', 'input'],
+  ['heroImage', 'Hero image (optional)', 'upload'],
   ['homeFeaturedTitle', 'Featured section heading', 'input'],
   ['homeFeaturedSubtitle', 'Featured section eyebrow', 'input'],
   ['homeFeaturedLinkLabel', 'Featured link label', 'input'],
@@ -330,7 +331,15 @@ onMounted(load)
         <div class="mt-4 grid gap-4 lg:grid-cols-2">
           <label v-for="item in group.keys" :key="item[0]" class="block text-xs font-semibold uppercase tracking-wide text-muted">
             {{ item[1] }}
-            <textarea v-if="item[2] === 'textarea'" v-model="copy[item[0]]" rows="2" class="mt-1 w-full rounded-xl border border-line px-3 py-2 text-sm font-normal normal-case text-ink outline-none focus:border-coral" />
+            <FileUpload
+              v-if="item[2] === 'upload'"
+              v-model="copy[item[0]]"
+              folder="homepage"
+              label="Upload hero image"
+              compact
+              class="mt-1"
+            />
+            <textarea v-else-if="item[2] === 'textarea'" v-model="copy[item[0]]" rows="2" class="mt-1 w-full rounded-xl border border-line px-3 py-2 text-sm font-normal normal-case text-ink outline-none focus:border-coral" />
             <input v-else v-model="copy[item[0]]" class="mt-1 w-full rounded-xl border border-line px-3 py-2 text-sm font-normal normal-case text-ink outline-none focus:border-coral" />
           </label>
         </div>
@@ -350,7 +359,7 @@ onMounted(load)
           <input v-model="newDestination.name" placeholder="City (e.g. Sedona)" class="rounded-xl border border-line px-3 py-2 text-sm outline-none focus:border-coral" />
           <input v-model="newDestination.state" placeholder="State (e.g. Arizona)" class="rounded-xl border border-line px-3 py-2 text-sm outline-none focus:border-coral" />
           <input v-model="newDestination.blurb" placeholder="One-line blurb" class="rounded-xl border border-line px-3 py-2 text-sm outline-none focus:border-coral" />
-          <input v-model="newDestination.photo" placeholder="Photo URL" class="rounded-xl border border-line px-3 py-2 text-sm outline-none focus:border-coral" />
+          <FileUpload v-model="newDestination.photo" folder="destinations" label="Upload photo" compact />
         </div>
         <button class="mt-3 rounded-pill bg-ink px-4 py-2 text-xs font-semibold text-paper disabled:opacity-50" :disabled="busy === 'new-destination'" @click="addDestination">Add destination</button>
       </section>
@@ -376,11 +385,11 @@ onMounted(load)
                 <button class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-coral-dark" @click="removeDestination(row)">Delete</button>
               </div>
             </div>
-            <div class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+            <div class="mt-3 grid items-center gap-2 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.4fr_auto_84px]">
               <input v-model="row.name" class="rounded-lg border border-line px-2 py-1.5 text-sm outline-none focus:border-coral" />
               <input v-model="row.state" class="rounded-lg border border-line px-2 py-1.5 text-sm outline-none focus:border-coral" />
               <input v-model="row.blurb" class="rounded-lg border border-line px-2 py-1.5 text-sm outline-none focus:border-coral" />
-              <input v-model="row.photo" placeholder="Photo URL" class="rounded-lg border border-line px-2 py-1.5 text-sm outline-none focus:border-coral" />
+              <FileUpload v-model="row.photo" folder="destinations" label="Upload photo" compact />
               <input v-model.number="row.sort" type="number" min="0" class="rounded-lg border border-line px-2 py-1.5 text-sm outline-none focus:border-coral" />
             </div>
           </article>

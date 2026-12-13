@@ -9,6 +9,8 @@ const form = reactive<AdminSettings>({
   platformFeePercent: 12, payoutMinimum: 50, bookingAutoApprove: true,
   maintenanceMode: false, announcement: '', seoTitle: '', seoDescription: '',
   socialTwitter: '', socialInstagram: '',
+  stripeEnabled: true, stripeAccountEmail: '', stripeMode: 'sandbox',
+  paypalEnabled: true, paypalAccountEmail: '', paypalMode: 'sandbox',
 })
 const loading = ref(true)
 const saving = ref(false)
@@ -101,6 +103,50 @@ onMounted(load)
             <input v-model="form.maintenanceMode" type="checkbox" class="h-4 w-4 rounded border-line" />
             Maintenance mode
           </label>
+        </div>
+      </section>
+
+      <section class="rounded-card border border-line bg-white p-5 shadow-soft lg:col-span-2">
+        <h2 class="font-display text-lg text-ink">Payout gateways (Stripe &amp; PayPal)</h2>
+        <p class="mt-1 text-xs text-muted">Configure which payout methods are active across the marketplace.</p>
+        <div class="mt-4 grid gap-4 md:grid-cols-2">
+          <div class="rounded-2xl border border-line bg-paper/40 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-semibold text-ink">Stripe</span>
+              <label class="inline-flex items-center gap-2 text-xs font-medium text-ink">
+                <input v-model="form.stripeEnabled" type="checkbox" class="h-4 w-4 accent-coral" />
+                Enabled
+              </label>
+            </div>
+            <label class="block text-xs font-semibold uppercase tracking-wide text-muted">Stripe account / payout email
+              <input v-model="form.stripeAccountEmail" type="email" placeholder="stripe@staynest.com" class="mt-1 w-full rounded-xl border border-line bg-white px-3 py-2 text-sm font-normal normal-case text-ink outline-none focus:border-coral" />
+            </label>
+            <label class="block text-xs font-semibold uppercase tracking-wide text-muted">Mode
+              <select v-model="form.stripeMode" class="mt-1 w-full rounded-xl border border-line bg-white px-3 py-2 text-sm font-normal text-ink outline-none focus:border-coral">
+                <option value="sandbox">Sandbox</option>
+                <option value="live">Live</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="rounded-2xl border border-line bg-paper/40 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-semibold text-ink">PayPal</span>
+              <label class="inline-flex items-center gap-2 text-xs font-medium text-ink">
+                <input v-model="form.paypalEnabled" type="checkbox" class="h-4 w-4 accent-coral" />
+                Enabled
+              </label>
+            </div>
+            <label class="block text-xs font-semibold uppercase tracking-wide text-muted">PayPal business email
+              <input v-model="form.paypalAccountEmail" type="email" placeholder="paypal@staynest.com" class="mt-1 w-full rounded-xl border border-line bg-white px-3 py-2 text-sm font-normal normal-case text-ink outline-none focus:border-coral" />
+            </label>
+            <label class="block text-xs font-semibold uppercase tracking-wide text-muted">Mode
+              <select v-model="form.paypalMode" class="mt-1 w-full rounded-xl border border-line bg-white px-3 py-2 text-sm font-normal text-ink outline-none focus:border-coral">
+                <option value="sandbox">Sandbox</option>
+                <option value="live">Live</option>
+              </select>
+            </label>
+          </div>
         </div>
       </section>
 

@@ -77,7 +77,7 @@ watch(() => q.value.view, (v) => { if (v === 'map') criteriaOpen.value = false }
 <template>
   <div class="shell py-6 sm:py-10">
     <!-- editable criteria -->
-    <div class="rounded-[24px] border border-line bg-white p-3 shadow-soft">
+    <div class="rounded-[24px] border border-line bg-white p-3 shadow-soft sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none">
       <button class="flex w-full flex-wrap items-center gap-x-5 gap-y-1 px-2 py-1.5 text-left text-sm sm:hidden"
               :aria-expanded="criteriaOpen" @click="criteriaOpen = !criteriaOpen">
         <span class="font-semibold">{{ q.destination || 'Anywhere in the US' }}</span>

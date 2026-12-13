@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import AppIcon from '@/components/AppIcon.vue'
+import FileUpload from '@/components/FileUpload.vue'
 import StatusPill from '@/components/dash/StatusPill.vue'
 import { useDashboardStore } from '@/stores/dashboard'
 import { useToast } from '@/composables/useToast'
@@ -25,7 +26,7 @@ const touched = ref(false)
 const saving = ref(false)
 const submitting = ref(false)
 const savedAt = ref<string | null>(null)
-const photoUrl = ref('')
+const photoError = ref('')
 const ruleDraft = ref('')
 const blockDate = ref(addDays(todayISO(), 7))
 
@@ -107,11 +108,9 @@ async function submit(): Promise<void> {
   }
 }
 
-function addPhoto(): void {
-  const url = photoUrl.value.trim()
-  if (!url) return
-  form.value.photos.push(url)
-  photoUrl.value = ''
+function onPhotosUploaded(urls: string[]): void {
+  photoError.value = ''
+  form.value.photos.push(...urls)
 }
 function removePhoto(i: number): void {
   form.value.photos.splice(i, 1)
@@ -330,11 +329,13 @@ function removeBlockedDate(d: string): void {
         <!-- step 5 -->
         <div v-else-if="step === 5" class="space-y-4">
           <p class="label">Photos <span class="text-muted">({{ form.photos.length }}, 3 minimum)</span></p>
-          <p class="text-xs text-muted">Uploads land with the Laravel milestone. For now paste an image URL, then drag to reorder and pick the cover.</p>
-          <div class="flex flex-wrap gap-2">
-            <input v-model="photoUrl" class="field flex-1" placeholder="https://…" aria-label="Photo URL" />
-            <button class="btn-ghost" :disabled="!photoUrl.trim()" @click="addPhoto"><AppIcon name="plus" :size="14" /> Add photo</button>
-          </div>
+          <p class="text-xs text-muted">Upload one or multiple photos, then drag to reorder and pick the cover image.</p>
+          <FileUpload
+            multiple
+            folder="listings"
+            label="Upload photos"
+            @uploaded="onPhotosUploaded"
+          />
           <p v-if="errorFor('photos')" class="text-[11px] text-coral">{{ errorFor('photos') }}</p>
 
           <ul class="grid gap-2 sm:grid-cols-2">

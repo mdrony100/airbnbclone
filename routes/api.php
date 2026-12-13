@@ -15,6 +15,7 @@ use App\Http\Controllers\Api\ReservationController;
 use App\Http\Controllers\Api\ReviewController;
 use App\Http\Controllers\Api\SiteController;
 use App\Http\Controllers\Api\TicketController;
+use App\Http\Controllers\Api\UploadController;
 use App\Http\Controllers\Api\WishlistController;
 use App\Http\Controllers\Api\Admin\BookingController as AdminBookingController;
 use App\Http\Controllers\Api\Admin\DestinationController as AdminDestinationController;
@@ -71,6 +72,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/wishlist/{slug}', [WishlistController::class, 'store']);
     Route::delete('/wishlist/{slug}', [WishlistController::class, 'destroy']);
 
+    Route::post('/uploads', [UploadController::class, 'store']);
     Route::get('/dashboard', [DashboardController::class, 'index']);
     Route::patch('/accounts/{id}', [AccountController::class, 'update']);
     Route::post('/accounts/{id}/host-application', [AccountController::class, 'hostApplication']);

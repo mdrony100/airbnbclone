@@ -39,6 +39,7 @@ const guestNav = computed<NavItem[]>(() => [
   { to: '/dashboard/trips', label: 'My trips', icon: 'ticket' },
   { to: '/dashboard/wishlists', label: 'Wishlists', icon: 'heart', badge: wishes.count },
   { to: '/dashboard/messages', label: 'Messages', icon: 'chat', badge: dash.unreadForGuest },
+  { to: '/dashboard/support', label: 'Support', icon: 'mail' },
   { to: '/dashboard/account', label: 'Account', icon: 'user' },
 ])
 
@@ -49,6 +50,7 @@ const hostNav = computed<NavItem[]>(() => [
   { to: '/dashboard/host/reservations', label: 'Reservations', icon: 'ticket' },
   { to: '/dashboard/host/earnings', label: 'Earnings', icon: 'wallet' },
   { to: '/dashboard/host/reviews', label: 'Reviews', icon: 'star' },
+  { to: '/dashboard/support', label: 'Support', icon: 'mail' },
   { to: '/dashboard/host/settings', label: 'Settings', icon: 'sliders' },
 ])
 

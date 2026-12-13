@@ -74,7 +74,7 @@ class AccountController extends Controller
         $profile = array_merge($user->host_profile ?? [], $data);
         $profile['about'] = strip_tags((string) ($data['about'] ?? ''));
         $profile['payout'] = $user->host_profile['payout'] ?? [
-            'status' => 'pending', 'method' => 'Bank transfer', 'holder' => $data['displayName'],
+            'status' => 'pending', 'method' => 'Stripe', 'holder' => $data['displayName'],
             'last4' => '', 'schedule' => 'Paid 24 hours after check-in',
         ];
 
