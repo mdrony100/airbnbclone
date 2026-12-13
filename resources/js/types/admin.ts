@@ -107,6 +107,14 @@ export interface AdminPayoutRow {
   hostEmail: string
 }
 
+export interface TicketReplyRow {
+  id: string
+  sender: 'admin' | 'user'
+  authorName: string
+  body: string
+  at: string | null
+}
+
 export interface AdminTicketRow {
   id: string
   subject: string
@@ -114,6 +122,7 @@ export interface AdminTicketRow {
   status: TicketStatus
   at: string | null
   reply: string | null
+  replies?: TicketReplyRow[]
   userId: string
   userName: string
   userEmail: string
@@ -148,11 +157,23 @@ export interface AdminSettings {
   socialTwitter: string
   socialInstagram: string
   stripeEnabled?: boolean
-  stripeAccountEmail?: string
   stripeMode?: 'sandbox' | 'live'
+  stripeKey?: string
+  stripeSecret?: string
+  stripeWebhookSecret?: string
+  stripeCurrency?: string
+  stripeAccountEmail?: string
+  hasStripeSecret?: boolean
+  hasStripeWebhookSecret?: boolean
   paypalEnabled?: boolean
-  paypalAccountEmail?: string
   paypalMode?: 'sandbox' | 'live'
+  paypalClientId?: string
+  paypalClientSecret?: string
+  paypalWebhookId?: string
+  paypalCurrency?: string
+  paypalAccountEmail?: string
+  hasPaypalClientSecret?: boolean
+  hasPaypalWebhookId?: boolean
 }
 
 export interface AdminOverview {

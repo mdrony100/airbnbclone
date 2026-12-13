@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import AdminPageHeader from '@/components/admin/AdminPageHeader.vue'
 import AdminPill from '@/components/admin/AdminPill.vue'
 import AdminEmpty from '@/components/admin/AdminEmpty.vue'
@@ -24,7 +24,7 @@ const selected = computed<AdminTicketRow | null>(
 
 function selectTicket(row: AdminTicketRow): void {
   selectedId.value = row.id
-  draft.value = row.reply ?? ''
+  draft.value = ''
   error.value = ''
   notice.value = ''
 }
@@ -43,13 +43,8 @@ async function load(append = false): Promise<void> {
     }
     meta.value = res.meta
     if (!selectedId.value || !rows.value.some((r) => r.id === selectedId.value)) {
-      if (rows.value[0]) {
-        selectedId.value = rows.value[0].id
-        draft.value = rows.value[0].reply ?? ''
-      } else {
-        selectedId.value = null
-        draft.value = ''
-      }
+      selectedId.value = rows.value[0]?.id ?? null
+      draft.value = ''
     }
   } catch (e) {
     error.value = (e as Error).message
@@ -90,7 +85,7 @@ async function send(next: TicketStatus): Promise<void> {
     notice.value = next === 'closed'
       ? `Reply sent and ticket closed for ${row.userName}.`
       : `Reply sent to ${row.userName}.`
-    draft.value = updated.reply ?? ''
+    draft.value = ''
   } catch (e) {
     error.value = (e as Error).message
   } finally {
@@ -98,7 +93,40 @@ async function send(next: TicketStatus): Promise<void> {
   }
 }
 
-onMounted(() => load(false))
+let syncing = false
+async function syncSilent(): Promise<void> {
+  if (syncing || loading.value || loadingMore.value || document.hidden) return
+  syncing = true
+  try {
+    const res = await adminApi.tickets({ status: status.value, page: 1 })
+    const incomingIds = new Set(res.data.map((r) => r.id))
+    const extras = rows.value.filter((r) => !incomingIds.has(r.id))
+    rows.value = [...res.data, ...extras]
+    meta.value = { ...meta.value, total: res.meta.total }
+  } catch {
+    // ignore transient polling errors
+  } finally {
+    syncing = false
+  }
+}
+
+function handleVisibilityOrFocus(): void {
+  if (!document.hidden) syncSilent()
+}
+
+let pollTimer: ReturnType<typeof setInterval> | undefined
+onMounted(() => {
+  load(false)
+  pollTimer = setInterval(syncSilent, 2500)
+  document.addEventListener('visibilitychange', handleVisibilityOrFocus)
+  window.addEventListener('focus', handleVisibilityOrFocus)
+})
+
+onUnmounted(() => {
+  if (pollTimer) clearInterval(pollTimer)
+  document.removeEventListener('visibilitychange', handleVisibilityOrFocus)
+  window.removeEventListener('focus', handleVisibilityOrFocus)
+})
 </script>
 
 <template>
@@ -164,14 +192,28 @@ onMounted(() => load(false))
           </div>
         </header>
 
-        <div class="flex-1 space-y-4 overflow-y-auto bg-paper/50 p-4">
+        <div class="flex-1 space-y-3 overflow-y-auto bg-paper/50 p-4">
           <div class="max-w-[85%] rounded-2xl border border-line bg-white p-4 shadow-soft">
             <p class="mb-1 text-[11px] font-semibold text-muted">{{ selected.userName }}</p>
             <p class="whitespace-pre-line text-sm leading-relaxed text-ink">{{ selected.body }}</p>
             <p class="mt-2 text-[10px] text-muted">{{ shortDate(selected.at) }}</p>
           </div>
 
-          <div v-if="selected.reply" class="ml-auto max-w-[85%] rounded-2xl bg-ink p-4 text-white shadow-soft">
+          <template v-if="selected.replies && selected.replies.length">
+            <div
+              v-for="rep in selected.replies"
+              :key="rep.id"
+              class="max-w-[85%] rounded-2xl p-4 shadow-soft"
+              :class="rep.sender === 'admin' ? 'ml-auto bg-ink text-white' : 'border border-line bg-white text-ink'"
+            >
+              <p class="mb-1 text-[11px] font-semibold" :class="rep.sender === 'admin' ? 'opacity-75' : 'text-muted'">
+                {{ rep.sender === 'admin' ? rep.authorName || 'Admin reply' : selected.userName }}
+              </p>
+              <p class="whitespace-pre-line text-sm leading-relaxed">{{ rep.body }}</p>
+              <p v-if="rep.at" class="mt-2 text-[10px]" :class="rep.sender === 'admin' ? 'opacity-60' : 'text-muted'">{{ shortDate(rep.at) }}</p>
+            </div>
+          </template>
+          <div v-else-if="selected.reply" class="ml-auto max-w-[85%] rounded-2xl bg-ink p-4 text-white shadow-soft">
             <p class="mb-1 text-[11px] font-semibold opacity-75">Admin reply</p>
             <p class="whitespace-pre-line text-sm leading-relaxed">{{ selected.reply }}</p>
           </div>
@@ -198,7 +240,7 @@ onMounted(() => load(false))
               class="rounded-pill bg-ink px-5 py-2 text-xs font-semibold text-paper hover:opacity-90 disabled:opacity-50"
               :disabled="sending"
             >
-              {{ sending ? 'Sending…' : selected.reply ? 'Update reply' : 'Send reply' }}
+              {{ sending ? 'Sending…' : 'Send reply' }}
             </button>
           </div>
         </form>

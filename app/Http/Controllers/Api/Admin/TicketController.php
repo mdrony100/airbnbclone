@@ -4,10 +4,12 @@ namespace App\Http\Controllers\Api\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Ticket;
+use App\Models\TicketReply;
 use App\Models\User;
 use App\Support\Presenter;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class TicketController extends Controller
 {
@@ -54,13 +56,38 @@ class TicketController extends Controller
             'status' => ['nullable', 'string', 'in:open,answered,closed'],
         ]);
 
+        $admin = $request->user();
+
+        // Preserve any legacy single reply string before appending the new message.
+        if (filled($ticket->reply) && $ticket->replies()->count() === 0) {
+            TicketReply::create([
+                'id' => 'tkr_'.Str::lower(Str::ulid()),
+                'ticket_id' => $ticket->id,
+                'sender' => 'admin',
+                'user_id' => $admin?->id,
+                'author_name' => $admin?->name ?? 'Admin',
+                'body' => $ticket->reply,
+                'created_at' => $ticket->updated_at ?? now(),
+                'updated_at' => $ticket->updated_at ?? now(),
+            ]);
+        }
+
+        TicketReply::create([
+            'id' => 'tkr_'.Str::lower(Str::ulid()),
+            'ticket_id' => $ticket->id,
+            'sender' => 'admin',
+            'user_id' => $admin?->id,
+            'author_name' => $admin?->name ?? 'Admin',
+            'body' => $data['reply'],
+        ]);
+
         $ticket->reply = $data['reply'];
         $ticket->status = $data['status'] ?? 'answered';
         $ticket->save();
 
         $user = User::find($ticket->user_id);
 
-        return response()->json(array_merge(Presenter::ticket($ticket->fresh()), [
+        return response()->json(array_merge(Presenter::ticket($ticket->fresh(['replies'])), [
             'userId' => $ticket->user_id,
             'userName' => $user?->name ?? 'Guest',
             'userEmail' => $user?->email ?? '',

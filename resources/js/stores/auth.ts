@@ -50,7 +50,8 @@ export const useAuthStore = defineStore('auth', () => {
     try {
       user.value = await api.login(email, password)
       role.value = user.value?.role ?? 'customer'
-      rememberAccount(user.value?.id ?? accountIdForEmail(email) ?? DEMO_ACCOUNTS.guest.id)
+      const savedId = localStorage.getItem(ACCOUNT_KEY)
+      rememberAccount(savedId || user.value?.id || accountIdForEmail(email) || DEMO_ACCOUNTS.guest.id)
     } finally {
       loading.value = false
     }
@@ -61,7 +62,8 @@ export const useAuthStore = defineStore('auth', () => {
     try {
       user.value = await api.register(name, email, password)
       role.value = user.value?.role ?? 'customer'
-      rememberAccount(user.value?.id ?? accountIdForEmail(email) ?? DEMO_ACCOUNTS.guest.id)
+      const savedId = localStorage.getItem(ACCOUNT_KEY)
+      rememberAccount(savedId || user.value?.id || accountIdForEmail(email) || DEMO_ACCOUNTS.guest.id)
     } finally {
       loading.value = false
     }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import StatusPill from './StatusPill.vue'
 import { useDashboardStore } from '@/stores/dashboard'
 import { useToast } from '@/composables/useToast'
@@ -16,6 +16,44 @@ const subject = ref('')
 const body = ref('')
 const error = ref('')
 const saving = ref(false)
+const threadEl = ref<HTMLElement | null>(null)
+
+let syncing = false
+async function syncTickets(): Promise<void> {
+  if (syncing || document.hidden) return
+  syncing = true
+  try {
+    const prevCount = selected.value?.replies?.length ?? (selected.value?.reply ? 1 : 0)
+    await dash.refresh()
+    const nextCount = selected.value?.replies?.length ?? (selected.value?.reply ? 1 : 0)
+    if (nextCount > prevCount) {
+      await nextTick()
+      if (threadEl.value) threadEl.value.scrollTop = threadEl.value.scrollHeight
+    }
+  } catch {
+    // ignore transient polling errors
+  } finally {
+    syncing = false
+  }
+}
+
+function handleVisibilityOrFocus(): void {
+  if (!document.hidden) syncTickets()
+}
+
+let pollTimer: ReturnType<typeof setInterval> | undefined
+onMounted(() => {
+  syncTickets()
+  pollTimer = setInterval(syncTickets, 2000)
+  document.addEventListener('visibilitychange', handleVisibilityOrFocus)
+  window.addEventListener('focus', handleVisibilityOrFocus)
+})
+
+onUnmounted(() => {
+  if (pollTimer) clearInterval(pollTimer)
+  document.removeEventListener('visibilitychange', handleVisibilityOrFocus)
+  window.removeEventListener('focus', handleVisibilityOrFocus)
+})
 
 const filtered = computed<SupportTicket[]>(() =>
   dash.tickets.filter((t) => statusFilter.value === 'all' || t.status === statusFilter.value),
@@ -80,7 +118,13 @@ async function submitTicket(): Promise<void> {
 <template>
   <div class="space-y-3">
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <h2 class="font-display text-lg text-ink">Support</h2>
+      <div class="flex items-center gap-2">
+        <h2 class="font-display text-lg text-ink">Support</h2>
+        <span class="inline-flex items-center gap-1.5 rounded-pill border border-moss/25 bg-moss/10 px-2.5 py-0.5 text-[11px] font-semibold text-moss">
+          <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-moss" />
+          Live
+        </span>
+      </div>
       <button type="button" class="btn-primary !px-3.5 !py-1.5 text-xs" @click="startNew">
         + New ticket
       </button>
@@ -166,14 +210,28 @@ async function submitTicket(): Promise<void> {
             </div>
           </header>
 
-          <div class="flex-1 space-y-3 overflow-y-auto bg-paper/50 p-4">
+          <div ref="threadEl" class="flex-1 space-y-3 overflow-y-auto bg-paper/50 p-4">
             <div class="ml-auto max-w-[85%] rounded-2xl bg-ink p-4 text-white shadow-soft">
               <p class="mb-1 text-[11px] font-semibold opacity-75">You</p>
               <p class="whitespace-pre-line text-sm leading-relaxed">{{ selected.body }}</p>
               <p class="mt-2 text-[10px] opacity-60">{{ timeAgo(selected.at) }}</p>
             </div>
 
-            <div v-if="selected.reply" class="max-w-[85%] rounded-2xl border border-line bg-white p-4 shadow-soft">
+            <template v-if="selected.replies && selected.replies.length">
+              <div
+                v-for="rep in selected.replies"
+                :key="rep.id"
+                class="max-w-[85%] rounded-2xl p-4 shadow-soft"
+                :class="rep.sender === 'admin' ? 'border border-line bg-white text-ink' : 'ml-auto bg-ink text-white'"
+              >
+                <p class="mb-1 text-[11px] font-semibold" :class="rep.sender === 'admin' ? 'text-moss' : 'opacity-75'">
+                  {{ rep.sender === 'admin' ? 'Support reply' : 'You' }}
+                </p>
+                <p class="whitespace-pre-line text-sm leading-relaxed">{{ rep.body }}</p>
+                <p v-if="rep.at" class="mt-2 text-[10px]" :class="rep.sender === 'admin' ? 'text-muted' : 'opacity-60'">{{ timeAgo(rep.at) }}</p>
+              </div>
+            </template>
+            <div v-else-if="selected.reply" class="max-w-[85%] rounded-2xl border border-line bg-white p-4 shadow-soft">
               <p class="mb-1 text-[11px] font-semibold text-moss">Support reply</p>
               <p class="whitespace-pre-line text-sm leading-relaxed text-ink">{{ selected.reply }}</p>
             </div>
