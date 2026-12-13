@@ -7,7 +7,7 @@ import AdminEmpty from '@/components/admin/AdminEmpty.vue'
 import DataTable, { type DataTableColumn } from '@/components/DataTable.vue'
 import { adminApi, shortDate, usd } from '@/services/adminApi'
 import type { AdminPayoutRow, PayoutStatus } from '@/types/admin'
-import AdminRecordDrawer from '@/components/admin/AdminRecordDrawer.vue'
+import AdminRecordModal from '@/components/admin/AdminRecordModal.vue'
 
 /** Row opened in the read-only drawer. */
 const viewing = ref<any>(null)
@@ -156,5 +156,5 @@ onMounted(load)
       </template>
     </DataTable>
   </div>
-  <AdminRecordDrawer :record="viewing" @close="viewing = null" />
+  <AdminRecordModal :record="viewing" @close="viewing = null" />
 </template>
