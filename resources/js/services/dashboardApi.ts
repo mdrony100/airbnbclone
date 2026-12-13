@@ -280,7 +280,8 @@ export const dashboardApi = {
       auth: true,
       body: JSON.stringify({ subject, body }),
     })
-    if (cache) upsert(cache.tickets, ticket)
+    // The dashboard store inserts the returned ticket; touching the cache here
+    // would add it twice because the store holds the same array.
     return ticket
   },
 }

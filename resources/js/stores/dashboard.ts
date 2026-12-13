@@ -100,7 +100,7 @@ export const useDashboardStore = defineStore('dashboard', () => {
     reviews.value = state.reviews
     payouts.value = state.payouts
     notifications.value = state.notifications
-    tickets.value = state.tickets
+    tickets.value = state.tickets.filter((t, i, all) => all.findIndex((x) => x.id === t.id) === i)
     accounts.value.forEach((a) => { a.mode = a.mode ?? 'traveling' })
   }
 
