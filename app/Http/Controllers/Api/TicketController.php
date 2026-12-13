@@ -18,6 +18,17 @@ class TicketController extends Controller
             'body' => ['required', 'string', 'min:10', 'max:4000'],
         ]);
 
+        // A double click or a retried request must not open the same ticket twice.
+        $duplicate = Ticket::where('user_id', $request->user()->id)
+            ->where('subject', strip_tags($data['subject']))
+            ->where('body', strip_tags($data['body']))
+            ->where('created_at', '>=', now()->subSeconds(10))
+            ->first();
+
+        if ($duplicate) {
+            return response()->json(Presenter::ticket($duplicate), 200);
+        }
+
         $ticket = Ticket::create([
             'id' => 'tk_'.Str::lower(Str::ulid()),
             'user_id' => $request->user()->id,

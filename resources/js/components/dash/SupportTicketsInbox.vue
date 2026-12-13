@@ -55,6 +55,7 @@ function pillStatus(status: SupportTicket['status']): 'pending' | 'approved' | '
 }
 
 async function submitTicket(): Promise<void> {
+  if (saving.value) return
   error.value = ''
   if (!subject.value.trim() || !body.value.trim()) {
     error.value = 'Enter both a subject and details.'

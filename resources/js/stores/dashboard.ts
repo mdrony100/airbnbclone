@@ -255,7 +255,7 @@ export const useDashboardStore = defineStore('dashboard', () => {
 
   async function submitTicket(subject: string, body: string): Promise<void> {
     const ticket = await dashboardApi.createTicket(subject, body)
-    tickets.value.unshift(ticket)
+    tickets.value = [ticket, ...tickets.value.filter((t) => t.id !== ticket.id)]
   }
 
   async function submitApplication(profile: Account['hostProfile']): Promise<void> {
