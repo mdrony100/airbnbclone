@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted } from 'vue'
+import { computed, onBeforeUnmount, onMounted, watch } from 'vue'
 
 /**
  * Read-only record modal shared by the admin tables. Every field of the selected
@@ -58,10 +58,16 @@ function onKey(event: KeyboardEvent): void {
   if (event.key === 'Escape') emit('close')
 }
 
-onMounted(() => {
-  document.addEventListener('keydown', onKey)
-  document.body.style.overflow = 'hidden'
-})
+// The page keeps scrolling until a record is actually open.
+watch(
+  () => props.record,
+  (record) => {
+    document.body.style.overflow = record ? 'hidden' : ''
+  },
+  { immediate: true },
+)
+
+onMounted(() => document.addEventListener('keydown', onKey))
 
 onBeforeUnmount(() => {
   document.removeEventListener('keydown', onKey)

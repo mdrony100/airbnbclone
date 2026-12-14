@@ -47,6 +47,7 @@ const hostNav = computed<NavItem[]>(() => [
   { to: '/dashboard/host/listings', label: 'My properties', icon: 'home' },
   { to: '/dashboard/host/calendar', label: 'Calendar', icon: 'calendar' },
   { to: '/dashboard/host/reservations', label: 'Reservations', icon: 'ticket' },
+  { to: '/dashboard/messages', label: 'Messages', icon: 'chat', badge: dash.unreadForHost },
   { to: '/dashboard/host/earnings', label: 'Earnings', icon: 'wallet' },
   { to: '/dashboard/host/reviews', label: 'Reviews', icon: 'star' },
   { to: '/dashboard/support', label: 'Support', icon: 'mail' },

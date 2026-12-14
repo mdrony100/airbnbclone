@@ -1,3 +1,4 @@
+import { getToken } from '@/services/api'
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import { useSearchStore } from '@/stores/search'
 import { useAuthStore } from '@/stores/auth'
@@ -91,6 +92,17 @@ const router = createRouter({
 })
 
 router.beforeEach(async (to) => {
+  // No dashboard is reachable without a signed-in session.
+  const needsSession = to.path === '/dashboard' || to.path.startsWith('/dashboard/') || to.path === '/admin' || to.path.startsWith('/admin/')
+  if (needsSession) {
+    const auth = useAuthStore()
+    if (!getToken() || !auth.accountId) {
+      const query: Record<string, string> = { next: to.fullPath }
+      if (to.path.startsWith('/admin')) query.admin = '1'
+      return { path: '/login', query }
+    }
+  }
+
   // /search keeps its whole state in the URL, so hydrate the store from it
   if (to.name === 'search') {
     useSearchStore().hydrate(to.query as Record<string, unknown>)
