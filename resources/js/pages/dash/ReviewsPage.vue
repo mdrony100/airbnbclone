@@ -93,7 +93,6 @@ async function submit(): Promise<void> {
 
     <section v-if="tab === 'awaiting'" class="space-y-3">
       <DataTable
-      viewable
       @view="viewing = $event" :items="awaiting" row-key="code" :per-page="5" item-label="stays">
         <template #empty>
           <EmptyState

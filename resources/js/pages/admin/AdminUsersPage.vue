@@ -95,7 +95,6 @@ onMounted(load)
     <p v-if="notice" class="rounded-xl bg-moss/10 px-4 py-3 text-sm text-moss">{{ notice }}</p>
 
     <DataTable
-      viewable
       @view="viewing = $event"
       :items="rows"
       :columns="columns"
@@ -134,6 +133,7 @@ onMounted(load)
             <p class="font-semibold text-ink">{{ user.name }}</p>
             <p class="text-xs text-muted">{{ user.email }}</p>
             <AdminPill v-if="user.status === 'suspended'" status="suspended" class="mt-1" />
+            <button type="button" class="rounded-pill border border-line px-2.5 py-1 text-[11px] font-semibold text-ink transition hover:bg-sand" @click="viewing = user">View</button>
           </div>
         </div>
       </template>
