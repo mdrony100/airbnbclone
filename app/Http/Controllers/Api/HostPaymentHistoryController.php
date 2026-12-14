@@ -43,6 +43,17 @@ class HostPaymentHistoryController extends Controller
                 ];
             });
 
-        return response()->json(['data' => $rows->values()]);
+        $rows = $rows->values();
+
+        return response()->json([
+            'data' => $rows,
+            'totals' => [
+                'gross' => (int) $rows->sum('gross'),
+                'fees' => (int) $rows->sum('platformFee'),
+                'refunds' => (int) $rows->sum('refund'),
+                'net' => (int) $rows->sum('net'),
+                'count' => $rows->count(),
+            ],
+        ]);
     }
 }
