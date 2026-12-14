@@ -42,8 +42,10 @@ class PropertyController extends Controller
         if ($max = $request->query('maxPrice')) {
             $query->where('price_per_night', '<=', (int) $max);
         }
-        if ($types = $request->query('types')) {
-            $query->whereIn('type', array_filter(explode(',', (string) $types)));
+        $typesParam = $request->query('types');
+        $types = is_array($typesParam) ? implode(',', array_filter($typesParam, 'is_string')) : (string) $typesParam;
+        if ($types !== '') {
+            $query->whereIn('type', array_filter(explode(',', $types)));
         }
         if ($bedrooms = (int) $request->query('bedrooms', 0)) {
             $query->where('bedrooms', '>=', $bedrooms);
@@ -51,8 +53,11 @@ class PropertyController extends Controller
         if ($bathrooms = (int) $request->query('bathrooms', 0)) {
             $query->where('baths', '>=', $bathrooms);
         }
-        if ($amenities = $request->query('amenities')) {
-            foreach (array_filter(explode(',', (string) $amenities)) as $amenity) {
+        // Accept both ?amenities=wifi,pool and ?amenities[]=wifi.
+        $amenitiesParam = $request->query('amenities');
+        $amenities = is_array($amenitiesParam) ? implode(',', array_filter($amenitiesParam, 'is_string')) : (string) $amenitiesParam;
+        if ($amenities !== '') {
+            foreach (array_filter(explode(',', $amenities)) as $amenity) {
                 $query->whereJsonContains('amenities', $amenity);
             }
         }
