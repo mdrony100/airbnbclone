@@ -23,12 +23,36 @@ class AccountController extends Controller
             'notifications' => ['sometimes', 'array'],
             'hostProfile' => ['sometimes', 'nullable', 'array'],
             'hostProfile.about' => ['sometimes', 'nullable', 'string', 'max:2000'],
+            'bio' => ['sometimes', 'nullable', 'string', 'max:600'],
+            'addressLine' => ['sometimes', 'nullable', 'string', 'max:160'],
+            'city' => ['sometimes', 'nullable', 'string', 'max:80'],
+            'state' => ['sometimes', 'nullable', 'string', 'max:60'],
+            'postalCode' => ['sometimes', 'nullable', 'string', 'max:20'],
+            'country' => ['sometimes', 'nullable', 'string', 'max:60'],
+            'dateOfBirth' => ['sometimes', 'nullable', 'date', 'before:today'],
+            'language' => ['sometimes', 'in:en,es,fr,bn'],
+            'currency' => ['sometimes', 'in:USD,EUR,GBP,BDT'],
         ]);
 
         $patch = [];
         foreach (['name', 'phone'] as $field) {
             if (array_key_exists($field, $data)) {
                 $patch[$field] = $data[$field];
+            }
+        }
+        foreach ([
+            'bio' => 'bio',
+            'addressLine' => 'address_line',
+            'city' => 'city',
+            'state' => 'state',
+            'postalCode' => 'postal_code',
+            'country' => 'country',
+            'dateOfBirth' => 'date_of_birth',
+            'language' => 'language',
+            'currency' => 'currency',
+        ] as $input => $column) {
+            if (array_key_exists($input, $data)) {
+                $patch[$column] = $input === 'bio' ? strip_tags((string) $data[$input]) : $data[$input];
             }
         }
         if (array_key_exists('initials', $data)) {

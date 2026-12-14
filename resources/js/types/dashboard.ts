@@ -58,6 +58,15 @@ export interface Account {
   host: HostApplication
   hostProfile: HostProfile | null
   notifications: NotificationPrefs
+  bio?: string
+  addressLine?: string
+  city?: string
+  state?: string
+  postalCode?: string
+  country?: string
+  dateOfBirth?: string | null
+  language?: string
+  currency?: string
 }
 
 export interface Listing {

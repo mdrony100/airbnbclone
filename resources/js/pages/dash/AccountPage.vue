@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, reactive, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import AppIcon from '@/components/AppIcon.vue'
 import StatusPill from '@/components/dash/StatusPill.vue'
@@ -28,12 +28,51 @@ const ticketSaving = ref(false)
 
 const prefs = computed(() => dash.me?.notifications)
 
+/** Extra profile details, kept in one object so the form stays in step with the store. */
+const details = reactive({
+  bio: '',
+  addressLine: '',
+  city: '',
+  state: '',
+  postalCode: '',
+  country: 'United States',
+  dateOfBirth: '',
+  language: 'en',
+  currency: 'USD',
+})
+
+watch(
+  () => dash.me,
+  (me) => {
+    if (!me) return
+    details.bio = me.bio ?? ''
+    details.addressLine = me.addressLine ?? ''
+    details.city = me.city ?? ''
+    details.state = me.state ?? ''
+    details.postalCode = me.postalCode ?? ''
+    details.country = me.country ?? 'United States'
+    details.dateOfBirth = me.dateOfBirth ?? ''
+    details.language = me.language ?? 'en'
+    details.currency = me.currency ?? 'USD'
+  },
+  { immediate: true },
+)
+
 async function saveProfile(): Promise<void> {
   profileError.value = ''
   if (name.value.trim().length < 2) { profileError.value = 'Please enter your full name.'; return }
   savingProfile.value = true
   try {
-    await dash.updateProfile({ name: name.value.trim(), phone: phone.value.trim() })
+    await dash.updateProfile({
+      bio: details.bio,
+      addressLine: details.addressLine,
+      city: details.city,
+      state: details.state,
+      postalCode: details.postalCode,
+      country: details.country,
+      dateOfBirth: details.dateOfBirth || null,
+      language: details.language,
+      currency: details.currency, name: name.value.trim(), phone: phone.value.trim() })
     toast.push('Profile updated.')
   } catch {
     profileError.value = 'We could not save your profile.'
@@ -56,7 +95,13 @@ async function savePassword(): Promise<void> {
 
 async function togglePref(key: keyof NonNullable<typeof prefs.value>): Promise<void> {
   if (!prefs.value) return
-  await dash.updateProfile({ notifications: { ...prefs.value, [key]: !prefs.value[key] } })
+  const next = { ...prefs.value, [key]: !prefs.value[key] }
+  try {
+    await dash.updateProfile({ notifications: next })
+    toast.push(next[key] ? 'Preference saved.' : 'Preference turned off.')
+  } catch {
+    toast.push('That preference could not be saved.')
+  }
 }
 
 async function submitTicket(): Promise<void> {
@@ -104,6 +149,52 @@ async function submitTicket(): Promise<void> {
         <div>
           <label class="label" for="acc-phone">Phone</label>
           <input id="acc-phone" v-model="phone" class="field mt-1" autocomplete="tel" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="label" for="acc-bio">About you</label>
+          <textarea id="acc-bio" v-model="details.bio" rows="3" maxlength="600" class="field mt-1" placeholder="A line or two the host sees when you book." />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="label" for="acc-address">Address</label>
+          <input id="acc-address" v-model="details.addressLine" class="field mt-1" autocomplete="street-address" placeholder="Street address" />
+        </div>
+        <div>
+          <label class="label" for="acc-city">City</label>
+          <input id="acc-city" v-model="details.city" class="field mt-1" autocomplete="address-level2" />
+        </div>
+        <div>
+          <label class="label" for="acc-state">State</label>
+          <input id="acc-state" v-model="details.state" class="field mt-1" autocomplete="address-level1" />
+        </div>
+        <div>
+          <label class="label" for="acc-postal">Postal code</label>
+          <input id="acc-postal" v-model="details.postalCode" class="field mt-1" autocomplete="postal-code" />
+        </div>
+        <div>
+          <label class="label" for="acc-country">Country</label>
+          <input id="acc-country" v-model="details.country" class="field mt-1" autocomplete="country-name" />
+        </div>
+        <div>
+          <label class="label" for="acc-dob">Date of birth</label>
+          <input id="acc-dob" v-model="details.dateOfBirth" type="date" class="field mt-1" />
+        </div>
+        <div>
+          <label class="label" for="acc-language">Language</label>
+          <select id="acc-language" v-model="details.language" class="field mt-1">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="bn">বাংলা</option>
+          </select>
+        </div>
+        <div>
+          <label class="label" for="acc-currency">Currency</label>
+          <select id="acc-currency" v-model="details.currency" class="field mt-1">
+            <option value="USD">USD · US dollar</option>
+            <option value="EUR">EUR · Euro</option>
+            <option value="GBP">GBP · Pound</option>
+            <option value="BDT">BDT · Taka</option>
+          </select>
         </div>
         <div class="sm:col-span-2">
           <label class="label" for="acc-email">Email</label>
