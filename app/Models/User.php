@@ -17,7 +17,7 @@ class User extends Authenticatable
 
     protected $fillable = [
         'id', 'name', 'email', 'phone', 'initials', 'avatar_tone', 'mode', 'role', 'status', 'joined',
-        'host', 'host_profile', 'notifications', 'email_verified_at', 'password',
+        'host', 'host_profile', 'notifications', 'payment_credentials', 'email_verified_at', 'password',
         'bio', 'address_line', 'city', 'state', 'postal_code', 'country', 'date_of_birth', 'language', 'currency',
     ];
 
@@ -33,6 +33,7 @@ class User extends Authenticatable
             'host' => 'array',
             'host_profile' => 'array',
             'notifications' => 'array',
+            'payment_credentials' => 'encrypted:array',
             'password' => 'hashed',
         ];
     }
