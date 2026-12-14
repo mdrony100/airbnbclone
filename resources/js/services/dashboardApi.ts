@@ -64,8 +64,8 @@ export function refundEstimateFor(reservation: Reservation, cancelOn = todayISO(
 /* -------------------------------- client -------------------------------- */
 
 export const dashboardApi = {
-  async hostPaymentHistory(): Promise<{ data: Array<Record<string, unknown>> }> {
-    return apiFetch<{ data: Array<Record<string, unknown>> }>('/host/payment-history', { auth: true })
+  async hostPaymentHistory(): Promise<{ data: Array<Record<string, unknown>>; totals: { gross: number; fees: number; refunds: number; net: number; count: number } }> {
+    return apiFetch<{ data: Array<Record<string, unknown>>; totals: { gross: number; fees: number; refunds: number; net: number; count: number } }>('/host/payment-history', { auth: true })
   },
 
   async paymentCredentials(): Promise<unknown> {

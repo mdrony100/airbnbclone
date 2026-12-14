@@ -20,6 +20,7 @@ const paymentColumns: DataTableColumn[] = [
 
 const payments = ref<Array<Record<string, any>>>([])
 
+
 const METHOD_OPTIONS = ['Stripe', 'PayPal'] as const
 type MethodOption = (typeof METHOD_OPTIONS)[number]
 
@@ -36,6 +37,7 @@ async function loadPayments(): Promise<void> {
   try {
     const res = await dashboardApi.hostPaymentHistory()
     payments.value = res?.data ?? []
+    totals.value = res?.totals ?? { gross: 0, fees: 0, refunds: 0, net: 0, count: 0 }
   } catch {
     payments.value = []
   }
@@ -43,7 +45,10 @@ async function loadPayments(): Promise<void> {
 
 onMounted(loadPayments)
 
-const e = computed(() => dash.earnings)
+const totals = ref({ gross: 0, fees: 0, refunds: 0, net: 0, count: 0 })
+
+/** Cards and the table share one source: the host payment history rows. */
+const e = computed(() => totals.value)
 const payout = computed(() => dash.me?.hostProfile?.payout)
 const payoutStatus = computed(() => payout.value?.status ?? 'not_started')
 
