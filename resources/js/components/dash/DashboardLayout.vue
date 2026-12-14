@@ -17,7 +17,6 @@ const router = useRouter()
 
 const collapsed = ref(localStorage.getItem('staynest.sidebar.collapsed') === '1')
 const mobileOpen = ref(false)
-const userOpen = ref(false)
 
 watch(collapsed, (v) => localStorage.setItem('staynest.sidebar.collapsed', v ? '1' : '0'))
 watch(() => route.fullPath, () => { mobileOpen.value = false })
@@ -63,6 +62,13 @@ function isActive(item: { to: string; exact?: boolean }): boolean {
   return item.exact ? route.path === item.to : route.path.startsWith(item.to)
 }
 
+const activeLabel = computed(() => {
+  const matched = nav.value.find((item) => isActive(item))
+  if (matched) return matched.label
+  if (route.path.startsWith('/dashboard/host/apply')) return 'Host application'
+  return 'Dashboard'
+})
+
 function signOut(): void {
   auth.logout()
   dash.setAccount(null)
@@ -84,10 +90,10 @@ function signOut(): void {
     <div class="flex">
       <!-- sidebar -->
       <aside
-        class="fixed inset-y-0 left-0 z-40 flex w-[264px] flex-col border-r border-line bg-white transition-transform duration-300 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0"
+        class="fixed inset-y-0 left-0 z-40 flex w-[264px] flex-col border-r border-line bg-white transition-transform duration-300 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 lg:pt-5"
         :class="[mobileOpen ? 'translate-x-0' : '-translate-x-full', collapsed ? 'lg:w-[84px]' : 'lg:w-[264px]']"
       >
-        <div class="flex items-center justify-between px-4 py-4">
+        <div class="flex items-center justify-between px-4 py-4 lg:hidden">
           <RouterLink to="/" class="flex items-center gap-2 overflow-hidden">
             <AppLogo :compact="collapsed" />
           </RouterLink>
@@ -144,30 +150,12 @@ function signOut(): void {
 
       <!-- content -->
       <div class="min-w-0 flex-1">
-        <header class="sticky top-0 z-20 hidden items-center justify-between gap-4 border-b border-line bg-paper/90 px-8 py-3 backdrop-blur lg:flex">
-          <div class="flex items-center gap-3">
-            <p class="text-sm text-muted">{{ dash.mode === 'hosting' ? 'Host dashboard' : 'Guest dashboard' }}</p>
-            <span class="rounded-full bg-sand px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-ink/60">Demo data</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <NotificationBell :scope="dash.mode === 'hosting' ? 'host' : 'guest'" />
-            <div class="relative">
-              <button class="flex items-center gap-2 rounded-full border border-line bg-white py-1 pl-1 pr-3" @click="userOpen = !userOpen">
-                <span class="grid h-7 w-7 place-items-center rounded-full bg-coral/15 text-[11px] font-bold text-coral">{{ dash.me?.initials ?? 'SN' }}</span>
-                <span class="text-xs font-semibold text-ink">{{ dash.me?.name?.split(' ')[0] ?? 'Demo' }}</span>
-                <AppIcon name="chevron-down" :size="13" />
-              </button>
-              <div v-if="userOpen" class="absolute right-0 mt-2 w-56 overflow-hidden rounded-2xl border border-line bg-white shadow-lift">
-                <p class="px-4 py-3 text-xs text-muted">{{ dash.me?.email }}</p>
-                <RouterLink to="/dashboard/account" class="block px-4 py-2 text-sm hover:bg-sand/60" @click="userOpen = false">Account settings</RouterLink>
-                <RouterLink to="/" class="block px-4 py-2 text-sm hover:bg-sand/60" @click="userOpen = false">Back to staynest.com</RouterLink>
-                <button class="block w-full px-4 py-2 text-left text-sm text-coral hover:bg-sand/60" @click="signOut">Sign out</button>
-              </div>
-            </div>
-          </div>
-        </header>
-
-        <main class="mx-auto w-full max-w-[1120px] px-4 pb-16 pt-6 sm:px-6 lg:px-8 lg:pt-8">
+        <main class="mx-auto w-full max-w-[1120px] px-4 pb-16 pt-6 sm:px-6 lg:px-8 lg:pt-7">
+          <nav aria-label="Breadcrumb" class="mb-5 flex items-center gap-2 text-sm text-muted">
+            <RouterLink to="/" class="transition hover:text-ink">Home</RouterLink>
+            <span aria-hidden="true">/</span>
+            <span class="font-medium text-ink">{{ activeLabel }}</span>
+          </nav>
           <div v-if="dash.loading" class="space-y-4">
             <div class="skeleton h-8 w-52 rounded-lg" />
             <div class="grid gap-4 sm:grid-cols-3">
