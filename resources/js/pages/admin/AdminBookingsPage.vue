@@ -7,7 +7,7 @@ import AdminEmpty from '@/components/admin/AdminEmpty.vue'
 import DataTable, { type DataTableColumn } from '@/components/DataTable.vue'
 import { adminApi, dayRange, usd } from '@/services/adminApi'
 import type { AdminBookingRow } from '@/types/admin'
-import AdminRecordModal from '@/components/admin/AdminRecordModal.vue'
+import RecordModal from '@/components/RecordModal.vue'
 
 /** Row opened in the read-only drawer. */
 const viewing = ref<any>(null)
@@ -106,7 +106,6 @@ onMounted(load)
     <p v-if="notice" class="rounded-xl bg-moss/10 px-4 py-3 text-sm text-moss">{{ notice }}</p>
 
     <DataTable
-      viewable
       @view="viewing = $event"
       :items="rows"
       :columns="columns"
@@ -161,6 +160,7 @@ onMounted(load)
       </template>
       <template #cell-status="{ item: row }">
         <AdminPill :status="row.status" />
+        <button type="button" class="rounded-pill border border-line px-2.5 py-1 text-[11px] font-semibold text-ink transition hover:bg-sand" @click="viewing = row">View</button>
       </template>
       <template #cell-actions="{ item: row }">
         <div v-if="row.status !== 'canceled'" class="flex flex-col items-end gap-2">
@@ -176,5 +176,5 @@ onMounted(load)
       </template>
     </DataTable>
   </div>
-  <AdminRecordModal :record="viewing" @close="viewing = null" />
+  <RecordModal :record="viewing" @close="viewing = null" />
 </template>
