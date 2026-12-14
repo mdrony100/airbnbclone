@@ -7,6 +7,10 @@ import AdminEmpty from '@/components/admin/AdminEmpty.vue'
 import DataTable from '@/components/DataTable.vue'
 import { adminApi, shortDate } from '@/services/adminApi'
 import type { AdminReviewRow, ReviewStatus } from '@/types/admin'
+import AdminRecordModal from '@/components/admin/AdminRecordModal.vue'
+
+/** Row opened in the read-only drawer. */
+const viewing = ref<any>(null)
 
 const rows = ref<AdminReviewRow[]>([])
 const meta = ref({ total: 0, page: 1, pages: 1, perPage: 20 })
@@ -75,6 +79,8 @@ onMounted(load)
     <p v-if="notice" class="rounded-xl bg-moss/10 px-4 py-3 text-sm text-moss">{{ notice }}</p>
 
     <DataTable
+      viewable
+      @view="viewing = $event"
       :items="rows"
       :loading="loading"
       loading-text="Loading reviews…"
@@ -130,4 +136,5 @@ onMounted(load)
       </template>
     </DataTable>
   </div>
+  <AdminRecordModal :record="viewing" @close="viewing = null" />
 </template>

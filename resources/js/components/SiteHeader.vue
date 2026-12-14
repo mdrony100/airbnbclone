@@ -3,7 +3,9 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import AppLogo from './AppLogo.vue'
 import AppIcon from './AppIcon.vue'
+import NotificationBell from './NotificationBell.vue'
 import { useAuthStore } from '@/stores/auth'
+import { useDashboardStore } from '@/stores/dashboard'
 import { useWishlistStore } from '@/stores/wishlist'
 import { useToast } from '@/composables/useToast'
 
@@ -49,6 +51,7 @@ function goToBookings(): void {
 }
 
 const initials = computed(() => auth.user?.name?.slice(0, 1).toUpperCase() ?? '')
+const dash = useDashboardStore()
 const isActive = (path: string): boolean => route.path === path
 </script>
 
@@ -69,6 +72,11 @@ const isActive = (path: string): boolean => route.path === path
           <AppIcon name="heart" />
           <span v-if="wishlist.count" class="absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-coral px-1 text-[10px] font-bold text-white">{{ wishlist.count }}</span>
         </RouterLink>
+
+        <NotificationBell
+          v-if="auth.user"
+          :scope="auth.isAdmin ? 'all' : dash.mode === 'hosting' ? 'host' : 'guest'"
+        />
 
         <div ref="accountRef" class="relative">
           <button class="flex items-center gap-2 rounded-pill border border-line bg-white py-1.5 pl-3 pr-1.5 text-sm font-medium shadow-soft transition hover:shadow-lift"
@@ -99,7 +107,14 @@ const isActive = (path: string): boolean => route.path === path
                 <button class="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-sm hover:bg-sand" @click="goToBookings">
                   <AppIcon name="calendar" :size="16" /> Trips
                 </button>
-                <button class="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-sm hover:bg-sand" @click="logout">
+                <RouterLink to="/dashboard/account" class="flex items-center gap-2.5 px-4 py-2.5 text-sm hover:bg-sand" @click="accountOpen = false">
+                  <AppIcon name="sliders" :size="16" /> Account settings
+                </RouterLink>
+                <RouterLink to="/" class="flex items-center gap-2.5 px-4 py-2.5 text-sm hover:bg-sand" @click="accountOpen = false">
+                  <AppIcon name="home" :size="16" /> Back to staynest.com
+                </RouterLink>
+                <div class="my-1 border-t border-line" />
+                <button class="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-sm font-medium text-coral hover:bg-sand" @click="logout">
                   <AppIcon name="arrow-right" :size="16" /> Sign out
                 </button>
               </template>
