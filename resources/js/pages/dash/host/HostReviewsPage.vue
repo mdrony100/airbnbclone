@@ -6,6 +6,11 @@ import EmptyState from '@/components/dash/EmptyState.vue'
 import DataTable from '@/components/DataTable.vue'
 import { useToast } from '@/composables/useToast'
 import { timeAgo } from '@/utils/format'
+import RecordModal from '@/components/RecordModal.vue'
+
+
+/** Row opened in the read-only details modal. */
+const viewing = ref<any>(null)
 
 const dash = useDashboardStore()
 const toast = useToast()
@@ -43,7 +48,9 @@ async function send(id: string): Promise<void> {
       </div>
     </header>
 
-    <DataTable :items="reviews" :per-page="6" grid-class="space-y-4" item-label="reviews">
+    <DataTable
+      viewable
+      @view="viewing = $event" :items="reviews" :per-page="6" grid-class="space-y-4" item-label="reviews">
       <template #empty>
         <EmptyState icon="star" title="No reviews yet" body="Reviews appear here after guests complete a stay at one of your properties." />
       </template>
@@ -76,4 +83,5 @@ async function send(id: string): Promise<void> {
       </template>
     </DataTable>
   </div>
+  <RecordModal :record="viewing" @close="viewing = null" />
 </template>
