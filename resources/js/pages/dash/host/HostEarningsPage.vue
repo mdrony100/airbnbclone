@@ -1,17 +1,24 @@
 <script setup lang="ts">
-import { computed, reactive, ref, watch } from 'vue'
+import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { useDashboardStore } from '@/stores/dashboard'
 import StatCard from '@/components/dash/StatCard.vue'
 import StatusPill from '@/components/dash/StatusPill.vue'
 import DataTable, { type DataTableColumn } from '@/components/DataTable.vue'
 import { useToast } from '@/composables/useToast'
 import { money } from '@/utils/format'
+import { dashboardApi } from '@/services/dashboardApi'
 
-const payoutColumns: DataTableColumn[] = [
-  { key: 'date', label: 'Date' },
+const paymentColumns: DataTableColumn[] = [
   { key: 'reservation', label: 'Reservation' },
-  { key: 'net', label: 'Net', align: 'right' },
+  { key: 'guest', label: 'Guest' },
+  { key: 'dates', label: 'Dates' },
+  { key: 'gross', label: 'Guest paid', align: 'right' },
+  { key: 'platformFee', label: 'Fee', align: 'right' },
+  { key: 'net', label: 'Net to you', align: 'right' },
+  { key: 'paid', label: 'Paid', align: 'right' },
 ]
+
+const payments = ref<Array<Record<string, any>>>([])
 
 const METHOD_OPTIONS = ['Stripe', 'PayPal'] as const
 type MethodOption = (typeof METHOD_OPTIONS)[number]
@@ -24,6 +31,17 @@ const toast = useToast()
 const saving = ref(false)
 const editing = ref(false)
 const formError = ref('')
+
+async function loadPayments(): Promise<void> {
+  try {
+    const res = await dashboardApi.hostPaymentHistory()
+    payments.value = res?.data ?? []
+  } catch {
+    payments.value = []
+  }
+}
+
+onMounted(loadPayments)
 
 const e = computed(() => dash.earnings)
 const payout = computed(() => dash.me?.hostProfile?.payout)
@@ -115,43 +133,40 @@ async function savePayout(): Promise<void> {
       <StatCard label="Net earnings" :value="money(e.net)" hint="Estimated, before taxes" emphasis />
     </div>
 
-    <div class="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+    <div>
       <section class="space-y-3">
         <div class="flex items-center justify-between px-1">
           <p class="font-display text-lg">Payout history</p>
-          <span class="text-xs text-muted">{{ dash.myPayouts.length }} entries</span>
+          <span class="text-xs text-muted">{{ payments.length }} payments</span>
         </div>
         <DataTable
-          :items="dash.myPayouts"
-          :columns="payoutColumns"
+          :items="payments"
+          :columns="paymentColumns"
           :per-page="8"
-          empty-message="No payouts yet."
-          item-label="payouts"
+          empty-message="No guest payments yet."
+          item-label="payments"
         >
-          <template #cell-date="{ item: p }">
-            <span class="text-muted">{{ p.date }}</span>
-          </template>
           <template #cell-reservation="{ item: p }">
-            <p class="font-medium text-ink">{{ p.reservationCode }}</p>
-            <p class="text-xs text-muted">{{ p.method }}</p>
+            <p class="font-medium text-ink">{{ p.code }}</p>
+            <p class="text-xs text-muted">{{ p.propertyTitle }}</p>
           </template>
+          <template #cell-dates="{ item: p }">
+            <span class="text-muted">{{ p.checkIn }} → {{ p.checkOut }}</span>
+            <p class="text-xs text-muted">{{ p.nights }} nights</p>
+          </template>
+          <template #cell-gross="{ item: p }">{{ money(p.gross) }}</template>
+          <template #cell-platformFee="{ item: p }"><span class="text-muted">-{{ money(p.platformFee) }}</span></template>
           <template #cell-net="{ item: p }">
             <p class="font-semibold text-ink">{{ money(p.net) }}</p>
-            <StatusPill :status="p.status" class="mt-1" />
+            <StatusPill :status="p.paymentStatus === 'paid' ? 'paid' : 'pending'" :label="p.paymentStatus" class="mt-1" />
+          </template>
+          <template #cell-paid="{ item: p }">
+            <span class="text-muted">{{ p.paidAt || '—' }}</span>
+            <p class="text-xs text-muted">{{ p.method }}</p>
           </template>
         </DataTable>
       </section>
 
-      <aside class="space-y-4">
-        <div class="card p-5">
-          <p class="label">Breakdown</p>
-          <dl class="mt-3 space-y-2 text-sm">
-            <div class="flex justify-between"><dt class="text-muted">Collected</dt><dd>{{ money(e.collected) }}</dd></div>
-            <div class="flex justify-between"><dt class="text-muted">Scheduled</dt><dd>{{ money(e.scheduled) }}</dd></div>
-            <div class="flex justify-between"><dt class="text-muted">Paid out</dt><dd>{{ money(e.paidOut) }}</dd></div>
-          </dl>
-        </div>
-      </aside>
     </div>
   </div>
 </template>

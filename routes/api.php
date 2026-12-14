@@ -11,6 +11,7 @@ use App\Http\Controllers\Api\ListingController;
 use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\PaymentController;
 use App\Http\Controllers\Api\HostPaymentController;
+use App\Http\Controllers\Api\HostPaymentHistoryController;
 use App\Http\Controllers\Api\PayoutController;
 use App\Http\Controllers\Api\PropertyController;
 use App\Http\Controllers\Api\ReservationController;
@@ -109,6 +110,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/host/payment-credentials', [HostPaymentController::class, 'update']);
     Route::post('/host/payment-credentials/test', [HostPaymentController::class, 'test']);
 
+    Route::get('/host/payment-history', [HostPaymentHistoryController::class, 'index']);
     Route::get('/payouts', [PayoutController::class, 'index']);
     Route::post('/tickets', [TicketController::class, 'store']);
 });
