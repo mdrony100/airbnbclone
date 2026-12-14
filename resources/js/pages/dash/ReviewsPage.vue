@@ -9,6 +9,11 @@ import { useDashboardStore } from '@/stores/dashboard'
 import { useToast } from '@/composables/useToast'
 import { dateLong } from '@/utils/format'
 import type { Reservation } from '@/types/dashboard'
+import RecordModal from '@/components/RecordModal.vue'
+
+
+/** Row opened in the read-only details modal. */
+const viewing = ref<any>(null)
 
 const dash = useDashboardStore()
 const toast = useToast()
@@ -87,7 +92,8 @@ async function submit(): Promise<void> {
     </div>
 
     <section v-if="tab === 'awaiting'" class="space-y-3">
-      <DataTable :items="awaiting" row-key="code" :per-page="5" item-label="stays">
+      <DataTable
+      @view="viewing = $event" :items="awaiting" row-key="code" :per-page="5" item-label="stays">
         <template #empty>
           <EmptyState
             title="Nothing to review right now"
@@ -157,4 +163,5 @@ async function submit(): Promise<void> {
       </DataTable>
     </section>
   </div>
+  <RecordModal :record="viewing" @close="viewing = null" />
 </template>

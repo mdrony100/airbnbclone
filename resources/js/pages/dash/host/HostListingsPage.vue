@@ -8,6 +8,11 @@ import DataTable from '@/components/DataTable.vue'
 import { useDashboardStore } from '@/stores/dashboard'
 import { useToast } from '@/composables/useToast'
 import { money } from '@/utils/format'
+import RecordModal from '@/components/RecordModal.vue'
+
+
+/** Row opened in the read-only details modal. */
+const viewing = ref<any>(null)
 
 const dash = useDashboardStore()
 const toast = useToast()
@@ -83,7 +88,9 @@ async function togglePause(id: string, paused: boolean): Promise<void> {
       </div>
     </div>
 
-    <DataTable :items="rows" :per-page="8" item-label="listings">
+    <DataTable
+      viewable
+      @view="viewing = $event" :items="rows" :per-page="8" item-label="listings">
       <template #empty>
         <EmptyState
           :title="search ? 'No listings match that search' : 'No properties yet'"
@@ -133,4 +140,5 @@ async function togglePause(id: string, paused: boolean): Promise<void> {
       </template>
     </DataTable>
   </div>
+  <RecordModal :record="viewing" @close="viewing = null" />
 </template>

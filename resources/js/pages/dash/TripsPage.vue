@@ -7,6 +7,26 @@ import DataTable, { type DataTableColumn } from '@/components/DataTable.vue'
 import { useAuthStore } from '@/stores/auth'
 import { useDashboardStore } from '@/stores/dashboard'
 import { dateShort, money } from '@/utils/format'
+import RecordModal from '@/components/RecordModal.vue'
+
+/** Flatten a reservation into the label/value sheet shown in the modal. */
+function detailOf(r: any): Record<string, unknown> {
+  return {
+    reference: r.code,
+    status: r.status,
+    guest: r.guestName,
+    guests: r.guests,
+    property: r.propertyTitle,
+    checkIn: r.checkIn,
+    checkOut: r.checkOut,
+    nights: r.nights,
+    total: r.total,
+    paymentStatus: r.paymentStatus,
+    host: r.hostName,
+  }
+}
+
+const viewing = ref<Record<string, unknown> | null>(null)
 
 const columns: DataTableColumn[] = [
   { key: 'property', label: 'Property' },
@@ -101,7 +121,10 @@ function select(next: Tab): void {
         <span class="font-semibold text-ink">{{ money(r.breakdown.total) }}</span>
       </template>
       <template #cell-status="{ item: r }">
-        <StatusPill :status="r.status" />
+        <div class="flex items-center gap-2">
+          <StatusPill :status="r.status" />
+          <button type="button" class="rounded-pill border border-line px-2.5 py-1 text-[11px] font-semibold text-ink transition hover:bg-sand" @click="viewing = detailOf(r)">View</button>
+        </div>
       </template>
       <template #cell-actions="{ item: r }">
         <RouterLink :to="`/dashboard/trips/${r.code}`" class="text-xs font-semibold text-coral hover:underline">
@@ -110,4 +133,5 @@ function select(next: Tab): void {
       </template>
     </DataTable>
   </div>
+  <RecordModal :record="viewing" @close="viewing = null" />
 </template>

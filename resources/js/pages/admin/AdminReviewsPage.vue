@@ -7,7 +7,7 @@ import AdminEmpty from '@/components/admin/AdminEmpty.vue'
 import DataTable from '@/components/DataTable.vue'
 import { adminApi, shortDate } from '@/services/adminApi'
 import type { AdminReviewRow, ReviewStatus } from '@/types/admin'
-import AdminRecordModal from '@/components/admin/AdminRecordModal.vue'
+import RecordModal from '@/components/RecordModal.vue'
 
 /** Row opened in the read-only drawer. */
 const viewing = ref<any>(null)
@@ -142,5 +142,5 @@ onMounted(load)
       </template>
     </DataTable>
   </div>
-  <AdminRecordModal :record="viewing" @close="viewing = null" />
+  <RecordModal :record="viewing" @close="viewing = null" />
 </template>

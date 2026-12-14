@@ -7,6 +7,7 @@ import DataTable, { type DataTableColumn } from '@/components/DataTable.vue'
 import { useToast } from '@/composables/useToast'
 import { money } from '@/utils/format'
 import { dashboardApi } from '@/services/dashboardApi'
+import RecordModal from '@/components/RecordModal.vue'
 
 const paymentColumns: DataTableColumn[] = [
   { key: 'reservation', label: 'Reservation' },
@@ -17,6 +18,10 @@ const paymentColumns: DataTableColumn[] = [
   { key: 'net', label: 'Net to you', align: 'right' },
   { key: 'paid', label: 'Paid', align: 'right' },
 ]
+
+
+/** Row opened in the read-only details modal. */
+const viewing = ref<any>(null)
 
 const payments = ref<Array<Record<string, any>>>([])
 
@@ -145,6 +150,8 @@ async function savePayout(): Promise<void> {
           <span class="text-xs text-muted">{{ payments.length }} payments</span>
         </div>
         <DataTable
+      viewable
+      @view="viewing = $event"
           :items="payments"
           :columns="paymentColumns"
           :per-page="8"
@@ -174,4 +181,5 @@ async function savePayout(): Promise<void> {
 
     </div>
   </div>
+  <RecordModal :record="viewing" @close="viewing = null" />
 </template>
