@@ -1,14 +1,76 @@
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useDashboardStore } from '@/stores/dashboard'
 import { useToast } from '@/composables/useToast'
 import AppIcon from '@/components/AppIcon.vue'
+import { dashboardApi } from '@/services/dashboardApi'
 
 const dash = useDashboardStore()
 const toast = useToast()
 const saving = ref(false)
 const payoutSaving = ref(false)
+
+const keys = reactive({
+  stripePublishable: '', stripeSecret: '', stripeAccount: '', stripeWebhook: '',
+  paypalClientId: '', paypalSecret: '', paypalEmail: '', paypalMode: 'sandbox',
+})
+const keysBusy = ref(false)
+const keysNote = ref('')
+const keysState = ref<{ stripe: boolean; paypal: boolean }>({ stripe: false, paypal: false })
+
+async function loadKeys(): Promise<void> {
+  try {
+    const res: any = await dashboardApi.paymentCredentials()
+    keys.stripePublishable = res.stripe?.publishableKey ?? ''
+    keys.stripeSecret = res.stripe?.secretKey ?? ''
+    keys.stripeAccount = res.stripe?.accountId ?? ''
+    keys.stripeWebhook = res.stripe?.webhookSecret ?? ''
+    keys.paypalClientId = res.paypal?.clientId ?? ''
+    keys.paypalSecret = res.paypal?.clientSecret ?? ''
+    keys.paypalEmail = res.paypal?.email ?? ''
+    keys.paypalMode = res.paypal?.mode ?? 'sandbox'
+    keysState.value = { stripe: Boolean(res.stripe?.hasSecret), paypal: Boolean(res.paypal?.hasSecret) }
+  } catch {
+    keysNote.value = 'Could not load saved credentials.'
+  }
+}
+
+async function saveKeys(): Promise<void> {
+  keysBusy.value = true
+  keysNote.value = ''
+  try {
+    await dashboardApi.savePaymentCredentials({
+      stripe: {
+        publishableKey: keys.stripePublishable, secretKey: keys.stripeSecret,
+        accountId: keys.stripeAccount, webhookSecret: keys.stripeWebhook,
+      },
+      paypal: { clientId: keys.paypalClientId, clientSecret: keys.paypalSecret, email: keys.paypalEmail, mode: keys.paypalMode },
+    })
+    await loadKeys()
+    keysNote.value = 'Keys saved. Secrets are stored encrypted and shown masked.'
+    toast.push('Payout keys saved.', 'success')
+  } catch (e) {
+    keysNote.value = e instanceof Error ? e.message : 'Could not save the keys.'
+  } finally {
+    keysBusy.value = false
+  }
+}
+
+async function testKeys(provider: 'stripe' | 'paypal'): Promise<void> {
+  keysBusy.value = true
+  keysNote.value = 'Contacting ' + (provider === 'stripe' ? 'Stripe' : 'PayPal') + '…'
+  try {
+    const res: any = await dashboardApi.testPaymentCredentials(provider)
+    keysNote.value = res.message
+  } catch (e) {
+    keysNote.value = e instanceof Error ? e.message : 'The provider rejected the credentials.'
+  } finally {
+    keysBusy.value = false
+  }
+}
+
+onMounted(loadKeys)
 
 const payoutForm = reactive({
   method: (dash.me?.hostProfile?.payout?.method === 'PayPal' ? 'PayPal' : 'Stripe') as 'Stripe' | 'PayPal',
@@ -193,6 +255,55 @@ async function createTicket(): Promise<void> {
           <button type="button" class="btn-primary mt-4 text-xs" :disabled="payoutSaving" @click="savePayoutSettings">
             {{ payoutSaving ? 'Saving…' : 'Save payout settings' }}
           </button>
+          <div class="mt-5 border-t border-line pt-4">
+            <div class="flex items-center justify-between">
+              <p class="label">API keys</p>
+              <span class="text-[11px] text-muted">Stored encrypted, shown masked</span>
+            </div>
+            <div v-if="payoutForm.method === 'Stripe'" class="mt-3 space-y-3">
+              <div>
+                <label class="label" for="pk">Publishable key</label>
+                <input id="pk" v-model="keys.stripePublishable" class="field mt-1 font-mono text-xs" placeholder="pk_live_…" />
+              </div>
+              <div>
+                <label class="label" for="sk">Secret key</label>
+                <input id="sk" v-model="keys.stripeSecret" type="password" class="field mt-1 font-mono text-xs" placeholder="sk_live_…" autocomplete="off" />
+              </div>
+              <div>
+                <label class="label" for="whsec">Webhook signing secret</label>
+                <input id="whsec" v-model="keys.stripeWebhook" type="password" class="field mt-1 font-mono text-xs" placeholder="whsec_…" autocomplete="off" />
+              </div>
+              <button type="button" class="btn-ghost !py-1.5 text-xs" :disabled="keysBusy" @click="testKeys('stripe')">Test Stripe key</button>
+            </div>
+            <div v-else class="mt-3 space-y-3">
+              <div>
+                <label class="label" for="ppid">Client ID</label>
+                <input id="ppid" v-model="keys.paypalClientId" class="field mt-1 font-mono text-xs" placeholder="AX…" />
+              </div>
+              <div>
+                <label class="label" for="ppsecret">Client secret</label>
+                <input id="ppsecret" v-model="keys.paypalSecret" type="password" class="field mt-1 font-mono text-xs" autocomplete="off" />
+              </div>
+              <div class="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label class="label" for="ppemail">PayPal email</label>
+                  <input id="ppemail" v-model="keys.paypalEmail" class="field mt-1" placeholder="payouts@example.com" />
+                </div>
+                <div>
+                  <label class="label" for="ppmode">Environment</label>
+                  <select id="ppmode" v-model="keys.paypalMode" class="field mt-1">
+                    <option value="sandbox">Sandbox</option>
+                    <option value="live">Live</option>
+                  </select>
+                </div>
+              </div>
+              <button type="button" class="btn-ghost !py-1.5 text-xs" :disabled="keysBusy" @click="testKeys('paypal')">Test PayPal credentials</button>
+            </div>
+            <p v-if="keysNote" class="mt-3 rounded-lg bg-sand px-3 py-2 text-xs text-ink">{{ keysNote }}</p>
+            <button type="button" class="btn-primary mt-3 w-full !py-2 text-xs" :disabled="keysBusy" @click="saveKeys">
+              {{ keysBusy ? 'Working…' : 'Save API keys' }}
+            </button>
+          </div>
         </div>
 
       </section>
