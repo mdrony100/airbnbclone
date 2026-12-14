@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\DestinationController;
 use App\Http\Controllers\Api\ListingController;
 use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\PaymentController;
+use App\Http\Controllers\Api\HostPaymentController;
 use App\Http\Controllers\Api\PayoutController;
 use App\Http\Controllers\Api\PropertyController;
 use App\Http\Controllers\Api\ReservationController;
@@ -103,6 +104,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/notifications', [NotificationController::class, 'store']);
     Route::get('/notifications', [NotificationController::class, 'index']);
     Route::post('/notifications/read', [NotificationController::class, 'markRead']);
+
+    Route::get('/host/payment-credentials', [HostPaymentController::class, 'show']);
+    Route::put('/host/payment-credentials', [HostPaymentController::class, 'update']);
+    Route::post('/host/payment-credentials/test', [HostPaymentController::class, 'test']);
 
     Route::get('/payouts', [PayoutController::class, 'index']);
     Route::post('/tickets', [TicketController::class, 'store']);

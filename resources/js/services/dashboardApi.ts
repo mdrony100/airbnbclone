@@ -64,6 +64,18 @@ export function refundEstimateFor(reservation: Reservation, cancelOn = todayISO(
 /* -------------------------------- client -------------------------------- */
 
 export const dashboardApi = {
+  async paymentCredentials(): Promise<unknown> {
+    return apiFetch('/host/payment-credentials', { auth: true })
+  },
+
+  async savePaymentCredentials(payload: Record<string, unknown>): Promise<unknown> {
+    return apiFetch('/host/payment-credentials', { method: 'PUT', auth: true, body: JSON.stringify(payload) })
+  },
+
+  async testPaymentCredentials(provider: 'stripe' | 'paypal'): Promise<unknown> {
+    return apiFetch('/host/payment-credentials/test', { method: 'POST', auth: true, body: JSON.stringify({ provider }) })
+  },
+
   async load(): Promise<DashboardState> {
     const state = await apiFetch<DashboardState>('/dashboard', { auth: true })
     cache = { ...emptyState(), ...state }
