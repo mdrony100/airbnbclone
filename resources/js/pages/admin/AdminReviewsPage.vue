@@ -79,7 +79,6 @@ onMounted(load)
     <p v-if="notice" class="rounded-xl bg-moss/10 px-4 py-3 text-sm text-moss">{{ notice }}</p>
 
     <DataTable
-      viewable
       @view="viewing = $event"
       :items="rows"
       :loading="loading"
@@ -119,6 +118,13 @@ onMounted(load)
                 <span class="text-sm font-semibold text-ink">{{ row.guestName }}</span>
                 <span class="text-xs text-coral-dark">{{ '★'.repeat(row.rating) }}</span>
                 <AdminPill :status="row.status" />
+                <button
+                  type="button"
+                  class="rounded-pill border border-line px-2.5 py-1 text-[11px] font-semibold text-ink transition hover:bg-sand"
+                  @click="viewing = row"
+                >
+                  View
+                </button>
               </div>
               <p class="mt-1 text-xs text-muted">{{ row.propertyTitle }} · host {{ row.hostName }} · {{ shortDate(row.at) }}</p>
               <p class="mt-2 max-w-3xl text-sm text-ink">{{ row.text }}</p>
