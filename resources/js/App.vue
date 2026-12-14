@@ -5,6 +5,8 @@ import SiteHeader from '@/components/SiteHeader.vue'
 import SiteFooter from '@/components/SiteFooter.vue'
 import ToastHost from '@/components/ToastHost.vue'
 import { useReveal } from '@/composables/useReveal'
+import { useWishlistStore } from '@/stores/wishlist'
+import { getToken } from '@/services/api'
 
 const route = useRoute()
 
@@ -18,8 +20,8 @@ const bare = computed(() => {
 })
 
 onMounted(() => {
-  // keep the sticky header honest on refresh
-  window.addEventListener('load', () => void 0, { once: true })
+  // Signed-in visitors get the wishlist stored on their account.
+  if (getToken()) void useWishlistStore().refresh()
 })
 
 useReveal()

@@ -64,6 +64,14 @@ const copyKeys = [
   ['hostCtaButton', 'Host block button', 'input'],
   ['homeFaqTitle', 'FAQ heading', 'input'],
   ['homeFaqSubtitle', 'FAQ eyebrow', 'input'],
+  ['hostBenefit1Title', 'Benefit 1 title', 'input'],
+  ['hostBenefit1Body', 'Benefit 1 text', 'textarea'],
+  ['hostBenefit2Title', 'Benefit 2 title', 'input'],
+  ['hostBenefit2Body', 'Benefit 2 text', 'textarea'],
+  ['hostBenefit3Title', 'Benefit 3 title', 'input'],
+  ['hostBenefit3Body', 'Benefit 3 text', 'textarea'],
+  ['hostBenefit4Title', 'Benefit 4 title', 'input'],
+  ['hostBenefit4Body', 'Benefit 4 text', 'textarea'],
 ] as const
 
 const copyGroups = computed(() => [
@@ -71,7 +79,8 @@ const copyGroups = computed(() => [
   { title: 'Section headings', keys: copyKeys.slice(6, 17) },
   { title: 'How it works', keys: copyKeys.slice(17, 23) },
   { title: 'Guest stories and host block', keys: copyKeys.slice(23, 29) },
-  { title: 'FAQ', keys: copyKeys.slice(29) },
+  { title: 'FAQ', keys: copyKeys.slice(29, 31) },
+  { title: 'Host page benefits', keys: copyKeys.slice(31) },
 ])
 
 async function load(): Promise<void> {

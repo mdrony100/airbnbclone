@@ -81,6 +81,13 @@ export interface ApiError extends Error {
   errors?: Record<string, string[]>
 }
 
+/** The API wraps lists in { data }, older callers pass a bare array. */
+function normalizeWishlist(payload: unknown): string[] {
+  if (Array.isArray(payload)) return payload.filter((s): s is string => typeof s === 'string')
+  const rows = (payload as { data?: unknown } | null)?.data
+  return Array.isArray(rows) ? rows.filter((s): s is string => typeof s === 'string') : []
+}
+
 export function getToken(): string | null {
   try {
     return localStorage.getItem(TOKEN_KEY)
@@ -268,10 +275,11 @@ export const api = {
     const unique = Array.from(new Set(slugs.filter(Boolean)))
     if (!unique.length) return []
     try {
-      const res = await apiFetch<{ items?: Property[] }>(
+      const res = await apiFetch<{ data?: Property[]; items?: Property[] }>(
         `/properties?slugs=${encodeURIComponent(unique.join(','))}&perPage=${unique.length}`,
       )
-      return res.items ?? []
+      // The API wraps lists in { data }; keep the older { items } shape working.
+      return res.data ?? res.items ?? []
     } catch {
       return properties.filter((p) => unique.includes(p.slug))
     }
@@ -468,12 +476,33 @@ export const api = {
     return read<string[]>(KEY.wishlist, [])
   },
 
+  /**
+   * Loads the wishlist stored against the account and merges anything saved
+   * before signing in, so the list follows the user across devices.
+   */
+  async pullWishlist(): Promise<string[]> {
+    const local = read<string[]>(KEY.wishlist, [])
+    if (!getToken()) return local
+    try {
+      const server = normalizeWishlist(await apiFetch<unknown>('/wishlist', { auth: true }))
+      const merged = [...new Set([...server, ...local])]
+      const add = merged.filter((s) => !server.includes(s))
+      if (add.length) {
+        await Promise.all(add.map((s) => apiFetch(`/wishlist/${encodeURIComponent(s)}`, { method: 'POST', auth: true })))
+      }
+      write(KEY.wishlist, merged)
+      return merged
+    } catch {
+      return local
+    }
+  },
+
   setWishlist(slugs: string[]): void {
     write(KEY.wishlist, slugs)
     if (!getToken()) return
     void (async () => {
       try {
-        const server = await apiFetch<string[]>('/wishlist', { auth: true })
+        const server = normalizeWishlist(await apiFetch<unknown>('/wishlist', { auth: true }))
         const add = slugs.filter((s) => !server.includes(s))
         const remove = server.filter((s) => !slugs.includes(s))
         await Promise.all([

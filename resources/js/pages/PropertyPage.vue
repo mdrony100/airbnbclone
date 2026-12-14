@@ -4,7 +4,6 @@ import { useRoute, useRouter } from 'vue-router'
 import type { Property, Review } from '@/types'
 import { api, isRangeAvailable } from '@/services/api'
 import { useAmenities } from '@/composables/useAmenities'
-import { reviewsFor, ratingBreakdown } from '@/data/reviews'
 import { money, dateLong } from '@/utils/format'
 import { nightsBetween } from '@/utils/dates'
 import AppIcon from '@/components/AppIcon.vue'
@@ -31,7 +30,6 @@ const guests = ref(2)
 const lightbox = ref(false)
 const photoIndex = ref(0)
 const calendarOpen = ref(false)
-const reviews = ref<Review[]>([])
 const liveReviews = ref<Array<{ id: string; guestId?: string | null; guestName: string; rating: number; text: string; at: string; hostReply?: string | null; status?: 'published' | 'hidden' }>>([])
 const togglingReviewId = ref<string | null>(null)
 const canModerateReviews = computed(() => {
@@ -85,18 +83,7 @@ const displayedReviews = computed(() => {
     status: r.status ?? 'published',
     isLive: true,
   }))
-  const demo = reviews.value.slice(0, Math.max(0, 4 - real.length)).map((r) => ({
-    id: r.id,
-    guest: r.guest,
-    initials: r.initials,
-    rating: r.rating,
-    date: r.date,
-    text: r.text,
-    hostReply: null as string | null,
-    status: 'published' as 'published' | 'hidden',
-    isLive: false,
-  }))
-  return [...real, ...demo]
+  return real
 })
 
 async function toggleReviewVisibility(reviewId: string, currentStatus: 'published' | 'hidden'): Promise<void> {
@@ -164,8 +151,10 @@ async function load(slug: string): Promise<void> {
   liveReviews.value = dbReviews
   if (p) {
     guests.value = Math.min(Math.max(1, guests.value), p.guests)
-    reviews.value = reviewsFor(p)
-    breakdown.value = ratingBreakdown(p)
+    breakdown.value = [5, 4, 3, 2, 1].map((star) => ({
+      label: `${star} star${star > 1 ? 's' : ''}`,
+      value: dbReviews.filter((r) => Math.round(r.rating) === star).length,
+    }))
   }
   loading.value = false
   if (p) {

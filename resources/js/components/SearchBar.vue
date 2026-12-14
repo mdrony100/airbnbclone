@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import AppIcon from './AppIcon.vue'
 import GuestsStepper from './GuestsStepper.vue'
-import { destinations } from '@/data/destinations'
+import { api } from '@/services/api'
+import type { Destination } from '@/types'
 import { todayISO } from '@/utils/dates'
 
 const props = withDefaults(defineProps<{
@@ -29,10 +30,20 @@ watch(() => [props.destination, props.checkIn, props.checkOut, props.guests], ()
   guests.value = props.guests
 })
 
+/** Destination suggestions come from the admin-managed catalogue. */
+const destinations = ref<Destination[]>([])
+onMounted(async () => {
+  try {
+    destinations.value = await api.destinations()
+  } catch {
+    destinations.value = []
+  }
+})
+
 const suggestions = computed(() => {
   const q = dest.value.trim().toLowerCase()
-  if (!q) return destinations.slice(0, 5)
-  return destinations.filter((d) => `${d.name} ${d.state}`.toLowerCase().includes(q)).slice(0, 6)
+  if (!q) return destinations.value.slice(0, 5)
+  return destinations.value.filter((d) => `${d.name} ${d.state}`.toLowerCase().includes(q)).slice(0, 6)
 })
 
 const minDate = todayISO()
@@ -45,7 +56,7 @@ function submit(): void {
   }
   error.value = ''
   const destination = dest.value.trim().toLowerCase()
-  const match = destinations.find((d) => `${d.name} ${d.state}`.toLowerCase().includes(destination) || d.name.toLowerCase() === destination)
+  const match = destinations.value.find((d) => `${d.name} ${d.state}`.toLowerCase().includes(destination) || d.name.toLowerCase() === destination)
   router.push({
     path: '/search',
     query: {

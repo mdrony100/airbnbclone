@@ -56,6 +56,16 @@ class SiteSetting extends Model
         'howStep3Body' => 'Reserve with your dates and guest count. You get the exact address once the booking is confirmed.',
         'homeTestimonialsTitle' => 'What staying with us is like',
         'homeTestimonialsSubtitle' => 'Guest stories',
+
+        // Host page benefit cards
+        'hostBenefit1Title' => 'You set the price',
+        'hostBenefit1Body' => 'Nightly rate, cleaning fee and minimum stay are yours to choose. Change them whenever you like.',
+        'hostBenefit2Title' => 'You keep control of the calendar',
+        'hostBenefit2Body' => 'Block dates, set seasonal pricing, and decide how far ahead guests can book.',
+        'hostBenefit3Title' => 'Transparent fees',
+        'hostBenefit3Body' => 'A flat platform fee on completed stays. No listing fee, no subscription, no surprise deductions.',
+        'hostBenefit4Title' => 'Support that answers',
+        'hostBenefit4Body' => 'A real person on the other end of the line for booking issues, damage claims and payout questions.',
         'hostCtaTitle' => 'Your place, priced by you, described honestly.',
         'hostCtaBody' => 'List a home in minutes, keep control of your calendar and see exactly what you will earn before you publish.',
         'hostCtaButton' => 'Become a host',

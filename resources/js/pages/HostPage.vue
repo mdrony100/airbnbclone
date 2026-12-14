@@ -1,22 +1,46 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { HOST_BENEFITS, FAQS } from '@/data/content'
+import { computed, onMounted, ref } from 'vue'
+import { RouterLink } from 'vue-router'
+import { HOST_BENEFITS } from '@/data/content'
+import { api } from '@/services/api'
+import { useAuthStore } from '@/stores/auth'
+import type { SiteContent, SiteFaq } from '@/types'
 import { photo } from '@/data/photos'
 import { money } from '@/utils/format'
 import PageHeader from '@/components/PageHeader.vue'
 import AppIcon from '@/components/AppIcon.vue'
 import FaqAccordion from '@/components/FaqAccordion.vue'
-import { useToast } from '@/composables/useToast'
 
-const { push } = useToast()
-const email = ref('')
-const city = ref('')
-const sent = ref(false)
+const auth = useAuthStore()
 
-function submit(): void {
-  if (!email.value.includes('@') || !city.value.trim()) { push('Add your email and city to continue'); return }
-  sent.value = true
-}
+/** FAQs and the benefit cards are managed in the admin CMS. */
+const faqs = ref<SiteFaq[]>([])
+const site = ref<SiteContent | null>(null)
+
+const benefits = computed(() => {
+  const settings = (site.value?.settings ?? {}) as Record<string, string>
+  const rows = [1, 2, 3, 4]
+    .map((n) => ({ title: settings[`hostBenefit${n}Title`] ?? '', body: settings[`hostBenefit${n}Body`] ?? '' }))
+    .filter((row) => row.title && row.body)
+  return rows.length ? rows : HOST_BENEFITS
+})
+
+/** Where the host application actually starts, depending on the session. */
+const applyTo = computed(() => {
+  if (!auth.accountId) return { to: '/register', label: 'Create an account to apply' }
+  if (auth.role === 'host') return { to: '/dashboard/host', label: 'Open your hosting dashboard' }
+  return { to: '/dashboard/host/apply', label: 'Start your host application' }
+})
+
+onMounted(async () => {
+  try {
+    const content = await api.site()
+    site.value = content
+    faqs.value = content.faqs ?? []
+  } catch {
+    faqs.value = []
+  }
+})
 
 const example = { nightly: 280, cleaning: 140, nights: 3 }
 const gross = example.nightly * example.nights + example.cleaning
@@ -39,27 +63,13 @@ const fee = Math.round(example.nightly * example.nights * 0.09)
           <div class="flex justify-between border-t border-line pt-2.5 text-base"><dt class="font-semibold">You earn</dt><dd class="font-semibold">{{ money(gross) }}</dd></div>
         </dl>
 
-        <form v-if="!sent" class="mt-6 space-y-3" @submit.prevent="submit">
-          <label class="block">
-            <span class="label mb-2 block">Email</span>
-            <input v-model="email" type="email" class="field" placeholder="you@example.com" />
-          </label>
-          <label class="block">
-            <span class="label mb-2 block">Where is your place?</span>
-            <input v-model="city" class="field" placeholder="Asheville, NC" />
-          </label>
-          <button class="btn-primary w-full">Request host information</button>
-          <p class="text-center text-xs text-muted">Demo form. Nothing is submitted anywhere.</p>
-        </form>
-        <div v-else class="mt-6 rounded-2xl bg-sand/70 p-4 text-sm text-muted">
-          <p class="font-semibold text-ink">Thanks — that is the end of the demo.</p>
-          <p class="mt-1">Host onboarding is not part of milestone 1, so no email was sent.</p>
-        </div>
+        <RouterLink :to="applyTo.to" class="btn-primary mt-6 w-full">{{ applyTo.label }}</RouterLink>
+        <p class="mt-3 text-center text-xs text-muted">Applications are reviewed by the StayNest team, usually within a day.</p>
       </div>
     </div>
 
     <section class="shell mt-16 grid gap-5 sm:grid-cols-2">
-      <article v-for="b in HOST_BENEFITS" :key="b.title" class="rounded-card border border-line bg-white p-6 shadow-soft">
+      <article v-for="b in benefits" :key="b.title" class="rounded-card border border-line bg-white p-6 shadow-soft">
         <h3 class="font-display text-lg font-semibold">{{ b.title }}</h3>
         <p class="mt-2 text-sm leading-relaxed text-muted">{{ b.body }}</p>
       </article>
@@ -70,7 +80,7 @@ const fee = Math.round(example.nightly * example.nights * 0.09)
         <h2 class="section-title">Host questions</h2>
         <p class="mt-3 text-sm text-muted">Everything about listing, pricing and payouts, in plain language.</p>
       </div>
-      <FaqAccordion :items="FAQS.slice(0, 5)" />
+      <FaqAccordion :items="faqs.slice(0, 5)" />
     </section>
   </div>
 </template>

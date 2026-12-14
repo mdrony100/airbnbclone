@@ -1,8 +1,21 @@
 <script setup lang="ts">
-import { FAQS } from '@/data/content'
+import { onMounted, ref } from 'vue'
+import { api } from '@/services/api'
+import type { SiteFaq } from '@/types'
 import PageHeader from '@/components/PageHeader.vue'
 import FaqAccordion from '@/components/FaqAccordion.vue'
 import AppIcon from '@/components/AppIcon.vue'
+
+/** Published FAQs come from the admin CMS; nothing is bundled here. */
+const faqs = ref<SiteFaq[]>([])
+onMounted(async () => {
+  try {
+    const site = await api.site()
+    faqs.value = site.faqs ?? []
+  } catch {
+    faqs.value = []
+  }
+})
 
 const topics = [
   { icon: 'search', title: 'Finding a stay', body: 'Filters, dates, and how availability works.' },
@@ -28,7 +41,7 @@ const topics = [
         <p class="mt-2 text-muted">Send us the details and we will come back to you within a business day.</p>
         <RouterLink to="/contact" class="btn-primary mt-4 w-full">Contact support</RouterLink>
       </aside>
-      <FaqAccordion :items="FAQS" />
+      <FaqAccordion :items="faqs" />
     </div>
   </div>
 </template>
