@@ -1,7 +1,12 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { photo } from '@/data/photos'
+import { useSitePages } from '@/composables/useSitePages'
 import PageHeader from '@/components/PageHeader.vue'
 import AppIcon from '@/components/AppIcon.vue'
+
+const { pageBySlug } = useSitePages()
+const cms = computed(() => pageBySlug('about'))
 
 const values = [
   { icon: 'tag', title: 'Prices that hold', body: 'The nightly rate, cleaning fee, service fee and taxes are shown together before you commit. No surprise resort fee at the last step.' },
@@ -12,7 +17,11 @@ const values = [
 
 <template>
   <div>
-    <PageHeader eyebrow="About" title="A smaller, more honest way to book a holiday home" lead="StayNest is a vacation rental marketplace for the United States. We list houses, apartments, cabins, villas and beach houses, and we do the boring parts well." />
+    <PageHeader
+      :eyebrow="cms?.eyebrow || 'About'"
+      :title="cms?.title || 'A smaller, more honest way to book a holiday home'"
+      :lead="cms?.lead || 'StayNest is a vacation rental marketplace for the United States. We list houses, apartments, cabins, villas and beach houses, and we do the boring parts well.'"
+    />
     <div class="shell grid gap-10 lg:grid-cols-2 lg:items-center">
       <img :src="photo('about-team', 'hero')" alt="Team reviewing property photography" class="h-72 w-full rounded-card object-cover shadow-soft sm:h-96" />
       <div class="prose-copy max-w-xl">

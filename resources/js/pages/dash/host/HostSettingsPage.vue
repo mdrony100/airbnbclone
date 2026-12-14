@@ -223,10 +223,24 @@ async function createTicket(): Promise<void> {
           <p class="mt-3 text-xs text-muted">Preferences save with the profile above.</p>
         </div>
 
+      </section>
+
+      <aside class="space-y-4">
+        <div class="card p-5">
+          <p class="label">Account</p>
+          <p class="mt-2 text-sm">{{ dash.me?.name }}</p>
+          <p class="text-xs text-muted">{{ dash.me?.email }}</p>
+          <RouterLink to="/dashboard/account" class="mt-3 inline-block text-sm font-semibold text-coral hover:underline">Open account settings</RouterLink>
+        </div>
+        <div class="card p-5">
+          <p class="label">Host status</p>
+          <p class="mt-2 text-sm font-medium capitalize">{{ dash.hostStatus }}</p>
+          <p class="mt-1 text-xs text-muted">Identity verification is not available in this prototype. Statuses shown are demo values.</p>
+        </div>
         <div class="card p-5">
           <p class="font-display text-lg">Payout settings</p>
           <p class="mt-1 text-xs text-muted">Choose how you receive payouts (Stripe or PayPal).</p>
-          <div class="mt-3 grid grid-cols-2 gap-2 max-w-xs">
+          <div class="mt-3 grid grid-cols-2 gap-2">
             <button
               v-for="m in (['Stripe', 'PayPal'] as const)"
               :key="m"
@@ -238,7 +252,7 @@ async function createTicket(): Promise<void> {
               {{ m }}
             </button>
           </div>
-          <div class="mt-3 grid gap-3 sm:grid-cols-2">
+          <div class="mt-3 space-y-3">
             <label class="block">
               <span class="label">Account holder name</span>
               <input v-model="payoutForm.holder" class="field mt-1" placeholder="Full name" />
@@ -247,18 +261,18 @@ async function createTicket(): Promise<void> {
               <span class="label">{{ payoutForm.method === 'PayPal' ? 'PayPal email' : 'Stripe email' }}</span>
               <input v-model="payoutForm.accountEmail" type="email" class="field mt-1" placeholder="you@example.com" />
             </label>
-            <label v-if="payoutForm.method === 'Stripe'" class="block sm:col-span-2">
+            <label v-if="payoutForm.method === 'Stripe'" class="block">
               <span class="label">Stripe Connect account ID (optional)</span>
               <input v-model="payoutForm.accountId" class="field mt-1 font-mono text-xs" placeholder="acct_1234..." />
             </label>
           </div>
-          <button type="button" class="btn-primary mt-4 text-xs" :disabled="payoutSaving" @click="savePayoutSettings">
+          <button type="button" class="btn-primary mt-4 w-full text-xs" :disabled="payoutSaving" @click="savePayoutSettings">
             {{ payoutSaving ? 'Saving…' : 'Save payout settings' }}
           </button>
           <div class="mt-5 border-t border-line pt-4">
-            <div class="flex items-center justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-1">
               <p class="label">API keys</p>
-              <span class="text-[11px] text-muted">Stored encrypted, shown masked</span>
+              <span class="text-[10px] text-muted">Stored encrypted, shown masked</span>
             </div>
             <div v-if="payoutForm.method === 'Stripe'" class="mt-3 space-y-3">
               <div>
@@ -284,18 +298,16 @@ async function createTicket(): Promise<void> {
                 <label class="label" for="ppsecret">Client secret</label>
                 <input id="ppsecret" v-model="keys.paypalSecret" type="password" class="field mt-1 font-mono text-xs" autocomplete="off" />
               </div>
-              <div class="grid gap-3 sm:grid-cols-2">
-                <div>
-                  <label class="label" for="ppemail">PayPal email</label>
-                  <input id="ppemail" v-model="keys.paypalEmail" class="field mt-1" placeholder="payouts@example.com" />
-                </div>
-                <div>
-                  <label class="label" for="ppmode">Environment</label>
-                  <select id="ppmode" v-model="keys.paypalMode" class="field mt-1">
-                    <option value="sandbox">Sandbox</option>
-                    <option value="live">Live</option>
-                  </select>
-                </div>
+              <div>
+                <label class="label" for="ppemail">PayPal email</label>
+                <input id="ppemail" v-model="keys.paypalEmail" class="field mt-1" placeholder="payouts@example.com" />
+              </div>
+              <div>
+                <label class="label" for="ppmode">Environment</label>
+                <select id="ppmode" v-model="keys.paypalMode" class="field mt-1">
+                  <option value="sandbox">Sandbox</option>
+                  <option value="live">Live</option>
+                </select>
               </div>
               <button type="button" class="btn-ghost !py-1.5 text-xs" :disabled="keysBusy" @click="testKeys('paypal')">Test PayPal credentials</button>
             </div>
@@ -304,21 +316,6 @@ async function createTicket(): Promise<void> {
               {{ keysBusy ? 'Working…' : 'Save API keys' }}
             </button>
           </div>
-        </div>
-
-      </section>
-
-      <aside class="space-y-4">
-        <div class="card p-5">
-          <p class="label">Account</p>
-          <p class="mt-2 text-sm">{{ dash.me?.name }}</p>
-          <p class="text-xs text-muted">{{ dash.me?.email }}</p>
-          <RouterLink to="/dashboard/account" class="mt-3 inline-block text-sm font-semibold text-coral hover:underline">Open account settings</RouterLink>
-        </div>
-        <div class="card p-5">
-          <p class="label">Host status</p>
-          <p class="mt-2 text-sm font-medium capitalize">{{ dash.hostStatus }}</p>
-          <p class="mt-1 text-xs text-muted">Identity verification is not available in this prototype. Statuses shown are demo values.</p>
         </div>
       </aside>
     </div>

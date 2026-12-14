@@ -5,6 +5,7 @@ import StarRating from '@/components/StarRating.vue'
 import EmptyState from '@/components/dash/EmptyState.vue'
 import DataTable from '@/components/DataTable.vue'
 import { useToast } from '@/composables/useToast'
+import { api } from '@/services/api'
 import { timeAgo } from '@/utils/format'
 import RecordModal from '@/components/RecordModal.vue'
 
@@ -31,6 +32,17 @@ async function send(id: string): Promise<void> {
   open.value = null
   toast.push('Reply published.', 'success')
 }
+
+async function toggleVisibility(review: any): Promise<void> {
+  const nextStatus = review.status === 'hidden' ? 'published' : 'hidden'
+  try {
+    await api.setReviewStatus(review.id, nextStatus)
+    review.status = nextStatus
+    toast.push(nextStatus === 'hidden' ? 'Review hidden from public stay page.' : 'Review is now visible on the stay page.', 'success')
+  } catch (e) {
+    toast.push(e instanceof Error ? e.message : 'Could not update review visibility.', 'error')
+  }
+}
 </script>
 
 <template>
@@ -55,13 +67,25 @@ async function send(id: string): Promise<void> {
         <EmptyState icon="star" title="No reviews yet" body="Reviews appear here after guests complete a stay at one of your properties." />
       </template>
       <template #item="{ item: r }">
-        <article class="card p-5">
+        <article class="card p-5" :class="r.status === 'hidden' ? 'border-dashed border-coral/40 opacity-85' : ''">
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <p class="font-medium">{{ r.guestName }}</p>
+              <p class="flex flex-wrap items-center gap-2 font-medium">
+                {{ r.guestName }}
+                <span v-if="r.status === 'hidden'" class="rounded-full bg-coral/15 px-2 py-0.5 text-[10px] font-semibold uppercase text-coral-dark">Hidden</span>
+              </p>
               <p class="text-xs text-muted">{{ r.propertyTitle }} · {{ timeAgo(r.at) }}</p>
             </div>
-            <StarRating :value="r.rating" :size="14" />
+            <div class="flex items-center gap-3">
+              <button
+                type="button"
+                class="rounded-pill border border-line bg-white px-3 py-1 text-xs font-semibold text-ink hover:bg-sand/60"
+                @click="toggleVisibility(r)"
+              >
+                {{ r.status === 'hidden' ? 'Show' : 'Hide' }}
+              </button>
+              <StarRating :value="r.rating" :size="14" />
+            </div>
           </div>
           <p class="mt-3 text-sm leading-relaxed text-ink/85">{{ r.text }}</p>
 

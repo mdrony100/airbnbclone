@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import AppLogo from './AppLogo.vue'
+import { useSitePages } from '@/composables/useSitePages'
+
+const { hostingLinks, companyLinks } = useSitePages()
 </script>
 
 <template>
@@ -27,19 +30,17 @@ import AppLogo from './AppLogo.vue'
       <div>
         <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-ink">Hosting</h3>
         <ul class="mt-4 space-y-2.5 text-sm text-muted">
-          <li><RouterLink to="/host" class="hover:text-ink">Become a host</RouterLink></li>
-          <li><RouterLink to="/help" class="hover:text-ink">Host resources</RouterLink></li>
-          <li><RouterLink to="/contact" class="hover:text-ink">Contact us</RouterLink></li>
+          <li v-for="link in hostingLinks" :key="link.slug">
+            <RouterLink :to="link.path" class="hover:text-ink">{{ link.menuLabel }}</RouterLink>
+          </li>
         </ul>
       </div>
       <div>
         <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-ink">Company</h3>
         <ul class="mt-4 space-y-2.5 text-sm text-muted">
-          <li><RouterLink to="/about" class="hover:text-ink">About</RouterLink></li>
-          <li><RouterLink to="/help" class="hover:text-ink">Help centre</RouterLink></li>
-          <li><RouterLink to="/terms" class="hover:text-ink">Terms</RouterLink></li>
-          <li><RouterLink to="/privacy" class="hover:text-ink">Privacy</RouterLink></li>
-          <li><RouterLink to="/cancellation-policy" class="hover:text-ink">Cancellation policy</RouterLink></li>
+          <li v-for="link in companyLinks" :key="link.slug">
+            <RouterLink :to="link.path" class="hover:text-ink">{{ link.menuLabel }}</RouterLink>
+          </li>
         </ul>
       </div>
     </div>

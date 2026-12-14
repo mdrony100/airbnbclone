@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Destination;
+use App\Models\Property;
+use App\Support\Presenter;
 use Illuminate\Http\JsonResponse;
 
 class DestinationController extends Controller

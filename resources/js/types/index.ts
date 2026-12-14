@@ -30,6 +30,7 @@ export interface Amenity {
 export interface Property {
   id: string
   slug: string
+  hostId?: string | null
   title: string
   type: PropertyType
   summary: string

@@ -23,6 +23,7 @@ class Presenter
         return [
             'id' => $p->id,
             'slug' => $p->slug,
+            'hostId' => $p->host_user_id,
             'title' => $p->title,
             'type' => $p->type,
             'summary' => $p->summary,
@@ -64,6 +65,7 @@ class Presenter
             'id' => $p->id,
             'hostId' => $p->host_user_id,
             'slug' => $p->slug,
+            'hostId' => $p->host_user_id,
             'title' => $p->title,
             'type' => $p->type,
             'description' => implode("\n\n", $p->description ?? []),
@@ -264,6 +266,7 @@ class Presenter
             'at' => $r->at,
             'hostReply' => $r->host_reply,
             'hostRepliedAt' => $r->host_replied_at,
+            'status' => $r->status ?? 'published',
         ];
     }
 

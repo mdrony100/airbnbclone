@@ -160,19 +160,22 @@ onMounted(load)
       </template>
       <template #cell-status="{ item: row }">
         <AdminPill :status="row.status" />
-        <button type="button" class="rounded-pill border border-line px-2.5 py-1 text-[11px] font-semibold text-ink transition hover:bg-sand" @click="viewing = row">View</button>
       </template>
       <template #cell-actions="{ item: row }">
-        <div v-if="row.status !== 'canceled'" class="flex flex-col items-end gap-2">
-          <button class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-coral-dark hover:bg-coral-soft" @click="startCancel(row)">
-            {{ canceling === row.code ? 'Close' : 'Cancel' }}
-          </button>
-          <div v-if="canceling === row.code" class="flex flex-wrap justify-end gap-2">
+        <div class="flex flex-col items-end gap-2">
+          <div class="flex items-center justify-end gap-2">
+            <button type="button" class="rounded-pill border border-line bg-white px-3 py-1.5 text-xs font-semibold text-ink transition hover:bg-sand/60" @click="viewing = row">
+              View
+            </button>
+            <button v-if="row.status !== 'canceled'" class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold text-coral-dark hover:bg-coral-soft" @click="startCancel(row)">
+              {{ canceling === row.code ? 'Close' : 'Cancel' }}
+            </button>
+          </div>
+          <div v-if="canceling === row.code && row.status !== 'canceled'" class="flex flex-wrap justify-end gap-2">
             <input v-model="reason" type="text" placeholder="Reason shown to guest and host" class="w-48 rounded-xl border border-line px-3 py-1.5 text-xs outline-none focus:border-coral" />
             <button class="rounded-pill bg-ink px-3 py-1.5 text-xs font-semibold text-paper" @click="confirmCancel(row)">Confirm</button>
           </div>
         </div>
-        <span v-else class="text-xs text-muted">—</span>
       </template>
     </DataTable>
   </div>

@@ -17,7 +17,7 @@ class Property extends Model
         'state_code', 'region', 'address_line', 'zip', 'lat', 'lng', 'price_per_night', 'cleaning_fee',
         'rating', 'review_count', 'guests', 'bedrooms', 'beds', 'baths', 'amenities', 'house_rules',
         'photos', 'host', 'cover_index', 'featured', 'collections', 'min_stay', 'policy', 'status',
-        'rejection_reason', 'submitted_at', 'published_at',
+        'ical_token', 'rejection_reason', 'submitted_at', 'published_at',
     ];
 
     protected function casts(): array

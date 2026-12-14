@@ -167,6 +167,7 @@ export interface StayReview {
   text: string
   at: string
   hostReply: string | null
+  status?: 'published' | 'hidden'
   hostRepliedAt: string | null
 }
 

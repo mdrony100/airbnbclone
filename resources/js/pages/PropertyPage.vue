@@ -3,7 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import type { Property, Review } from '@/types'
 import { api, isRangeAvailable } from '@/services/api'
-import { AMENITIES, amenityLabel } from '@/data/content'
+import { useAmenities } from '@/composables/useAmenities'
 import { reviewsFor, ratingBreakdown } from '@/data/reviews'
 import { money, dateLong } from '@/utils/format'
 import { nightsBetween } from '@/utils/dates'
@@ -20,6 +20,7 @@ const route = useRoute()
 const router = useRouter()
 const { push } = useToast()
 const auth = useAuthStore()
+const { amenities } = useAmenities()
 
 const property = ref<Property | null>(null)
 const related = ref<Property[]>([])
@@ -31,7 +32,12 @@ const lightbox = ref(false)
 const photoIndex = ref(0)
 const calendarOpen = ref(false)
 const reviews = ref<Review[]>([])
-const liveReviews = ref<Array<{ id: string; guestId?: string | null; guestName: string; rating: number; text: string; at: string; hostReply?: string | null }>>([])
+const liveReviews = ref<Array<{ id: string; guestId?: string | null; guestName: string; rating: number; text: string; at: string; hostReply?: string | null; status?: 'published' | 'hidden' }>>([])
+const togglingReviewId = ref<string | null>(null)
+const canModerateReviews = computed(() => {
+  if (!property.value || !auth.accountId) return false
+  return auth.isAdmin || (Boolean(property.value.hostId) && property.value.hostId === auth.accountId)
+})
 const breakdown = ref<{ label: string; value: number }[]>([])
 const dateError = ref('')
 const reviewRating = ref(0)
@@ -76,6 +82,7 @@ const displayedReviews = computed(() => {
     date: r.at,
     text: r.text,
     hostReply: r.hostReply ?? null,
+    status: r.status ?? 'published',
     isLive: true,
   }))
   const demo = reviews.value.slice(0, Math.max(0, 4 - real.length)).map((r) => ({
@@ -86,10 +93,28 @@ const displayedReviews = computed(() => {
     date: r.date,
     text: r.text,
     hostReply: null as string | null,
+    status: 'published' as 'published' | 'hidden',
     isLive: false,
   }))
   return [...real, ...demo]
 })
+
+async function toggleReviewVisibility(reviewId: string, currentStatus: 'published' | 'hidden'): Promise<void> {
+  const nextStatus = currentStatus === 'hidden' ? 'published' : 'hidden'
+  togglingReviewId.value = reviewId
+  try {
+    await api.setReviewStatus(reviewId, nextStatus)
+    const idx = liveReviews.value.findIndex((r) => r.id === reviewId)
+    if (idx >= 0) {
+      liveReviews.value[idx] = { ...liveReviews.value[idx], status: nextStatus }
+    }
+    push(nextStatus === 'hidden' ? 'Review hidden from guests.' : 'Review is now visible to guests.')
+  } catch (e) {
+    push(e instanceof Error ? e.message : 'Could not update review visibility.')
+  } finally {
+    togglingReviewId.value = null
+  }
+}
 
 async function submitReview(): Promise<void> {
   if (!property.value) return
@@ -123,7 +148,7 @@ async function submitReview(): Promise<void> {
 
 const amenitiesDetailed = computed(() => {
   if (!property.value) return []
-  return AMENITIES.filter((a) => property.value!.amenities.includes(a.id))
+  return amenities.value.filter((a) => property.value!.amenities.includes(a.id))
 })
 const nights = computed(() => nightsBetween(checkIn.value, checkOut.value))
 
@@ -332,13 +357,33 @@ const mapLink = computed(() => {
               </li>
             </ul>
             <div class="mt-7 grid gap-6 sm:grid-cols-2">
-              <article v-for="r in displayedReviews" :key="r.id">
-                <div class="flex items-center gap-3">
-                  <span class="grid h-9 w-9 place-items-center rounded-full bg-sand text-xs font-semibold">{{ r.initials }}</span>
-                  <div>
-                    <p class="text-sm font-semibold">{{ r.guest }} <span class="ml-1 text-xs font-normal text-coral">★ {{ r.rating }}</span></p>
-                    <p class="text-xs text-muted">{{ r.date }}</p>
+              <article
+                v-for="r in displayedReviews"
+                :key="r.id"
+                class="rounded-2xl transition"
+                :class="r.status === 'hidden' ? 'border border-dashed border-coral/40 bg-coral-soft/20 p-3 opacity-80' : ''"
+              >
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-3">
+                    <span class="grid h-9 w-9 place-items-center rounded-full bg-sand text-xs font-semibold">{{ r.initials }}</span>
+                    <div>
+                      <p class="flex flex-wrap items-center gap-1.5 text-sm font-semibold">
+                        {{ r.guest }}
+                        <span class="text-xs font-normal text-coral">★ {{ r.rating }}</span>
+                        <span v-if="r.status === 'hidden'" class="rounded-full bg-coral/15 px-2 py-0.5 text-[10px] font-semibold uppercase text-coral-dark">Hidden</span>
+                      </p>
+                      <p class="text-xs text-muted">{{ r.date }}</p>
+                    </div>
                   </div>
+                  <button
+                    v-if="canModerateReviews && r.isLive"
+                    type="button"
+                    :disabled="togglingReviewId === r.id"
+                    class="rounded-pill border border-line bg-white px-2.5 py-1 text-[11px] font-semibold text-ink transition hover:border-ink/30 disabled:opacity-50"
+                    @click="toggleReviewVisibility(r.id, r.status)"
+                  >
+                    {{ togglingReviewId === r.id ? '…' : r.status === 'hidden' ? 'Show' : 'Hide' }}
+                  </button>
                 </div>
                 <p class="mt-2.5 text-sm leading-relaxed text-muted">{{ r.text }}</p>
                 <p v-if="r.hostReply" class="mt-2 rounded-xl bg-sand/60 px-3 py-2 text-xs text-ink"><span class="font-semibold">Host reply:</span> {{ r.hostReply }}</p>

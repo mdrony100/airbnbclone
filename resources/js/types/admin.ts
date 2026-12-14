@@ -221,3 +221,105 @@ export interface AdminAmenityRow {
   sort: number
   status: string
 }
+
+export interface AdminCouponRow {
+  id: string
+  code: string
+  title: string
+  description: string
+  discountType: 'percent' | 'fixed'
+  discountValue: number
+  minSubtotal: number
+  maxDiscount: number | null
+  usageLimit: number | null
+  usedCount: number
+  startsAt: string | null
+  expiresAt: string | null
+  status: 'active' | 'paused'
+  createdAt: string | null
+}
+
+export interface AdminCouponPayload {
+  code: string
+  title: string
+  description?: string
+  discountType: 'percent' | 'fixed'
+  discountValue: number
+  minSubtotal?: number
+  maxDiscount?: number | null
+  usageLimit?: number | null
+  startsAt?: string | null
+  expiresAt?: string | null
+  status?: 'active' | 'paused'
+}
+
+export type AnalyticsRange = '30d' | '90d' | '12m' | 'all'
+
+export interface AdminAnalytics {
+  range: AnalyticsRange
+  summary: {
+    grossRevenue: number
+    platformRevenue: number
+    averageBookingValue: number
+    bookings: number
+    confirmedBookings: number
+    canceledBookings: number
+    cancellationRate: number
+    totalNights: number
+    newUsers: number
+    activeProperties: number
+  }
+  monthly: {
+    month: string
+    bookings: number
+    canceled: number
+    revenue: number
+    platformFee: number
+  }[]
+  topProperties: {
+    id: string
+    title: string
+    city: string
+    state: string
+    bookings: number
+    nights: number
+    revenue: number
+    platformFee: number
+  }[]
+  statusBreakdown: { status: string; count: number; revenue: number }[]
+  paymentBreakdown: { provider: string; count: number; revenue: number }[]
+}
+
+export interface AdminPageSection {
+  h: string
+  p: string[]
+}
+
+export interface AdminPageRow {
+  slug: string
+  navGroup: 'hosting' | 'company'
+  menuLabel: string
+  path: string
+  eyebrow: string
+  title: string
+  lead: string
+  updatedLabel: string
+  sections: AdminPageSection[]
+  sort: number
+  status: 'published' | 'hidden'
+  updatedAt: string | null
+}
+
+export interface AdminPagePayload {
+  slug?: string
+  navGroup?: 'hosting' | 'company'
+  menuLabel?: string
+  path?: string
+  eyebrow?: string
+  title?: string
+  lead?: string
+  updatedLabel?: string
+  sections?: AdminPageSection[]
+  sort?: number
+  status?: 'published' | 'hidden'
+}

@@ -9,7 +9,13 @@ import { useReveal } from '@/composables/useReveal'
 const route = useRoute()
 
 /** The admin panel brings its own header and sidebar, so the public chrome is hidden there. */
-const bare = computed(() => route.matched.some((record) => record.meta.bare === true))
+const bare = computed(() => {
+  if (route.matched.length > 0) {
+    return route.matched.some((record) => record.meta.bare === true)
+  }
+  const pathname = typeof window !== 'undefined' ? window.location.pathname : ''
+  return pathname === '/admin' || pathname.startsWith('/admin/')
+})
 
 onMounted(() => {
   // keep the sticky header honest on refresh

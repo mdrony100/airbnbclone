@@ -13,21 +13,24 @@ use Illuminate\Support\Str;
 
 class ReviewController extends Controller
 {
-    public function forProperty(string $slug): JsonResponse
+    public function forProperty(Request $request, string $slug): JsonResponse
     {
         $property = Property::where('slug', $slug)->first();
         if (! $property) {
             return response()->json(['message' => 'That stay could not be found.'], 404);
         }
 
-        $rows = Review::where('property_id', $property->id)
-            ->where(function ($q) {
-                $q->whereNull('status')->orWhere('status', 'published');
-            })
-            ->orderByDesc('created_at')
-            ->get();
+        $user = $request->user('sanctum') ?? $request->user();
+        $canModerate = $user && ($property->host_user_id === $user->id || $user->role === 'admin');
 
-        return response()->json($rows->map(fn (Review $r) => Presenter::review($r))->values());
+        $query = Review::where('property_id', $property->id)->orderByDesc('created_at');
+        if (! $canModerate) {
+            $query->where(function ($q) {
+                $q->whereNull('status')->orWhere('status', 'published');
+            });
+        }
+
+        return response()->json($query->get()->map(fn (Review $r) => Presenter::review($r))->values());
     }
 
     public function storeForProperty(Request $request, string $slug): JsonResponse
@@ -80,6 +83,23 @@ class ReviewController extends Controller
 
         $data = $request->validate(['reply' => ['required', 'string', 'min:2', 'max:2000']]);
         $review->update(['host_reply' => strip_tags($data['reply']), 'host_replied_at' => now()->toISOString()]);
+
+        return response()->json(Presenter::review($review->fresh()));
+    }
+
+    public function updateStatus(Request $request, string $id): JsonResponse
+    {
+        $review = Review::findOrFail($id);
+        $user = $request->user();
+        $property = $review->property_id ? Property::find($review->property_id) : null;
+        abort_unless(
+            $property && ($property->host_user_id === $user->id || $user->role === 'admin'),
+            403,
+            'Only the host of this property can hide or publish this review.'
+        );
+
+        $data = $request->validate(['status' => ['required', 'in:published,hidden']]);
+        $review->update(['status' => $data['status']]);
 
         return response()->json(Presenter::review($review->fresh()));
     }

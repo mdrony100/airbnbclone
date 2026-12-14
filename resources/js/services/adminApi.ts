@@ -1,5 +1,5 @@
 import { apiFetch } from './api'
-import type { AdminAmenityRow,
+import type { AdminAmenityRow, AdminAnalytics, AdminCouponPayload, AdminCouponRow, AdminPagePayload, AdminPageRow, AnalyticsRange,
   AccountStatus, AdminDestinationRow, AdminFaqRow, AdminTestimonialRow, AdminBookingRow, AdminOverview, AdminPayoutRow, AdminPropertyRow, AdminReviewRow,
   AdminRole, AdminSettings, AdminTicketRow, AdminUserRow, HostStatus, Paged, PropertyStatus,
   PayoutStatus, ReviewStatus, TicketStatus,
@@ -142,16 +142,52 @@ export const adminApi = {
     return apiFetch<{ data: AdminAmenityRow[] }>('/admin/amenities', auth)
   },
 
-  createAmenity(payload: { label: string; group: string }): Promise<AdminAmenityRow> {
+  createAmenity(payload: { label: string; group: string; icon?: string; status?: string }): Promise<AdminAmenityRow> {
     return apiFetch<AdminAmenityRow>('/admin/amenities', { ...auth, method: 'POST', body: JSON.stringify(payload) })
   },
 
-  updateAmenity(id: string, payload: Partial<Pick<AdminAmenityRow, 'label' | 'group' | 'status'>>): Promise<AdminAmenityRow> {
+  updateAmenity(id: string, payload: Partial<Pick<AdminAmenityRow, 'label' | 'group' | 'icon' | 'status'>>): Promise<AdminAmenityRow> {
     return apiFetch<AdminAmenityRow>(`/admin/amenities/${encodeURIComponent(id)}`, { ...auth, method: 'PATCH', body: JSON.stringify(payload) })
   },
 
   deleteAmenity(id: string): Promise<{ deleted: boolean }> {
     return apiFetch<{ deleted: boolean }>(`/admin/amenities/${encodeURIComponent(id)}`, { ...auth, method: 'DELETE' })
+  },
+
+  coupons(params: { search?: string; status?: 'active' | 'paused' | 'all' } = {}): Promise<{ data: AdminCouponRow[]; totals: { total: number; active: number; paused: number; used: number } }> {
+    return apiFetch(`/admin/coupons${query(params)}`, auth)
+  },
+
+  createCoupon(payload: AdminCouponPayload): Promise<AdminCouponRow> {
+    return apiFetch<AdminCouponRow>('/admin/coupons', { ...auth, method: 'POST', body: JSON.stringify(payload) })
+  },
+
+  updateCoupon(id: string, payload: AdminCouponPayload): Promise<AdminCouponRow> {
+    return apiFetch<AdminCouponRow>(`/admin/coupons/${encodeURIComponent(id)}`, { ...auth, method: 'PATCH', body: JSON.stringify(payload) })
+  },
+
+  deleteCoupon(id: string): Promise<{ deleted: boolean; id: string }> {
+    return apiFetch<{ deleted: boolean; id: string }>(`/admin/coupons/${encodeURIComponent(id)}`, { ...auth, method: 'DELETE' })
+  },
+
+  analytics(range: AnalyticsRange = '12m'): Promise<AdminAnalytics> {
+    return apiFetch<AdminAnalytics>(`/admin/analytics${query({ range })}`, auth)
+  },
+
+  pages(): Promise<{ data: AdminPageRow[] }> {
+    return apiFetch<{ data: AdminPageRow[] }>('/admin/pages', auth)
+  },
+
+  createPage(payload: AdminPagePayload): Promise<AdminPageRow> {
+    return apiFetch<AdminPageRow>('/admin/pages', { ...auth, method: 'POST', body: JSON.stringify(payload) })
+  },
+
+  updatePage(slug: string, payload: AdminPagePayload): Promise<AdminPageRow> {
+    return apiFetch<AdminPageRow>(`/admin/pages/${encodeURIComponent(slug)}`, { ...auth, method: 'PATCH', body: JSON.stringify(payload) })
+  },
+
+  deletePage(slug: string): Promise<{ deleted: boolean; slug: string }> {
+    return apiFetch<{ deleted: boolean; slug: string }>(`/admin/pages/${encodeURIComponent(slug)}`, { ...auth, method: 'DELETE' })
   },
 
   settings(): Promise<{ settings: AdminSettings }> {

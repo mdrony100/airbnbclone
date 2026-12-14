@@ -138,8 +138,6 @@ onMounted(load)
     <p v-if="notice" class="rounded-xl bg-moss/10 px-4 py-3 text-sm text-moss">{{ notice }}</p>
 
     <DataTable
-      viewable
-      @view="viewing = $event"
       :items="rows"
       :loading="loading"
       loading-text="Loading properties…"
@@ -176,6 +174,13 @@ onMounted(load)
               <h2 class="font-semibold text-ink">{{ row.title }}</h2>
               <AdminPill :status="row.status" />
               <span v-if="row.featured" class="rounded-pill bg-coral-soft px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-coral-dark">Featured</span>
+              <button
+                type="button"
+                class="rounded-pill border border-line bg-white px-2.5 py-0.5 text-[11px] font-semibold text-ink transition hover:border-ink/30"
+                @click="viewing = row"
+              >
+                View
+              </button>
             </div>
             <p class="mt-1 text-xs text-muted">{{ row.city }}, {{ row.stateCode }} · {{ row.type }} · host {{ row.hostName }}</p>
             <p class="mt-1 text-xs text-muted">{{ usd(row.pricePerNight) }} / night · {{ row.bookings }} bookings · {{ row.reviewCount }} reviews · {{ row.rating.toFixed(2) }}★</p>

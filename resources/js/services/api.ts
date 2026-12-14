@@ -327,15 +327,23 @@ export const api = {
     return apiFetch<Property[]>(`/properties/${encodeURIComponent(slug)}/related?limit=${limit}`)
   },
 
-  async propertyReviews(slug: string): Promise<Array<{ id: string; guestId?: string | null; guestName: string; rating: number; text: string; at: string; hostReply?: string | null }>> {
-    return apiFetch(`/properties/${encodeURIComponent(slug)}/reviews`)
+  async propertyReviews(slug: string): Promise<Array<{ id: string; guestId?: string | null; guestName: string; rating: number; text: string; at: string; hostReply?: string | null; status?: 'published' | 'hidden' }>> {
+    return apiFetch(`/properties/${encodeURIComponent(slug)}/reviews`, { auth: Boolean(getToken()) })
   },
 
-  async submitPropertyReview(slug: string, payload: { rating: number; text: string }): Promise<{ id: string; guestId?: string | null; guestName: string; rating: number; text: string; at: string; hostReply?: string | null }> {
+  async submitPropertyReview(slug: string, payload: { rating: number; text: string }): Promise<{ id: string; guestId?: string | null; guestName: string; rating: number; text: string; at: string; hostReply?: string | null; status?: 'published' | 'hidden' }> {
     return apiFetch(`/properties/${encodeURIComponent(slug)}/reviews`, {
       method: 'POST',
       auth: true,
       body: JSON.stringify(payload),
+    })
+  },
+
+  async setReviewStatus(reviewId: string, status: 'published' | 'hidden'): Promise<{ id: string; status: 'published' | 'hidden' }> {
+    return apiFetch(`/reviews/${encodeURIComponent(reviewId)}/status`, {
+      method: 'PATCH',
+      auth: true,
+      body: JSON.stringify({ status }),
     })
   },
 

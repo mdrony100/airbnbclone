@@ -5,10 +5,13 @@ use App\Http\Controllers\Api\AmenityController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BookingController;
 use App\Http\Controllers\Api\ConversationController;
+use App\Http\Controllers\Api\CouponController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\DestinationController;
+use App\Http\Controllers\Api\IcalSyncController;
 use App\Http\Controllers\Api\ListingController;
 use App\Http\Controllers\Api\NotificationController;
+use App\Http\Controllers\Api\PageController;
 use App\Http\Controllers\Api\PaymentController;
 use App\Http\Controllers\Api\HostPaymentController;
 use App\Http\Controllers\Api\HostPaymentHistoryController;
@@ -21,11 +24,14 @@ use App\Http\Controllers\Api\TicketController;
 use App\Http\Controllers\Api\UploadController;
 use App\Http\Controllers\Api\WishlistController;
 use App\Http\Controllers\Api\Admin\AmenityController as AdminAmenityController;
+use App\Http\Controllers\Api\Admin\AnalyticsController as AdminAnalyticsController;
 use App\Http\Controllers\Api\Admin\BookingController as AdminBookingController;
+use App\Http\Controllers\Api\Admin\CouponController as AdminCouponController;
 use App\Http\Controllers\Api\Admin\DestinationController as AdminDestinationController;
 use App\Http\Controllers\Api\Admin\FaqController as AdminFaqController;
 use App\Http\Controllers\Api\Admin\TestimonialController as AdminTestimonialController;
 use App\Http\Controllers\Api\Admin\OverviewController as AdminOverviewController;
+use App\Http\Controllers\Api\Admin\PageController as AdminPageController;
 use App\Http\Controllers\Api\Admin\PayoutController as AdminPayoutController;
 use App\Http\Controllers\Api\Admin\PropertyController as AdminPropertyController;
 use App\Http\Controllers\Api\Admin\ReviewController as AdminReviewController;
@@ -43,7 +49,11 @@ Route::get('/properties/{slug}', [PropertyController::class, 'show']);
 Route::get('/properties/{slug}/related', [PropertyController::class, 'related']);
 Route::get('/properties/{slug}/reviews', [ReviewController::class, 'forProperty']);
 Route::get('/properties/{slug}/availability', [PropertyController::class, 'availability']);
+Route::get('/properties/{id}/calendar.ics', [IcalSyncController::class, 'export']);
+Route::post('/coupons/validate', [CouponController::class, 'validateCode']);
 Route::get('/destinations', [DestinationController::class, 'index']);
+Route::get('/pages', [PageController::class, 'index']);
+Route::get('/pages/{slug}', [PageController::class, 'show']);
 Route::get('/site', [SiteController::class, 'index']);
 
 // Booking + payments (Stripe, PayPal, & demo)
@@ -88,12 +98,19 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/listings/{id}', [ListingController::class, 'destroy']);
     Route::post('/listings/{id}/status', [ListingController::class, 'status']);
     Route::put('/listings/{id}/blocked-dates', [ListingController::class, 'blockedDates']);
+    Route::get('/listings/{id}/ical', [IcalSyncController::class, 'index']);
+    Route::post('/listings/{id}/ical/regenerate-token', [IcalSyncController::class, 'regenerateToken']);
+    Route::post('/listings/{id}/ical/feeds', [IcalSyncController::class, 'storeFeed']);
+    Route::post('/listings/{id}/ical/feeds/{feedId}/sync', [IcalSyncController::class, 'syncFeed']);
+    Route::post('/listings/{id}/ical/import', [IcalSyncController::class, 'importRaw']);
+    Route::delete('/listings/{id}/ical/feeds/{feedId}', [IcalSyncController::class, 'destroyFeed']);
 
     Route::get('/reservations/{code}', [ReservationController::class, 'show']);
     Route::post('/reservations/{code}/cancel', [ReservationController::class, 'cancel']);
     Route::post('/reservations/{code}/review', [ReservationController::class, 'review']);
     Route::post('/properties/{slug}/reviews', [ReviewController::class, 'storeForProperty']);
     Route::post('/reviews/{id}/reply', [ReviewController::class, 'reply']);
+    Route::patch('/reviews/{id}/status', [ReviewController::class, 'updateStatus']);
     Route::post('/reviews/{id}/respond-as-guest', [ReviewController::class, 'respondAsGuest']);
 
     Route::get('/conversations', [ConversationController::class, 'index']);
@@ -124,6 +141,14 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function ()
     Route::post('/amenities', [AdminAmenityController::class, 'store']);
     Route::patch('/amenities/{id}', [AdminAmenityController::class, 'update']);
     Route::delete('/amenities/{id}', [AdminAmenityController::class, 'destroy']);
+
+    Route::get('/coupons', [AdminCouponController::class, 'index']);
+    Route::post('/coupons', [AdminCouponController::class, 'store']);
+    Route::patch('/coupons/{id}', [AdminCouponController::class, 'update']);
+    Route::delete('/coupons/{id}', [AdminCouponController::class, 'destroy']);
+
+    Route::get('/analytics', [AdminAnalyticsController::class, 'index']);
+    Route::get('/analytics/export', [AdminAnalyticsController::class, 'export']);
 
     Route::get('/overview', [AdminOverviewController::class, 'index']);
 
@@ -163,4 +188,9 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function ()
 
     Route::get('/settings', [AdminSettingController::class, 'show']);
     Route::patch('/settings', [AdminSettingController::class, 'update']);
+
+    Route::get('/pages', [AdminPageController::class, 'index']);
+    Route::post('/pages', [AdminPageController::class, 'store']);
+    Route::patch('/pages/{slug}', [AdminPageController::class, 'update']);
+    Route::delete('/pages/{slug}', [AdminPageController::class, 'destroy']);
 });

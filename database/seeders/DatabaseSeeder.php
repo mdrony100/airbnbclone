@@ -12,5 +12,7 @@ class DatabaseSeeder extends Seeder
         $this->call(DemoAccountsSeeder::class);
         $this->call(ContentSeeder::class);
         $this->call(AmenitySeeder::class);
+        $this->call(CouponSeeder::class);
+        $this->call(CmsPageSeeder::class);
     }
 }
