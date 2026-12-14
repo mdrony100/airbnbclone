@@ -47,21 +47,21 @@ const clear = (): void => { status.value = 'all'; listingId.value = 'all'; from.
     </header>
 
     <section class="card p-4">
-      <div class="flex flex-wrap items-center gap-3">
-        <div class="flex flex-wrap gap-1.5">
+      <div class="flex items-center gap-3 overflow-x-auto">
+        <div class="flex shrink-0 gap-1.5">
           <button v-for="t in tabs" :key="t"
                   class="rounded-pill px-3 py-1.5 text-xs font-semibold capitalize transition"
                   :class="status === t ? 'bg-ink text-white' : 'border border-line text-muted hover:text-ink'"
                   @click="status = t">{{ t }}</button>
         </div>
-        <div class="ml-auto flex flex-wrap items-center gap-2">
+        <div class="ml-auto flex shrink-0 items-center gap-2">
           <input v-model="query" class="field !w-52 !py-2 text-sm" placeholder="Guest or reference" aria-label="Search reservations" />
           <select v-model="listingId" class="field !w-48 !py-2 text-sm" aria-label="Filter by listing">
             <option value="all">All properties</option>
             <option v-for="l in dash.myListings" :key="l.id" :value="l.id">{{ l.title }}</option>
           </select>
           <input v-model="from" type="date" class="field !w-40 !py-2 text-sm" aria-label="Check-out on or after" />
-          <button class="text-xs font-semibold text-muted underline-offset-2 hover:text-ink hover:underline" @click="clear">Reset</button>
+          <button class="shrink-0 text-xs font-semibold text-muted underline-offset-2 hover:text-ink hover:underline" @click="clear">Reset</button>
         </div>
       </div>
     </section>
