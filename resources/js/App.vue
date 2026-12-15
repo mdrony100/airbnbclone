@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 import SiteHeader from '@/components/SiteHeader.vue'
 import SiteFooter from '@/components/SiteFooter.vue'
 import ToastHost from '@/components/ToastHost.vue'
+import PublicChatbot from '@/components/PublicChatbot.vue'
 import { useReveal } from '@/composables/useReveal'
 import { useWishlistStore } from '@/stores/wishlist'
 import { getToken } from '@/services/api'
@@ -40,6 +41,7 @@ useReveal()
     </RouterView>
   </main>
   <SiteFooter v-if="!bare" />
+  <PublicChatbot v-if="!bare" />
   <ToastHost />
 </template>
 

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AccountController;
 use App\Http\Controllers\Api\AmenityController;
+use App\Http\Controllers\Api\ChatController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BookingController;
 use App\Http\Controllers\Api\ConversationController;
@@ -41,6 +42,9 @@ use App\Http\Controllers\Api\Admin\UserController as AdminUserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/amenities', [AmenityController::class, 'index']);
+
+// Public project chatbot (reads settings, FAQs and the catalogue)
+Route::post('/chat', [ChatController::class, 'ask'])->middleware('throttle:30,1');
 Route::get('/health', fn () => response()->json(['status' => 'ok', 'time' => now()->toISOString()]));
 
 // Public catalogue
