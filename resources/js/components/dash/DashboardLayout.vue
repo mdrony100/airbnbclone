@@ -91,7 +91,7 @@ function signOut(): void {
     <div class="flex">
       <!-- sidebar -->
       <aside
-        class="fixed inset-y-0 left-0 z-40 flex w-[264px] flex-col overflow-y-auto border-r border-line bg-white transition-transform duration-300 lg:translate-x-0 lg:pt-5"
+        class="fixed inset-y-0 left-0 z-40 flex w-[264px] flex-col border-r border-line bg-white transition-transform duration-300 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 lg:pt-5"
         :class="[mobileOpen ? 'translate-x-0' : '-translate-x-full', collapsed ? 'lg:w-[84px]' : 'lg:w-[264px]']"
       >
         <div class="flex items-center justify-between px-4 py-4 lg:hidden">
@@ -150,7 +150,7 @@ function signOut(): void {
       <div v-if="mobileOpen" class="fixed inset-0 z-30 bg-ink/30 backdrop-blur-sm lg:hidden" @click="mobileOpen = false" />
 
       <!-- content -->
-      <div class="dash-content min-w-0 flex-1" :class="{ 'is-collapsed': collapsed }">
+      <div class="min-w-0 flex-1">
         <main class="mx-auto w-full max-w-[1120px] px-4 pb-16 pt-6 sm:px-6 lg:px-8 lg:pt-7">
           <nav aria-label="Breadcrumb" class="mb-5 flex items-center gap-2 text-sm text-muted">
             <RouterLink to="/" class="transition hover:text-ink">Home</RouterLink>
@@ -170,10 +170,3 @@ function signOut(): void {
     </div>
   </div>
 </template>
-
-<style scoped>
-@media (min-width: 1024px) {
-  .dash-content { padding-left: 264px; }
-  .dash-content.is-collapsed { padding-left: 84px; }
-}
-</style>
